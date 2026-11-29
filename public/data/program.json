@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T03:43:24.994Z",
+  "updatedAt": "2026-11-29T19:10:29.575Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -18952,7 +18952,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19076,7 +19076,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19295,7 +19295,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19553,7 +19553,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19821,7 +19821,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19982,7 +19982,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20076,7 +20076,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20276,7 +20276,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.1,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20371,11 +20371,11 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.08,
+          "value": 3.07,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
-          "value": 88,
+          "value": 89,
           "url": "https://www.rottentomatoes.com/m/hexed_2026"
         }
       },
@@ -20417,7 +20417,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.1,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20503,7 +20503,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93751/purchase?kanal=dxf",
       "eventId": "93751",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 65,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20514,7 +20514,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 90
+      "available": 45
     },
     {
       "id": "EDI20261644-2026-11-29T15:30:00-Storsal",
@@ -20543,7 +20543,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93752/purchase?kanal=dxf",
       "eventId": "93752",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 15,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20552,17 +20552,17 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.08,
+          "value": 3.07,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
-          "value": 88,
+          "value": 89,
           "url": "https://www.rottentomatoes.com/m/hexed_2026"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 231
     },
     {
       "id": "EDI20251703-2026-11-29T17:00:00-Kinosal",
@@ -20588,7 +20588,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93808/purchase?kanal=dxf",
       "eventId": "93808",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 39,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20599,7 +20599,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 90
+      "available": 71
     },
     {
       "id": "EDI20250806-2026-11-29T18:15:00-Storsal",
@@ -20626,7 +20626,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93753/purchase?kanal=dxf",
       "eventId": "93753",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20635,7 +20635,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.1,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20645,7 +20645,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "EDI20251030-2026-11-29T19:30:00-Kinosal",
@@ -20673,7 +20673,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93772/purchase?kanal=dxf",
       "eventId": "93772",
       "promoterId": "202",
-      "sold": 33,
+      "sold": 55,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20682,7 +20682,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20692,7 +20692,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 77
+      "available": 55
     },
     {
       "id": "EDI20261707-2026-11-29T20:45:00-Storsal",
@@ -20720,7 +20720,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93754/purchase?kanal=dxf",
       "eventId": "93754",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20739,7 +20739,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 244
     },
     {
       "id": "EDI20251787-2026-12-01T13:00:00-Kinosal",
@@ -20823,11 +20823,11 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.08,
+          "value": 3.07,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
-          "value": 88,
+          "value": 89,
           "url": "https://www.rottentomatoes.com/m/hexed_2026"
         }
       },
@@ -20860,7 +20860,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93727/purchase?kanal=dxf",
       "eventId": "93727",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20869,7 +20869,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.1,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20878,8 +20878,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 105,
+      "available": 100
     },
     {
       "id": "EDI20261644-2026-12-02T17:00:00-Kinosal",
@@ -20917,11 +20917,11 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.08,
+          "value": 3.07,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
-          "value": 88,
+          "value": 89,
           "url": "https://www.rottentomatoes.com/m/hexed_2026"
         }
       },
@@ -20953,7 +20953,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93859/purchase?kanal=dxf",
       "eventId": "93859",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20964,7 +20964,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 108
+      "available": 105
     },
     {
       "id": "NOR20240691-2026-12-03T17:00:00-Kinosal",
@@ -21041,7 +21041,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.97,
+          "value": 3.96,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -21255,8 +21255,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 108,
-      "available": 84
+      "capacity": 110,
+      "available": 86
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -21350,12 +21350,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 240
+      "available": 238
     }
   ]
 }
