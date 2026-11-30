@@ -1,222 +1,7 @@
 {
-  "updatedAt": "2026-11-29T19:10:29.575Z",
+  "updatedAt": "2026-11-30T04:11:34.094Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "UIP20241749-2026-08-01T14:50:00-Kinosal",
-      "title": "Minions & monstre",
-      "screen": "Kinosal",
-      "start": "2026-08-01T14:50:00",
-      "end": "2026-08-01T16:30:00",
-      "dayKey": "2026-08-01",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92780/purchase?kanal=dxf",
-      "eventId": "92780",
-      "promoterId": "202",
-      "sold": 16,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 94,
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      },
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ]
-    },
-    {
-      "id": "EDI20260819-2026-08-01T16:00:00-Storsal",
-      "title": "Vaiana",
-      "screen": "Storsal",
-      "start": "2026-08-01T16:00:00",
-      "end": "2026-08-01T18:05:51",
-      "dayKey": "2026-08-01",
-      "runningMinutes": 115,
-      "runningLabel": "1 t. 55 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/00979151e340722952a4e453830b15b8bb625663-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92685/purchase?kanal=dxf",
-      "eventId": "92685",
-      "promoterId": "202",
-      "sold": 22,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 264,
-      "ratings": {
-        "imdb": {
-          "value": 5.8,
-          "id": "tt27419466",
-          "url": "https://www.imdb.com/title/tt27419466/"
-        },
-        "letterboxd": {
-          "value": 2.71,
-          "url": "https://letterboxd.com/film/moana/"
-        },
-        "tomatoes": {
-          "value": 88,
-          "url": "https://www.rottentomatoes.com/m/moana_2026"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure",
-        "Comedy"
-      ]
-    },
-    {
-      "id": "EDI20240688-2026-08-01T17:15:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-01T17:15:00",
-      "end": "2026-08-01T19:50:00",
-      "dayKey": "2026-08-01",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92548/purchase?kanal=dxf",
-      "eventId": "92548",
-      "promoterId": "202",
-      "sold": 51,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 59,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure"
-      ]
-    },
-    {
-      "id": "UIP20241680-2026-08-01T19:30:00-Storsal",
-      "title": "The Odyssey",
-      "screen": "Storsal",
-      "start": "2026-08-01T19:30:00",
-      "end": "2026-08-01T22:32:23",
-      "dayKey": "2026-08-01",
-      "runningMinutes": 172,
-      "runningLabel": "2 t. 52 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/714c2df548403065609d371f42c15d648ba1c429-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92761/purchase?kanal=dxf",
-      "eventId": "92761",
-      "promoterId": "202",
-      "sold": 25,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 246,
-      "available": 221,
-      "ratings": {
-        "imdb": {
-          "value": 8.5,
-          "id": "tt33764258",
-          "url": "https://www.imdb.com/title/tt33764258/"
-        },
-        "letterboxd": {
-          "value": 4.37,
-          "url": "https://letterboxd.com/film/the-odyssey-2026/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/the_odyssey_2026"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ]
-    },
-    {
-      "id": "EDI20240688-2026-08-01T20:30:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-01T20:30:00",
-      "end": "2026-08-01T23:04:49",
-      "dayKey": "2026-08-01",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92775/purchase?kanal=dxf",
-      "eventId": "92775",
-      "promoterId": "202",
-      "sold": 73,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 37,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure"
-      ]
-    },
     {
       "id": "UIP20241749-2026-08-02T14:50:00-Storsal",
       "title": "Minions & monstre",
@@ -17194,8 +16979,12 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
         }
       },
       "reserved": 0,
@@ -18575,7 +18364,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -18865,7 +18654,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -19123,7 +18912,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -19600,7 +19389,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -19774,7 +19563,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -20029,7 +19818,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.22,
+          "value": 3.21,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -20276,7 +20065,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.09,
+          "value": 3.08,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20417,7 +20206,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.09,
+          "value": 3.08,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20635,7 +20424,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.09,
+          "value": 3.08,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20869,7 +20658,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.09,
+          "value": 3.08,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -21007,6 +20796,54 @@
       "available": 110
     },
     {
+      "id": "EDI20261644-2026-12-03T17:30:00-Storsal",
+      "title": "Hexe: det magiske riket",
+      "screen": "Storsal",
+      "start": "2026-12-03T17:30:00",
+      "end": "2026-12-03T19:29:28",
+      "dayKey": "2026-12-03",
+      "runningMinutes": 109,
+      "runningLabel": "1 t. 49 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Fawn Veerasunthorn, Jason Hand",
+      "premiere": "2026-11-27",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/d6b42d3b81d0c248e28b50f1d622679220f7270f-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93836/purchase?kanal=dxf",
+      "eventId": "93836",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt38077943",
+          "url": "https://www.imdb.com/title/tt38077943/"
+        },
+        "letterboxd": {
+          "value": 3.07,
+          "url": "https://letterboxd.com/film/hexed-2026/"
+        },
+        "tomatoes": {
+          "value": 89,
+          "url": "https://www.rottentomatoes.com/m/hexed_2026"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "EDI20251030-2026-12-03T19:30:00-Kinosal",
       "title": "The Hunger Games: Sunrise on the Reaping",
       "screen": "Kinosal",
@@ -21032,7 +20869,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93837/purchase?kanal=dxf",
       "eventId": "93837",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21051,7 +20888,189 @@
       },
       "reserved": 0,
       "capacity": 110,
+      "available": 108
+    },
+    {
+      "id": "EDI20251675-2026-12-03T20:15:00-Storsal",
+      "title": "Ebenezer",
+      "screen": "Storsal",
+      "start": "2026-12-03T20:15:00",
+      "end": "2026-12-03T22:20:21",
+      "dayKey": "2026-12-03",
+      "runningMinutes": 115,
+      "runningLabel": "1 t. 55 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Ti West",
+      "premiere": "2026-11-13",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/ece98fe1e9a1b24ef010288a35d3384c503d2f72-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93839/purchase?kanal=dxf",
+      "eventId": "93839",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 7.2,
+          "id": "tt38773219",
+          "url": "https://www.imdb.com/title/tt38773219/"
+        },
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/ebenezer-2026/"
+        },
+        "tomatoes": {
+          "value": 90,
+          "url": "https://www.rottentomatoes.com/m/ebenezer_2026"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20260849-2026-12-04T16:50:00-Kinosal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Kinosal",
+      "start": "2026-12-04T16:50:00",
+      "end": "2026-12-04T18:26:00",
+      "dayKey": "2026-12-04",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": null,
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93648/purchase?kanal=dxf",
+      "eventId": "93648",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
       "available": 110
+    },
+    {
+      "id": "EDI20261109-2026-12-04T17:30:00-Storsal",
+      "title": "Katten med hatten",
+      "screen": "Storsal",
+      "start": "2026-12-04T17:30:00",
+      "end": "2026-12-04T19:27:00",
+      "dayKey": "2026-12-04",
+      "runningMinutes": 107,
+      "runningLabel": "1 t. 47 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/051358c6db07b7d5eb86cc8bc9374ff3715237ec-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93647/purchase?kanal=dxf",
+      "eventId": "93647",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt2321555",
+          "url": "https://www.imdb.com/title/tt2321555/"
+        },
+        "letterboxd": {
+          "value": 3.06,
+          "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20260369-2026-12-04T20:30:00-Storsal",
+      "title": "Wild Horse Nine",
+      "screen": "Storsal",
+      "start": "2026-12-04T20:30:00",
+      "end": "2026-12-04T22:36:22",
+      "dayKey": "2026-12-04",
+      "runningMinutes": 116,
+      "runningLabel": "1 t. 56 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": true,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "director": "Martin McDonagh",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/8a91c477621741a420bc5b7e29666ad3f7d40d4f-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93777/purchase?kanal=dxf",
+      "eventId": "93777",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.1,
+          "id": "tt15799564",
+          "url": "https://www.imdb.com/title/tt15799564/"
+        },
+        "letterboxd": {
+          "value": 4.14,
+          "url": "https://letterboxd.com/film/wild-horse-nine/"
+        },
+        "tomatoes": {
+          "value": 92,
+          "url": "https://www.rottentomatoes.com/m/wild_horse_nine"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "UIP20241718-2026-12-04T21:30:00-Kinosal",
