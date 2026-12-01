@@ -1,222 +1,7 @@
 {
-  "updatedAt": "2026-11-30T04:11:34.094Z",
+  "updatedAt": "2026-12-01T00:00:26.464Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "UIP20241749-2026-08-02T14:50:00-Storsal",
-      "title": "Minions & monstre",
-      "screen": "Storsal",
-      "start": "2026-08-02T14:50:00",
-      "end": "2026-08-02T16:30:00",
-      "dayKey": "2026-08-02",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92760/purchase?kanal=dxf",
-      "eventId": "92760",
-      "promoterId": "202",
-      "sold": 8,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 278,
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      },
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ]
-    },
-    {
-      "id": "EDI20240688-2026-08-02T16:00:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-02T16:00:00",
-      "end": "2026-08-02T18:34:49",
-      "dayKey": "2026-08-02",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92769/purchase?kanal=dxf",
-      "eventId": "92769",
-      "promoterId": "202",
-      "sold": 67,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 43,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure"
-      ]
-    },
-    {
-      "id": "EDI20260819-2026-08-02T17:10:00-Storsal",
-      "title": "Vaiana",
-      "screen": "Storsal",
-      "start": "2026-08-02T17:10:00",
-      "end": "2026-08-02T19:15:51",
-      "dayKey": "2026-08-02",
-      "runningMinutes": 115,
-      "runningLabel": "1 t. 55 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/00979151e340722952a4e453830b15b8bb625663-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92758/purchase?kanal=dxf",
-      "eventId": "92758",
-      "promoterId": "202",
-      "sold": 18,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 268,
-      "ratings": {
-        "imdb": {
-          "value": 5.8,
-          "id": "tt27419466",
-          "url": "https://www.imdb.com/title/tt27419466/"
-        },
-        "letterboxd": {
-          "value": 2.71,
-          "url": "https://letterboxd.com/film/moana/"
-        },
-        "tomatoes": {
-          "value": 88,
-          "url": "https://www.rottentomatoes.com/m/moana_2026"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure",
-        "Comedy"
-      ]
-    },
-    {
-      "id": "UIP20241680-2026-08-02T19:15:00-Kinosal",
-      "title": "The Odyssey",
-      "screen": "Kinosal",
-      "start": "2026-08-02T19:15:00",
-      "end": "2026-08-02T22:17:23",
-      "dayKey": "2026-08-02",
-      "runningMinutes": 172,
-      "runningLabel": "2 t. 52 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/714c2df548403065609d371f42c15d648ba1c429-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92756/purchase?kanal=dxf",
-      "eventId": "92756",
-      "promoterId": "202",
-      "sold": 64,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 46,
-      "ratings": {
-        "imdb": {
-          "value": 8.5,
-          "id": "tt33764258",
-          "url": "https://www.imdb.com/title/tt33764258/"
-        },
-        "letterboxd": {
-          "value": 4.37,
-          "url": "https://letterboxd.com/film/the-odyssey-2026/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/the_odyssey_2026"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ]
-    },
-    {
-      "id": "EDI20240688-2026-08-02T20:00:00-Storsal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Storsal",
-      "start": "2026-08-02T20:00:00",
-      "end": "2026-08-02T22:35:00",
-      "dayKey": "2026-08-02",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92729/purchase?kanal=dxf",
-      "eventId": "92729",
-      "promoterId": "202",
-      "sold": 65,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 243,
-      "available": 178,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "genres": [
-        "Action",
-        "Adventure"
-      ]
-    },
     {
       "id": "UIP20241749-2026-08-03T16:50:00-Kinosal",
       "title": "Minions & monstre",
@@ -16895,7 +16680,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17112,7 +16897,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17334,7 +17119,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17497,7 +17282,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17664,7 +17449,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17747,7 +17532,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17906,7 +17691,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18030,7 +17815,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18199,7 +17984,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18528,7 +18313,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18697,7 +18482,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18741,7 +18526,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18784,7 +18569,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18865,7 +18650,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18955,7 +18740,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19084,7 +18869,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19174,7 +18959,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19342,7 +19127,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19471,7 +19256,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19610,7 +19395,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19727,7 +19512,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19771,7 +19556,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19865,7 +19650,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19945,7 +19730,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20022,7 +19807,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20160,7 +19945,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.07,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20296,7 +20081,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20341,7 +20126,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.07,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20471,7 +20256,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20555,7 +20340,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93474/purchase?kanal=dxf",
       "eventId": "93474",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 12,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20573,8 +20358,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 102
+      "capacity": 108,
+      "available": 96
     },
     {
       "id": "EDI20261644-2026-12-01T17:00:00-Kinosal",
@@ -20612,7 +20397,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.07,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20667,8 +20452,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 105,
-      "available": 100
+      "capacity": 110,
+      "available": 105
     },
     {
       "id": "EDI20261644-2026-12-02T17:00:00-Kinosal",
@@ -20706,7 +20491,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.07,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20742,7 +20527,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93859/purchase?kanal=dxf",
       "eventId": "93859",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20753,7 +20538,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 105
+      "available": 99
     },
     {
       "id": "NOR20240691-2026-12-03T17:00:00-Kinosal",
@@ -20782,18 +20567,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93838/purchase?kanal=dxf",
       "eventId": "93838",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 12,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 106,
+      "available": 94
     },
     {
       "id": "EDI20261644-2026-12-03T17:30:00-Storsal",
@@ -20831,7 +20616,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.07,
+          "value": 3.06,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20840,8 +20625,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20251030-2026-12-03T19:30:00-Kinosal",
@@ -20878,7 +20663,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.96,
+          "value": 3.95,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20934,8 +20719,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20260849-2026-12-04T16:50:00-Kinosal",
@@ -20968,7 +20753,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.8,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         }
@@ -21105,6 +20890,53 @@
       "available": 110
     },
     {
+      "id": "EDI20260369-2026-12-06T19:45:00-Kinosal",
+      "title": "Wild Horse Nine",
+      "screen": "Kinosal",
+      "start": "2026-12-06T19:45:00",
+      "end": "2026-12-06T21:51:22",
+      "dayKey": "2026-12-06",
+      "runningMinutes": 116,
+      "runningLabel": "1 t. 56 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "director": "Martin McDonagh",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/8a91c477621741a420bc5b7e29666ad3f7d40d4f-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93825/purchase?kanal=dxf",
+      "eventId": "93825",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.1,
+          "id": "tt15799564",
+          "url": "https://www.imdb.com/title/tt15799564/"
+        },
+        "letterboxd": {
+          "value": 4.14,
+          "url": "https://letterboxd.com/film/wild-horse-nine/"
+        },
+        "tomatoes": {
+          "value": 92,
+          "url": "https://www.rottentomatoes.com/m/wild_horse_nine"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
       "id": "EDI20251703-2026-12-15T13:00:00-Kinosal",
       "title": "Velkommen til familien",
       "screen": "Kinosal",
@@ -21128,7 +20960,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 89,
+      "sold": 91,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21139,7 +20971,7 @@
       },
       "reserved": 0,
       "capacity": 109,
-      "available": 20
+      "available": 18
     },
     {
       "id": "EDI20251703-2026-12-15T19:30:00-Kinosal",
@@ -21183,7 +21015,7 @@
       "title": "Dune: Part Three",
       "screen": "Storsal",
       "start": "2026-12-15T20:00:00",
-      "end": "2026-12-15T22:30:00",
+      "end": "2026-12-15T22:40:00",
       "dayKey": "2026-12-15",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
@@ -21208,15 +21040,15 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 245,
-      "available": 229
+      "capacity": 246,
+      "available": 230
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
       "start": "2026-12-16T20:00:00",
-      "end": "2026-12-16T22:55:00",
+      "end": "2026-12-16T22:40:00",
       "dayKey": "2026-12-16",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
@@ -21237,19 +21069,19 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93227/purchase?kanal=dxf",
       "eventId": "93227",
       "promoterId": "202",
-      "sold": 68,
+      "sold": 72,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 42
+      "available": 38
     },
     {
       "id": "BVI20200545-2026-12-17T19:15:00-Kinosal",
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
       "start": "2026-12-17T19:15:00",
-      "end": "2026-12-17T22:10:00",
+      "end": "2026-12-17T21:55:00",
       "dayKey": "2026-12-17",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
@@ -21270,19 +21102,19 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 24,
+      "sold": 26,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 86
+      "capacity": 108,
+      "available": 82
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
       "title": "Dune: Part Three",
       "screen": "Storsal",
       "start": "2026-12-17T20:00:00",
-      "end": "2026-12-17T22:30:00",
+      "end": "2026-12-17T22:40:00",
       "dayKey": "2026-12-17",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
@@ -21315,7 +21147,7 @@
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
       "start": "2026-12-18T17:00:00",
-      "end": "2026-12-18T19:55:00",
+      "end": "2026-12-18T19:40:00",
       "dayKey": "2026-12-18",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
@@ -21348,7 +21180,7 @@
       "title": "Avengers: Doomsday",
       "screen": "Storsal",
       "start": "2026-12-18T20:00:00",
-      "end": "2026-12-18T22:55:00",
+      "end": "2026-12-18T22:40:00",
       "dayKey": "2026-12-18",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
