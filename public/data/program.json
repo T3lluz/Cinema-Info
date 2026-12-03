@@ -1,194 +1,7 @@
 {
-  "updatedAt": "2026-12-02T18:12:11.920Z",
+  "updatedAt": "2026-12-03T13:17:06.572Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20260819-2026-08-04T16:50:00-Kinosal",
-      "title": "Vaiana",
-      "screen": "Kinosal",
-      "start": "2026-08-04T16:50:00",
-      "end": "2026-08-04T18:55:51",
-      "dayKey": "2026-08-04",
-      "runningMinutes": 115,
-      "runningLabel": "1 t. 55 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Thomas Kail",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/00979151e340722952a4e453830b15b8bb625663-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92700/purchase?kanal=dxf",
-      "eventId": "92700",
-      "promoterId": "202",
-      "sold": 29,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 81,
-      "ratings": {
-        "imdb": {
-          "value": 5.8,
-          "id": "tt27419466",
-          "url": "https://www.imdb.com/title/tt27419466/"
-        },
-        "letterboxd": {
-          "value": 2.71,
-          "url": "https://letterboxd.com/film/moana/"
-        },
-        "tomatoes": {
-          "value": 88,
-          "url": "https://www.rottentomatoes.com/m/moana_2026"
-        }
-      }
-    },
-    {
-      "id": "EDI20260556-2026-08-04T17:30:00-Storsal",
-      "title": "Superhunden Charlie",
-      "screen": "Storsal",
-      "start": "2026-08-04T17:30:00",
-      "end": "2026-08-04T19:11:36",
-      "dayKey": "2026-08-04",
-      "runningMinutes": 95,
-      "runningLabel": "1 t. 35 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Comedy",
-        "Family"
-      ],
-      "director": "Shea Wageman",
-      "premiere": "2026-07-17",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/eb6e013b74dca3128a5e20492a01d569fd5b4c13-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92701/purchase?kanal=dxf",
-      "eventId": "92701",
-      "promoterId": "202",
-      "sold": 8,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 278,
-      "ratings": {
-        "imdb": {
-          "value": 5.3,
-          "id": "tt29612071",
-          "url": "https://www.imdb.com/title/tt29612071/"
-        },
-        "letterboxd": {
-          "value": 2.33,
-          "url": "https://letterboxd.com/film/charlie-the-wonderdog/"
-        },
-        "tomatoes": {
-          "value": 74,
-          "url": "https://www.rottentomatoes.com/m/charlie_the_wonderdog"
-        }
-      }
-    },
-    {
-      "id": "EDI20240688-2026-08-04T19:30:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-04T19:30:00",
-      "end": "2026-08-04T22:05:00",
-      "dayKey": "2026-08-04",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92699/purchase?kanal=dxf",
-      "eventId": "92699",
-      "promoterId": "202",
-      "sold": 102,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 8,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      }
-    },
-    {
-      "id": "EDI20260626-2026-08-04T20:15:00-Storsal",
-      "title": "Evil Dead Burn",
-      "screen": "Storsal",
-      "start": "2026-08-04T20:15:00",
-      "end": "2026-08-04T22:16:00",
-      "dayKey": "2026-08-04",
-      "runningMinutes": 110,
-      "runningLabel": "1 t. 50 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Horror"
-      ],
-      "director": "Sébastien Vanicek",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/e55446677a8ed02cd0cfa40238c2230e94ba00df-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92731/purchase?kanal=dxf",
-      "eventId": "92731",
-      "promoterId": "202",
-      "sold": 12,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 274,
-      "ratings": {
-        "imdb": {
-          "value": 6.4,
-          "id": "tt31170389",
-          "url": "https://www.imdb.com/title/tt31170389/"
-        },
-        "letterboxd": {
-          "value": 3.1,
-          "url": "https://letterboxd.com/film/evil-dead-burn/"
-        },
-        "tomatoes": {
-          "value": 74,
-          "url": "https://www.rottentomatoes.com/m/evil_dead_burn"
-        }
-      }
-    },
     {
       "id": "EDI20260556-2026-08-05T16:50:00-Kinosal",
       "title": "Superhunden Charlie",
@@ -18353,7 +18166,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18477,7 +18290,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18696,7 +18509,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18954,7 +18767,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19222,7 +19035,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19383,7 +19196,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19477,7 +19290,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19677,11 +19490,11 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -19772,7 +19585,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -19818,11 +19631,11 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -19953,7 +19766,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20036,11 +19849,11 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -20083,7 +19896,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20224,7 +20037,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20270,11 +20083,11 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -20318,7 +20131,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20354,7 +20167,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93859/purchase?kanal=dxf",
       "eventId": "93859",
       "promoterId": "202",
-      "sold": 17,
+      "sold": 37,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20365,7 +20178,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 93
+      "available": 73
     },
     {
       "id": "NOR20240691-2026-12-03T17:00:00-Kinosal",
@@ -20394,7 +20207,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93838/purchase?kanal=dxf",
       "eventId": "93838",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 24,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20405,7 +20218,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 90
+      "available": 86
     },
     {
       "id": "EDI20261644-2026-12-03T17:30:00-Storsal",
@@ -20443,7 +20256,7 @@
           "url": "https://www.imdb.com/title/tt38077943/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/hexed-2026/"
         },
         "tomatoes": {
@@ -20481,7 +20294,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93837/purchase?kanal=dxf",
       "eventId": "93837",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20490,7 +20303,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20499,8 +20312,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 104
+      "capacity": 109,
+      "available": 99
     },
     {
       "id": "EDI20251675-2026-12-03T20:15:00-Storsal",
@@ -20583,6 +20396,10 @@
           "value": 6.9,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.29,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
@@ -20634,8 +20451,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20251703-2026-12-04T19:00:00-Kinosal",
@@ -20718,8 +20535,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "UIP20241718-2026-12-04T21:30:00-Kinosal",
@@ -20748,7 +20565,13 @@
       "promoterId": "202",
       "sold": 1,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "imdb": {
+          "value": 6.4,
+          "id": "tt32432428",
+          "url": "https://www.imdb.com/title/tt32432428/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
       "available": 109
@@ -20835,11 +20658,15 @@
           "value": 6.9,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.29,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20251030-2026-12-05T17:20:00-Kinosal",
@@ -20876,7 +20703,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.94,
+          "value": 3.93,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20897,7 +20724,7 @@
       "dayKey": "2026-12-05",
       "runningMinutes": 105,
       "runningLabel": "1 t. 45 min.",
-      "age": "Tillatt for alle",
+      "age": "6 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -20922,17 +20749,17 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20261707-2026-12-05T20:30:00-Storsal",
@@ -20978,8 +20805,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "UIP20241718-2026-12-05T21:00:00-Kinosal",
@@ -21008,7 +20835,13 @@
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "imdb": {
+          "value": 6.4,
+          "id": "tt32432428",
+          "url": "https://www.imdb.com/title/tt32432428/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
       "available": 110
@@ -21135,6 +20968,10 @@
           "value": 6.9,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.29,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
@@ -21175,8 +21012,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 284,
-      "available": 282
+      "capacity": 286,
+      "available": 284
     },
     {
       "id": "EDI20260369-2026-12-06T19:45:00-Kinosal",
@@ -21252,7 +21089,13 @@
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "imdb": {
+          "value": 6.4,
+          "id": "tt32432428",
+          "url": "https://www.imdb.com/title/tt32432428/"
+        }
+      },
       "reserved": 0,
       "capacity": 286,
       "available": 286
@@ -21354,7 +21197,7 @@
       "dayKey": "2026-12-08",
       "runningMinutes": 105,
       "runningLabel": "1 t. 45 min.",
-      "age": "Tillatt for alle",
+      "age": "6 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -21379,11 +21222,11 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 87,
+          "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -21437,6 +21280,44 @@
       "reserved": 0,
       "capacity": 286,
       "available": 286
+    },
+    {
+      "id": "UIP20241718-2026-12-08T20:30:00-Kinosal",
+      "title": "Violent Night 2",
+      "screen": "Kinosal",
+      "start": "2026-12-08T20:30:00",
+      "end": "2026-12-08T22:30:00",
+      "dayKey": "2026-12-08",
+      "runningMinutes": 110,
+      "runningLabel": "1 t. 50 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "director": "Tommy Wirkola",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/516c1eee0a0e5b8a8de321d87f9752271cd37fe0-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93657/purchase?kanal=dxf",
+      "eventId": "93657",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.4,
+          "id": "tt32432428",
+          "url": "https://www.imdb.com/title/tt32432428/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
     },
     {
       "id": "EDI20260369-2026-12-09T20:00:00-Kinosal",
@@ -21509,7 +21390,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 96,
+      "sold": 99,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21520,7 +21401,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 14
+      "available": 11
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -21583,7 +21464,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 37,
+      "sold": 42,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21594,7 +21475,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 73
+      "available": 68
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -21655,12 +21536,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93227/purchase?kanal=dxf",
       "eventId": "93227",
       "promoterId": "202",
-      "sold": 80,
+      "sold": 82,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 30
+      "available": 28
     },
     {
       "id": "BVI20200545-2026-12-17T19:15:00-Kinosal",
@@ -21754,12 +21635,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 26,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 107,
-      "available": 87
+      "available": 81
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
@@ -21787,12 +21668,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 246,
-      "available": 238
+      "capacity": 236,
+      "available": 218
     }
   ]
 }
