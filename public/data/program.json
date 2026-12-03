@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:17:06.572Z",
+  "updatedAt": "2026-12-03T22:05:16.024Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -16404,7 +16404,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -17789,7 +17789,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -18079,7 +18079,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -18337,7 +18337,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -18814,7 +18814,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -18988,7 +18988,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -19243,7 +19243,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -20207,7 +20207,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93838/purchase?kanal=dxf",
       "eventId": "93838",
       "promoterId": "202",
-      "sold": 24,
+      "sold": 33,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20218,7 +20218,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 86
+      "available": 77
     },
     {
       "id": "EDI20261644-2026-12-03T17:30:00-Storsal",
@@ -20247,7 +20247,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93836/purchase?kanal=dxf",
       "eventId": "93836",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20266,7 +20266,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "EDI20251030-2026-12-03T19:30:00-Kinosal",
@@ -20312,8 +20312,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 109,
-      "available": 99
+      "capacity": 110,
+      "available": 100
     },
     {
       "id": "EDI20251675-2026-12-03T20:15:00-Storsal",
@@ -20350,7 +20350,7 @@
           "url": "https://www.imdb.com/title/tt38773219/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/ebenezer-2026/"
         },
         "tomatoes": {
@@ -20389,22 +20389,22 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93648/purchase?kanal=dxf",
       "eventId": "93648",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.8,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.29,
+          "value": 3.28,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 108,
+      "available": 106
     },
     {
       "id": "EDI20261109-2026-12-04T17:30:00-Storsal",
@@ -20442,7 +20442,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -20478,7 +20478,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93869/purchase?kanal=dxf",
       "eventId": "93869",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20489,7 +20489,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 104
     },
     {
       "id": "EDI20260369-2026-12-04T20:30:00-Storsal",
@@ -20567,7 +20567,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         }
@@ -20603,7 +20603,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93736/purchase?kanal=dxf",
       "eventId": "93736",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20612,7 +20612,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -20622,7 +20622,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20260849-2026-12-05T15:30:00-Storsal",
@@ -20655,12 +20655,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.8,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.29,
+          "value": 3.28,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20837,7 +20837,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         }
@@ -20873,7 +20873,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93827/purchase?kanal=dxf",
       "eventId": "93827",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20882,7 +20882,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -20891,8 +20891,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 107,
+      "available": 104
     },
     {
       "id": "NOR20240691-2026-12-06T15:30:00-Storsal",
@@ -20931,8 +20931,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 282
+      "capacity": 246,
+      "available": 242
     },
     {
       "id": "EDI20260849-2026-12-06T17:30:00-Kinosal",
@@ -20965,12 +20965,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.8,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.29,
+          "value": 3.28,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21012,8 +21012,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 284
+      "capacity": 246,
+      "available": 244
     },
     {
       "id": "EDI20260369-2026-12-06T19:45:00-Kinosal",
@@ -21091,14 +21091,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "NOR20240691-2026-12-08T16:00:00-Kinosal",
@@ -21176,7 +21176,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.06,
+          "value": 3.05,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -21185,8 +21185,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20250806-2026-12-08T18:00:00-Kinosal",
@@ -21278,8 +21278,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "UIP20241718-2026-12-08T20:30:00-Kinosal",
@@ -21310,7 +21310,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         }
@@ -21511,6 +21511,39 @@
       "available": 230
     },
     {
+      "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-16T16:45:00",
+      "end": "2026-12-16T19:25:00",
+      "dayKey": "2026-12-16",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": null,
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
+      "eventId": "93866",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
@@ -21672,8 +21705,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 236,
-      "available": 218
+      "capacity": 246,
+      "available": 228
     }
   ]
 }
