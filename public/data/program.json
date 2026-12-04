@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T11:30:50.583Z",
+  "updatedAt": "2026-12-04T19:41:11.990Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -20200,7 +20200,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93648/purchase?kanal=dxf",
       "eventId": "93648",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20215,7 +20215,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 108
+      "available": 106
     },
     {
       "id": "EDI20261109-2026-12-04T17:30:00-Storsal",
@@ -20244,7 +20244,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93647/purchase?kanal=dxf",
       "eventId": "93647",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 14,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20263,7 +20263,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 243
+      "available": 232
     },
     {
       "id": "EDI20251703-2026-12-04T19:00:00-Kinosal",
@@ -20289,7 +20289,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93869/purchase?kanal=dxf",
       "eventId": "93869",
       "promoterId": "202",
-      "sold": 10,
+      "sold": 22,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20299,8 +20299,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 106,
-      "available": 96
+      "capacity": 110,
+      "available": 88
     },
     {
       "id": "EDI20260369-2026-12-04T20:30:00-Storsal",
@@ -20374,7 +20374,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93685/purchase?kanal=dxf",
       "eventId": "93685",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20383,13 +20383,13 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.84,
+          "value": 2.83,
           "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 104
     },
     {
       "id": "EDI20261109-2026-12-05T14:50:00-Kinosal",
@@ -20555,7 +20555,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93861/purchase?kanal=dxf",
       "eventId": "93861",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20574,7 +20574,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "EDI20261707-2026-12-05T20:30:00-Storsal",
@@ -20657,7 +20657,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.84,
+          "value": 2.83,
           "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
@@ -20710,8 +20710,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "NOR20240691-2026-12-06T15:30:00-Storsal",
@@ -20915,7 +20915,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.84,
+          "value": 2.83,
           "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
@@ -21138,8 +21138,56 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.84,
+          "value": 2.83,
           "url": "https://letterboxd.com/film/violent-night-2/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20261109-2026-12-09T17:00:00-Kinosal",
+      "title": "Katten med hatten",
+      "screen": "Kinosal",
+      "start": "2026-12-09T17:00:00",
+      "end": "2026-12-09T18:57:00",
+      "dayKey": "2026-12-09",
+      "runningMinutes": 107,
+      "runningLabel": "1 t. 47 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/051358c6db07b7d5eb86cc8bc9374ff3715237ec-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93865/purchase?kanal=dxf",
+      "eventId": "93865",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt2321555",
+          "url": "https://www.imdb.com/title/tt2321555/"
+        },
+        "letterboxd": {
+          "value": 3.05,
+          "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
         }
       },
       "reserved": 0,
@@ -21194,6 +21242,90 @@
       "available": 110
     },
     {
+      "id": "NOR20240691-2026-12-10T17:00:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-10T17:00:00",
+      "end": "2026-12-10T18:22:32",
+      "dayKey": "2026-12-10",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93894/purchase?kanal=dxf",
+      "eventId": "93894",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20260849-2026-12-10T17:30:00-Storsal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Storsal",
+      "start": "2026-12-10T17:30:00",
+      "end": "2026-12-10T19:06:41",
+      "dayKey": "2026-12-10",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93878/purchase?kanal=dxf",
+      "eventId": "93878",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.8,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.26,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "EDI20251703-2026-12-15T13:00:00-Kinosal",
       "title": "Velkommen til familien",
       "screen": "Kinosal",
@@ -21217,7 +21349,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 99,
+      "sold": 101,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21228,7 +21360,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 11
+      "available": 9
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -21264,8 +21396,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 262,
-      "available": 258
+      "capacity": 258,
+      "available": 254
     },
     {
       "id": "EDI20251703-2026-12-15T19:30:00-Kinosal",
@@ -21429,11 +21561,11 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 28,
+      "sold": 30,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 108,
+      "capacity": 110,
       "available": 80
     },
     {
@@ -21495,12 +21627,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 26,
+      "sold": 30,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 107,
-      "available": 81
+      "available": 77
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
