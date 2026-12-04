@@ -1,196 +1,7 @@
 {
-  "updatedAt": "2026-12-03T22:05:16.024Z",
+  "updatedAt": "2026-12-04T11:30:50.583Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20260556-2026-08-05T16:50:00-Kinosal",
-      "title": "Superhunden Charlie",
-      "screen": "Kinosal",
-      "start": "2026-08-05T16:50:00",
-      "end": "2026-08-05T18:31:45",
-      "dayKey": "2026-08-05",
-      "runningMinutes": 95,
-      "runningLabel": "1 t. 35 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Comedy",
-        "Family"
-      ],
-      "director": "Shea Wageman",
-      "premiere": "2026-07-17",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/eb6e013b74dca3128a5e20492a01d569fd5b4c13-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92752/purchase?kanal=dxf",
-      "eventId": "92752",
-      "promoterId": "202",
-      "sold": 3,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 107,
-      "ratings": {
-        "imdb": {
-          "value": 5.3,
-          "id": "tt29612071",
-          "url": "https://www.imdb.com/title/tt29612071/"
-        },
-        "letterboxd": {
-          "value": 2.33,
-          "url": "https://letterboxd.com/film/charlie-the-wonderdog/"
-        },
-        "tomatoes": {
-          "value": 74,
-          "url": "https://www.rottentomatoes.com/m/charlie_the_wonderdog"
-        }
-      }
-    },
-    {
-      "id": "UIP20241749-2026-08-05T17:30:00-Storsal",
-      "title": "Minions & monstre",
-      "screen": "Storsal",
-      "start": "2026-08-05T17:30:00",
-      "end": "2026-08-05T19:10:00",
-      "dayKey": "2026-08-05",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Pierre Coffin",
-      "premiere": "2026-07-01",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92743/purchase?kanal=dxf",
-      "eventId": "92743",
-      "promoterId": "202",
-      "sold": 23,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 286,
-      "available": 263,
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      }
-    },
-    {
-      "id": "UIP20241680-2026-08-05T19:15:00-Kinosal",
-      "title": "The Odyssey",
-      "screen": "Kinosal",
-      "start": "2026-08-05T19:15:00",
-      "end": "2026-08-05T22:17:23",
-      "dayKey": "2026-08-05",
-      "runningMinutes": 172,
-      "runningLabel": "2 t. 52 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "director": "Christopher Nolan",
-      "premiere": "2026-07-17",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/714c2df548403065609d371f42c15d648ba1c429-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92739/purchase?kanal=dxf",
-      "eventId": "92739",
-      "promoterId": "202",
-      "sold": 56,
-      "eventStatus": "ok",
-      "reserved": 0,
-      "capacity": 110,
-      "available": 54,
-      "ratings": {
-        "imdb": {
-          "value": 8.5,
-          "id": "tt33764258",
-          "url": "https://www.imdb.com/title/tt33764258/"
-        },
-        "letterboxd": {
-          "value": 4.37,
-          "url": "https://letterboxd.com/film/the-odyssey-2026/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/the_odyssey_2026"
-        }
-      }
-    },
-    {
-      "id": "EDI20240688-2026-08-05T20:00:00-Storsal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Storsal",
-      "start": "2026-08-05T20:00:00",
-      "end": "2026-08-05T22:34:49",
-      "dayKey": "2026-08-05",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92782/purchase?kanal=dxf",
-      "eventId": "92782",
-      "promoterId": "202",
-      "sold": 72,
-      "eventStatus": "ok",
-      "reserved": 2,
-      "capacity": 246,
-      "available": 172,
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      }
-    },
     {
       "id": "UIP20241749-2026-08-06T17:00:00-Kinosal",
       "title": "Minions & monstre",
@@ -20398,13 +20209,13 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.28,
+          "value": 3.26,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 106
+      "capacity": 110,
+      "available": 108
     },
     {
       "id": "EDI20261109-2026-12-04T17:30:00-Storsal",
@@ -20433,7 +20244,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93647/purchase?kanal=dxf",
       "eventId": "93647",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20452,7 +20263,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 243
     },
     {
       "id": "EDI20251703-2026-12-04T19:00:00-Kinosal",
@@ -20478,7 +20289,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93869/purchase?kanal=dxf",
       "eventId": "93869",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20488,8 +20299,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 104
+      "capacity": 106,
+      "available": 96
     },
     {
       "id": "EDI20260369-2026-12-04T20:30:00-Storsal",
@@ -20563,18 +20374,22 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93685/purchase?kanal=dxf",
       "eventId": "93685",
       "promoterId": "202",
-      "sold": 1,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
           "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
+        },
+        "letterboxd": {
+          "value": 2.84,
+          "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 109
+      "available": 107
     },
     {
       "id": "EDI20261109-2026-12-05T14:50:00-Kinosal",
@@ -20660,7 +20475,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.28,
+          "value": 3.26,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20840,6 +20655,10 @@
           "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
+        },
+        "letterboxd": {
+          "value": 2.84,
+          "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
       "reserved": 0,
@@ -20921,7 +20740,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93829/purchase?kanal=dxf",
       "eventId": "93829",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20932,7 +20751,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 235
     },
     {
       "id": "EDI20260849-2026-12-06T17:30:00-Kinosal",
@@ -20970,7 +20789,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.28,
+          "value": 3.26,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21094,6 +20913,10 @@
           "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
+        },
+        "letterboxd": {
+          "value": 2.84,
+          "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
       "reserved": 0,
@@ -21313,6 +21136,10 @@
           "value": 6.2,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
+        },
+        "letterboxd": {
+          "value": 2.84,
+          "url": "https://letterboxd.com/film/violent-night-2/"
         }
       },
       "reserved": 0,
@@ -21602,12 +21429,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 26,
+      "sold": 28,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 84
+      "capacity": 108,
+      "available": 80
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
