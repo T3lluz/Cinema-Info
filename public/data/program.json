@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:18:17.784Z",
+  "updatedAt": "2026-12-05T19:12:25.291Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -20017,7 +20017,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20235,7 +20235,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93736/purchase?kanal=dxf",
       "eventId": "93736",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20254,7 +20254,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 97
     },
     {
       "id": "EDI20260849-2026-12-05T15:30:00-Storsal",
@@ -20283,11 +20283,11 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93737/purchase?kanal=dxf",
       "eventId": "93737",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20298,7 +20298,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 233
     },
     {
       "id": "EDI20251030-2026-12-05T17:20:00-Kinosal",
@@ -20326,7 +20326,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93882/purchase?kanal=dxf",
       "eventId": "93882",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20345,7 +20345,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 102
     },
     {
       "id": "EDI20250806-2026-12-05T18:00:00-Storsal",
@@ -20372,7 +20372,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93861/purchase?kanal=dxf",
       "eventId": "93861",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20391,7 +20391,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 239
     },
     {
       "id": "EDI20261707-2026-12-05T20:30:00-Storsal",
@@ -20419,7 +20419,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93848/purchase?kanal=dxf",
       "eventId": "93848",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20438,7 +20438,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "UIP20241718-2026-12-05T21:00:00-Kinosal",
@@ -20465,7 +20465,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93738/purchase?kanal=dxf",
       "eventId": "93738",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20484,7 +20484,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20261109-2026-12-06T14:50:00-Kinosal",
@@ -20561,7 +20561,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93829/purchase?kanal=dxf",
       "eventId": "93829",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20572,7 +20572,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 235
+      "available": 233
     },
     {
       "id": "EDI20260849-2026-12-06T17:30:00-Kinosal",
@@ -20605,7 +20605,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20681,7 +20681,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93825/purchase?kanal=dxf",
       "eventId": "93825",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20699,8 +20699,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 106,
+      "available": 102
     },
     {
       "id": "UIP20241718-2026-12-06T20:30:00-Storsal",
@@ -20785,8 +20785,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 60,
-      "available": 60
+      "capacity": 79,
+      "available": 79
     },
     {
       "id": "EDI20261109-2026-12-08T17:00:00-Storsal",
@@ -21137,11 +21137,11 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93878/purchase?kanal=dxf",
       "eventId": "93878",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -21151,8 +21151,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 283,
+      "available": 280
     },
     {
       "id": "EDI20251703-2026-12-15T13:00:00-Kinosal",
@@ -21178,7 +21178,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 101,
+      "sold": 102,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21188,8 +21188,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 9
+      "capacity": 109,
+      "available": 7
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -21252,7 +21252,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 42,
+      "sold": 45,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21262,8 +21262,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 68
+      "capacity": 108,
+      "available": 63
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -21291,12 +21291,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93119/purchase?kanal=dxf",
       "eventId": "93119",
       "promoterId": "202",
-      "sold": 16,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 230
+      "available": 228
     },
     {
       "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
@@ -21460,8 +21460,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 98,
-      "available": 59
+      "capacity": 107,
+      "available": 68
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
@@ -21489,12 +21489,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 18,
+      "sold": 20,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 228
+      "available": 226
     }
   ]
 }
