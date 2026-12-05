@@ -1,194 +1,7 @@
 {
-  "updatedAt": "2026-12-04T19:41:11.990Z",
+  "updatedAt": "2026-12-05T04:18:17.784Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "UIP20241749-2026-08-06T17:00:00-Kinosal",
-      "title": "Minions & monstre",
-      "screen": "Kinosal",
-      "start": "2026-08-06T17:00:00",
-      "end": "2026-08-06T18:40:00",
-      "dayKey": "2026-08-06",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Pierre Coffin",
-      "premiere": "2026-07-01",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92492/purchase?kanal=dxf",
-      "eventId": "92492",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 104
-    },
-    {
-      "id": "EDI20260819-2026-08-06T17:30:00-Storsal",
-      "title": "Vaiana",
-      "screen": "Storsal",
-      "start": "2026-08-06T17:30:00",
-      "end": "2026-08-06T19:35:51",
-      "dayKey": "2026-08-06",
-      "runningMinutes": 115,
-      "runningLabel": "1 t. 55 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Thomas Kail",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/00979151e340722952a4e453830b15b8bb625663-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92772/purchase?kanal=dxf",
-      "eventId": "92772",
-      "promoterId": "202",
-      "sold": 2,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.8,
-          "id": "tt27419466",
-          "url": "https://www.imdb.com/title/tt27419466/"
-        },
-        "letterboxd": {
-          "value": 2.71,
-          "url": "https://letterboxd.com/film/moana/"
-        },
-        "tomatoes": {
-          "value": 88,
-          "url": "https://www.rottentomatoes.com/m/moana_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 244
-    },
-    {
-      "id": "EDI20240688-2026-08-06T19:30:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-06T19:30:00",
-      "end": "2026-08-06T22:05:00",
-      "dayKey": "2026-08-06",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92491/purchase?kanal=dxf",
-      "eventId": "92491",
-      "promoterId": "202",
-      "sold": 27,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 83
-    },
-    {
-      "id": "EDI20260626-2026-08-06T20:15:00-Storsal",
-      "title": "Evil Dead Burn",
-      "screen": "Storsal",
-      "start": "2026-08-06T20:15:00",
-      "end": "2026-08-06T22:16:00",
-      "dayKey": "2026-08-06",
-      "runningMinutes": 110,
-      "runningLabel": "1 t. 50 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Horror"
-      ],
-      "director": "Sébastien Vanicek",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/e55446677a8ed02cd0cfa40238c2230e94ba00df-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92751/purchase?kanal=dxf",
-      "eventId": "92751",
-      "promoterId": "202",
-      "sold": 2,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.4,
-          "id": "tt31170389",
-          "url": "https://www.imdb.com/title/tt31170389/"
-        },
-        "letterboxd": {
-          "value": 3.1,
-          "url": "https://letterboxd.com/film/evil-dead-burn/"
-        },
-        "tomatoes": {
-          "value": 74,
-          "url": "https://www.rottentomatoes.com/m/evil_dead_burn"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 244
-    },
     {
       "id": "EDI20251106-2026-08-07T17:00:00-Kinosal",
       "title": "Paw Patrol: Dinofilmen",
@@ -17977,7 +17790,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18101,7 +17914,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18320,7 +18133,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18578,7 +18391,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -18846,7 +18659,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19007,7 +18820,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19101,7 +18914,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19301,7 +19114,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -19442,7 +19255,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -19660,7 +19473,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -19707,7 +19520,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -19894,7 +19707,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20114,7 +19927,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20209,7 +20022,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.26,
+          "value": 3.25,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20383,8 +20196,12 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.83,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/violent-night-2/"
+        },
+        "tomatoes": {
+          "value": 74,
+          "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
       "reserved": 0,
@@ -20475,7 +20292,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.26,
+          "value": 3.25,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20518,7 +20335,7 @@
           "url": "https://www.imdb.com/title/tt32558705/"
         },
         "letterboxd": {
-          "value": 3.93,
+          "value": 3.92,
           "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/"
         },
         "tomatoes": {
@@ -20564,7 +20381,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20657,8 +20474,12 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.83,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/violent-night-2/"
+        },
+        "tomatoes": {
+          "value": 74,
+          "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
       "reserved": 0,
@@ -20789,7 +20610,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.26,
+          "value": 3.25,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20915,8 +20736,12 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.83,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/violent-night-2/"
+        },
+        "tomatoes": {
+          "value": 74,
+          "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
       "reserved": 0,
@@ -21045,7 +20870,7 @@
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.05,
+          "value": 3.04,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -21138,8 +20963,12 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.83,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/violent-night-2/"
+        },
+        "tomatoes": {
+          "value": 74,
+          "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
       "reserved": 0,
@@ -21317,7 +21146,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.26,
+          "value": 3.25,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21627,12 +21456,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 30,
+      "sold": 39,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 107,
-      "available": 77
+      "capacity": 98,
+      "available": 59
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
