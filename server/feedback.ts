@@ -1,6 +1,6 @@
 /**
  * Feedback from the people using the app, kept on the server for the
- * feedback hub (`server/hub.html`, served on the admin port only).
+ * admin page (`server/admin.html`, Feedback tab, tailnet only).
  *
  * One JSON file is plenty: a handful of notes a week, read by one person.
  * Writes go through a queue and land with a rename, so a crash mid-write
@@ -20,6 +20,8 @@ export type Feedback = {
   context: Record<string, string>;
   /** Salted hash of the sender's address: spots a flood, names nobody. */
   sender: string;
+  /** The account that sent it ("tailnet" for Fredde's own devices). */
+  account?: string;
   doneAt?: string;
 };
 
@@ -42,6 +44,12 @@ let file = "";
 let items: Feedback[] = [];
 let writing: Promise<void> = Promise.resolve();
 let salt = "";
+/** Bumped on every write, so the admin page's poll notices any change. */
+let version = 0;
+
+export function feedbackVersion() {
+  return version;
+}
 
 export async function startFeedback(dataDir: string) {
   file = `${dataDir}/feedback.json`;
@@ -61,6 +69,7 @@ export async function startFeedback(dataDir: string) {
 }
 
 function save() {
+  version++;
   const snapshot = JSON.stringify(items, null, 2);
   writing = writing.then(async () => {
     const tmp = `${file}.tmp`;
@@ -82,7 +91,11 @@ function clip(value: unknown, max: number) {
 }
 
 /** Validate and store one note. Returns the stored note or an error. */
-export async function addFeedback(body: Record<string, unknown>, ip: string) {
+export async function addFeedback(
+  body: Record<string, unknown>,
+  ip: string,
+  account = "",
+) {
   const message = clip(body.message, MAX_MESSAGE);
   if (message.length < 3) return { error: "message required" as const };
   const kind = KINDS.has(body.kind as FeedbackKind)
@@ -108,6 +121,7 @@ export async function addFeedback(body: Record<string, unknown>, ip: string) {
     context,
     sender: await senderHash(ip),
   };
+  if (account) note.account = account.slice(0, 40);
   items.push(note);
   await save();
   return { note };

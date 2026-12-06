@@ -12,7 +12,7 @@
  * while before asking again, and the app reads DX itself as it always
  * has.
  */
-import { S, hooks, LIVE_URL, PREVIEW_SCANNED, todayKey } from "./core.js?v=dev";
+import { S, hooks, LIVE_URL, PREVIEW_SCANNED, checkGate, todayKey } from "./core.js?v=dev";
 import { applyServerLive } from "./data.js?v=dev";
 import { applyServerSeats, knownHallKeys } from "./seats.js?v=dev";
 
@@ -49,6 +49,7 @@ async function fetchLive() {
       headers,
       signal: ctrl.signal,
     });
+    checkGate(res);
     if (res.status === 304 && lastBody) return lastBody;
     if (!res.ok) throw new Error(`live ${res.status}`);
     const body = await res.json();

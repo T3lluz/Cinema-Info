@@ -22,8 +22,11 @@ full product description and data model.
 - `server/` is the Deno server on t3lluz.com (`server/main.ts`): it serves
   the app at `/CinemaInfo/`, mounts both handlers under `/CinemaInfo/api`,
   prefetches live DX figures (`server/live.ts`, read by `public/js/live.js`
-  through `/api/live`) and stores staff feedback for the private hub
-  (`server/hub.html`). Typecheck with `deno check server/main.ts`.
+  through `/api/live`), keeps the sign-in gate (`server/access.ts`,
+  `server/gate.html`: accounts Fredde lets in, the tailnet goes straight
+  through) and serves the tailnet-only admin page at `/CinemaInfo/admin/`
+  (`server/admin.html`: requests, people, invites, push and mail alerts,
+  staff feedback). Typecheck with `deno check server/main.ts`.
   Deployment: `deploy/server/README.md`.
 
 ### Running the app (primary dev workflow)

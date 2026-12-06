@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="nb" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f2ef">
+<meta name="color-scheme" content="light dark">
+<title>Buen kino · Logg inn</title>
+<link rel="manifest" href="/CinemaInfo/manifest.webmanifest">
+<link rel="icon" href="/CinemaInfo/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/CinemaInfo/assets/apple-touch-icon.png">
+<script>
+  // Same theme as the app, before the first frame.
+  try {
+    var p = JSON.parse(localStorage.getItem("cinemaInfoPrefs") || "{}");
+    var dark = p.theme === "dark" || (p.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0c0c0e" : "#f4f2ef";
+    if (p.lang === "en") document.documentElement.lang = "en";
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bg: #f4f2ef; --card: #fff; --sunk: #eeebe7; --ink: #1a1612; --ink-2: #5d5750; --ink-3: #8e877f;
+    --line: rgba(30,24,18,.085); --line-strong: rgba(30,24,18,.15);
+    --accent: #d0202e; --accent-text: #b81a27; --accent-soft: rgba(208,32,46,.1);
+    --live: #138a43; --live-soft: rgba(19,138,67,.12); --soon: #b45309; --soon-soft: rgba(217,119,6,.14);
+    --shadow: 0 1px 2px rgba(30,24,18,.05), 0 12px 40px rgba(30,24,18,.08);
+    --ease: cubic-bezier(.22,1,.36,1);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0c0e; --card: #17171a; --sunk: #222226; --ink: #f4f4f3; --ink-2: #aaa59f; --ink-3: #77726c;
+    --line: rgba(255,255,255,.075); --line-strong: rgba(255,255,255,.14);
+    --accent: #ff4757; --accent-text: #ff6b78; --accent-soft: rgba(255,71,87,.15);
+    --live: #3ddc84; --live-soft: rgba(61,220,132,.14); --soon: #fbbf24; --soon-soft: rgba(251,191,36,.15);
+    --shadow: 0 22px 60px rgba(0,0,0,.55);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100dvh; display: grid; place-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.45; font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main { width: 100%; max-width: 400px; }
+  .top { display: flex; align-items: center; gap: 12px; margin: 0 4px 18px; }
+  .top img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 6px 18px rgba(208,32,46,.28); }
+  .brand { flex: 1; min-width: 0; }
+  .brand b { display: block; font-size: 20px; letter-spacing: -.02em; }
+  .brand span { color: var(--ink-3); font-size: 13.5px; }
+  .lang { display: inline-flex; background: var(--sunk); border-radius: 10px; padding: 3px; }
+  .lang button { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 650;
+    padding: 5px 9px; border-radius: 7px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+    padding: 22px 20px 20px; animation: rise .45s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.99); } }
+  h1 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.02em; line-height: 1.2; }
+  .lead { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--sunk); border-radius: 13px; padding: 3px; margin-bottom: 18px; }
+  .tabs button { border: 0; background: none; font: inherit; font-weight: 650; font-size: 14.5px; color: var(--ink-2);
+    padding: 9px 0; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s; }
+  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.05); }
+
+  form { display: grid; gap: 13px; }
+  label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
+  label small { font-weight: 500; color: var(--ink-3); }
+  .field { position: relative; }
+  input, textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--sunk);
+    border: 1.5px solid transparent; border-radius: 13px; padding: 12px 14px; outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  textarea { resize: vertical; min-height: 74px; max-height: 200px; }
+  input:focus, textarea:focus { border-color: var(--accent); background: var(--card); }
+  input[aria-invalid="true"] { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); }
+  .field input { padding-right: 76px; }
+  .peek { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none;
+    color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 650; padding: 8px 10px; border-radius: 9px; cursor: pointer; }
+  .peek:hover { background: var(--line); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--ink); font: inherit; font-weight: 650; font-size: 15px;
+    padding: 12px 16px; border-radius: 13px; cursor: pointer; text-decoration: none; transition: transform .12s, opacity .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.wide { width: 100%; margin-top: 4px; }
+  .link { border: 0; background: none; color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 650;
+    padding: 6px 0; cursor: pointer; text-decoration: none; }
+
+  .err { margin: 0; color: var(--accent-text); background: var(--accent-soft); border-radius: 11px; padding: 9px 12px; font-size: 14px; }
+  .err:empty { display: none; }
+  .note { margin: 0 0 16px; font-size: 14px; border-radius: 13px; padding: 11px 13px; background: var(--live-soft); color: var(--ink); }
+  .note.warn { background: var(--soon-soft); }
+  .foot { margin: 16px 4px 0; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+  /* Waiting */
+  .wait { text-align: center; padding-top: 8px; }
+  .pulse { position: relative; width: 92px; height: 92px; margin: 6px auto 18px; }
+  .pulse::before, .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--soon-soft);
+    animation: ring 2.4s var(--ease) infinite; }
+  .pulse::after { animation-delay: 1.2s; }
+  .pulse span { position: absolute; inset: 14px; border-radius: 50%; background: var(--soon-soft); display: grid; place-items: center; color: var(--soon); }
+  .pulse svg { width: 34px; height: 34px; }
+  .pulse.ok::before, .pulse.ok::after, .pulse.ok span { background: var(--live-soft); color: var(--live); }
+  .pulse.no::before, .pulse.no::after { animation: none; opacity: 0; }
+  .pulse.no span { background: var(--accent-soft); color: var(--accent); }
+  @keyframes ring { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse::before, .pulse::after, .card { animation: none; } }
+  .who { display: grid; gap: 2px; background: var(--sunk); border-radius: 14px; padding: 12px 14px; margin: 18px 0 14px; text-align: left; font-size: 14px; }
+  .who b { font-size: 15.5px; }
+  .who span { color: var(--ink-3); }
+  .dots { display: inline-flex; gap: 4px; margin-left: 2px; vertical-align: middle; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .3; animation: blink 1.4s infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 40% { opacity: 1; } }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .loading { display: grid; place-items: center; min-height: 180px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="/CinemaInfo/assets/favicon.svg" alt="" width="44" height="44">
+    <div class="brand"><b>Buen kino</b><span>Cinema Info</span></div>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="nb" aria-pressed="true">NO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="card" id="card" aria-live="polite"><div class="loading">…</div></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+(() => {
+  const API = "/CinemaInfo/api/access";
+  const APP = "/CinemaInfo/";
+  const card = document.getElementById("card");
+  const foot = document.getElementById("foot");
+  const params = new URLSearchParams(location.search);
+  const inviteCode = params.get("invite") || "";
+  const resetCode = params.get("reset") || "";
+  const onLoginPage = /\/login\/?$/i.test(location.pathname);
+
+  const T = {
+    nb: {
+      title: "Buen kino · Logg inn",
+      login: "Logg inn", register: "Lag bruker",
+      loginTitle: "Logg inn", loginLead: "Cinema Info er bare for folk som er sluppet inn. Logg inn med brukeren din, på hvilken som helst enhet.",
+      registerTitle: "Lag bruker", registerLead: "Lag en bruker og be om å bli sluppet inn. Fredde får beskjed med en gang.",
+      inviteTitle: "Du er invitert", inviteLead: "Lag en bruker, så kommer du rett inn.", inviteFor: "Invitasjon til {name}.",
+      inviteBad: "Den invitasjonslenken er brukt eller utløpt. Du kan fortsatt lage bruker og be om å bli sluppet inn.",
+      name: "Navn", namePh: "Ola Nordmann",
+      username: "Brukernavn", usernamePh: "ola", usernameHint: "små bokstaver og tall",
+      password: "Passord", passwordNew: "Velg passord", passwordHint: "minst 8 tegn", passwordAgain: "Gjenta passordet",
+      note: "Hvem er du?", noteHint: "valgfritt", notePh: "F.eks. jobber i kiosken på Buen",
+      show: "Vis", hide: "Skjul",
+      doLogin: "Logg inn", doRegister: "Be om tilgang", doRegisterInvite: "Lag bruker", working: "Et øyeblikk…",
+      noAccount: "Har du ikke bruker?", haveAccount: "Har du allerede bruker?",
+      forgot: "Glemt passordet? Spør Fredde om en lenke for å velge nytt.",
+      waitTitle: "Venter på å bli sluppet inn",
+      waitLead: "Fredde har fått beskjed. Siden åpner appen av seg selv når du er sluppet inn.",
+      waitAsked: "Spurte {ago}",
+      waitLater: "Du kan lukke siden. Logg inn igjen senere, på hvilken som helst enhet.",
+      inTitle: "Du er sluppet inn", inLead: "Åpner Cinema Info…", openApp: "Åpne appen",
+      deniedTitle: "Ikke denne gangen", deniedLead: "Fredde har sagt nei til denne forespørselen. Snakk med ham hvis du mener det er feil.",
+      revokedTitle: "Tilgangen er slått av", revokedLead: "Brukeren din har ikke tilgang lenger. Snakk med Fredde hvis du mener det er feil.",
+      logout: "Logg ut", otherUser: "Logg inn som en annen",
+      resetTitle: "Velg nytt passord", resetLead: "For {name} (@{username}). Andre enheter blir logget ut.", doReset: "Lagre passord",
+      resetBad: "Den lenken er brukt eller utløpt. Spør Fredde om en ny.",
+      tailnet: "Du er på tailnet, så appen er åpen for deg uten bruker.",
+      justNow: "akkurat nå", minAgo: "for {n} min siden", hAgo: "for {n} t siden", dAgo: "for {n} dager siden",
+      e_name: "Skriv navnet ditt.", e_username: "Brukernavn er 3–32 tegn: små bokstaver, tall, punktum, bindestrek eller understrek.",
+      "e_password-short": "Passordet må ha minst 8 tegn.", "e_password-long": "Passordet er for langt.",
+      e_mismatch: "Passordene er ikke like.", e_taken: "Det brukernavnet er tatt.",
+      e_invite: "Den invitasjonslenken er brukt eller utløpt.", e_full: "Mange venter allerede. Prøv igjen senere.",
+      e_wrong: "Feil brukernavn eller passord.", e_rate: "For mange forsøk. Vent noen minutter.",
+      e_reset: "Den lenken er brukt eller utløpt.", e_network: "Fikk ikke kontakt. Sjekk nettet og prøv igjen.",
+      e_other: "Noe gikk galt. Prøv igjen.",
+    },
+    en: {
+      title: "Buen kino · Sign in",
+      login: "Sign in", register: "Create account",
+      loginTitle: "Sign in", loginLead: "Cinema Info is only for people who have been let in. Sign in with your account, on any device.",
+      registerTitle: "Create an account", registerLead: "Make an account and ask to be let in. Fredde hears about it right away.",
+      inviteTitle: "You're invited", inviteLead: "Make an account and you're straight in.", inviteFor: "Invite for {name}.",
+      inviteBad: "That invite link was used already or has run out. You can still make an account and ask to be let in.",
+      name: "Name", namePh: "Ola Nordmann",
+      username: "Username", usernamePh: "ola", usernameHint: "lowercase letters and digits",
+      password: "Password", passwordNew: "Choose a password", passwordHint: "at least 8 characters", passwordAgain: "Repeat the password",
+      note: "Who are you?", noteHint: "optional", notePh: "For example: works in the kiosk at Buen",
+      show: "Show", hide: "Hide",
+      doLogin: "Sign in", doRegister: "Ask for access", doRegisterInvite: "Create account", working: "One moment…",
+      noAccount: "No account yet?", haveAccount: "Already have an account?",
+      forgot: "Forgot your password? Ask Fredde for a link to pick a new one.",
+      waitTitle: "Waiting to be let in",
+      waitLead: "Fredde has been told. This page opens the app by itself once you're let in.",
+      waitAsked: "Asked {ago}",
+      waitLater: "You can close this page. Sign in again later, on any device.",
+      inTitle: "You're in", inLead: "Opening Cinema Info…", openApp: "Open the app",
+      deniedTitle: "Not this time", deniedLead: "Fredde said no to this request. Talk to him if you think that's a mistake.",
+      revokedTitle: "Your access is off", revokedLead: "Your account can't open the app any more. Talk to Fredde if you think that's a mistake.",
+      logout: "Sign out", otherUser: "Sign in as someone else",
+      resetTitle: "Choose a new password", resetLead: "For {name} (@{username}). Other devices get signed out.", doReset: "Save password",
+      resetBad: "That link was used already or has run out. Ask Fredde for a new one.",
+      tailnet: "You're on the tailnet, so the app is open to you without an account.",
+      justNow: "just now", minAgo: "{n} min ago", hAgo: "{n} h ago", dAgo: "{n} days ago",
+      e_name: "Write your name.", e_username: "Usernames are 3–32 lowercase letters, digits, dots, dashes or underscores.",
+      "e_password-short": "The password needs at least 8 characters.", "e_password-long": "That password is too long.",
+      e_mismatch: "The passwords don't match.", e_taken: "That username is taken.",
+      e_invite: "That invite link was used already or has run out.", e_full: "A lot of people are waiting already. Try again later.",
+      e_wrong: "Wrong username or password.", e_rate: "Too many tries. Wait a few minutes.",
+      e_reset: "That link was used already or has run out.", e_network: "Couldn't reach the server. Check your connection and try again.",
+      e_other: "Something went wrong. Try again.",
+    },
+  };
+
+  let lang = document.documentElement.lang === "en" ? "en" : "nb";
+  let me = null;          // { status, user, tailnet }
+  let view = inviteCode ? "register" : "login";
+  let invite = null;      // { ok, name }
+  let reset = null;       // { ok, name, username }
+  let busy = false;
+  let drawn = "";
+  let timer = 0;
+  const kept = {};        // what was typed, kept across language switches and redraws
+
+  const t = (k, vars) => String(T[lang][k] ?? T.nb[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars?.[v] ?? "");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function ago(iso) {
+    const s = (Date.now() - Date.parse(iso)) / 1000;
+    if (s < 60) return t("justNow");
+    if (s < 3600) return t("minAgo", { n: Math.floor(s / 60) });
+    if (s < 86400) return t("hAgo", { n: Math.floor(s / 3600) });
+    return t("dAgo", { n: Math.floor(s / 86400) });
+  }
+
+  const ICON = {
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>',
+  };
+
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    document.title = t("title");
+    for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === next));
+    try {
+      const p = JSON.parse(localStorage.getItem("cinemaInfoPrefs") || "{}");
+      p.lang = next;
+      localStorage.setItem("cinemaInfoPrefs", JSON.stringify(p));
+    } catch {}
+    keep();
+    drawn = "";
+    draw();
+  }
+
+  /* —— Talking to the server —— */
+
+  async function call(route, body) {
+    try {
+      const res = await fetch(`${API}/${route}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Cinema": "1" },
+        body: JSON.stringify(body || {}),
+        credentials: "same-origin",
+      });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    } catch {
+      return { ok: false, status: 0, data: { code: "network" } };
+    }
+  }
+
+  let round = 0;
+  async function check() {
+    const mine = ++round;
+    clearTimeout(timer);
+    try {
+      const res = await fetch(`${API}/me`, { cache: "no-store", credentials: "same-origin" });
+      if (mine !== round) return;
+      if (res.ok) {
+        me = await res.json();
+        draw();
+      }
+    } catch {}
+    if (mine === round) schedule();
+  }
+
+  /** Waiting pages ask every few seconds, so a yes opens the app at once. */
+  function schedule() {
+    clearTimeout(timer);
+    const s = me?.status;
+    if (s === "waiting") timer = setTimeout(check, document.hidden ? 20000 : 3000);
+    else if (s === "denied" || s === "revoked") timer = setTimeout(check, document.hidden ? 60000 : 15000);
+  }
+
+  /* —— Drawing —— */
+
+  function keep() {
+    for (const el of card.querySelectorAll("input[name], textarea[name]")) {
+      if (el.type !== "password" && el.name !== "website") kept[el.name] = el.value;
+    }
+  }
+
+  function field(name, { type = "text", label, hint = "", ph = "", auto = "", extra = "" }) {
+    const value = type === "password" ? "" : esc(kept[name] || "");
+    const input = type === "textarea"
+      ? `<textarea name="${name}" maxlength="300" placeholder="${esc(ph)}" ${extra}>${value}</textarea>`
+      : `<input name="${name}" type="${type}" value="${value}" placeholder="${esc(ph)}" autocomplete="${auto}" ${extra}>`;
+    const peek = type === "password" ? `<button type="button" class="peek" data-peek>${esc(t("show"))}</button>` : "";
+    return `<label>${esc(label)}${hint ? ` <small>${esc(hint)}</small>` : ""}
+      ${peek ? `<span class="field">${input}${peek}</span>` : input}</label>`;
+  }
+
+  function loginForm() {
+    return `<form data-form="login" novalidate>
+      ${field("username", { label: t("username"), ph: t("usernamePh"), auto: "username", extra: 'autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" required' })}
+      ${field("password", { type: "password", label: t("password"), auto: "current-password", extra: 'maxlength="200" required enterkeyhint="go"' })}
+      <p class="err" role="alert"></p>
+      <button class="btn primary wide" type="submit">${esc(t("doLogin"))}</button>
+    </form>
+    <p class="foot" style="margin-top:14px">${esc(t("forgot"))}</p>`;
+  }
+
+  function registerForm() {
+    const invited = invite?.ok;
+    return `<form data-form="register" novalidate>
+      ${field("name", { label: t("name"), ph: invite?.name || t("namePh"), auto: "name", extra: 'maxlength="60" required' })}
+      ${field("username", { label: t("username"), hint: t("usernameHint"), ph: t("usernamePh"), auto: "username", extra: 'autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" required' })}
+      ${field("password", { type: "password", label: t("passwordNew"), hint: t("passwordHint"), auto: "new-password", extra: 'maxlength="200" minlength="8" required' })}
+      ${invited ? "" : field("note", { type: "textarea", label: t("note"), hint: t("noteHint"), ph: t("notePh") })}
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" role="alert"></p>
+      <button class="btn primary wide" type="submit">${esc(t(invited ? "doRegisterInvite" : "doRegister"))}</button>
+    </form>`;
+  }
+
+  function resetForm() {
+    return `<form data-form="reset" novalidate>
+      <input type="text" name="username" value="${esc(reset.username)}" autocomplete="username" hidden>
+      ${field("password", { type: "password", label: t("passwordNew"), hint: t("passwordHint"), auto: "new-password", extra: 'maxlength="200" minlength="8" required' })}
+      ${field("again", { type: "password", label: t("passwordAgain"), auto: "new-password", extra: 'maxlength="200" required' })}
+      <p class="err" role="alert"></p>
+      <button class="btn primary wide" type="submit">${esc(t("doReset"))}</button>
+    </form>`;
+  }
+
+  function statusCard(kind, title, lead, inner = "") {
+    return `<div class="wait">
+      <div class="pulse ${kind}"><span>${ICON[kind === "ok" ? "check" : kind === "no" ? "no" : "clock"]}</span></div>
+      <h1>${esc(title)}${kind === "" ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : ""}</h1>
+      <p class="lead" style="margin:0">${esc(lead)}</p>
+      ${inner}
+    </div>`;
+  }
+
+  function whoBox() {
+    const u = me.user;
+    return `<div class="who"><b>${esc(u.name)}</b><span>@${esc(u.username)} · ${esc(t("waitAsked", { ago: ago(u.createdAt) }))}</span></div>`;
+  }
+
+  function goToApp() {
+    // Reloading the same address now gets the app. A guard stops a loop
+    // if the server keeps answering with this page anyway.
+    const n = Number(sessionStorage.getItem("ciGateHops") || 0);
+    const at = Number(sessionStorage.getItem("ciGateAt") || 0);
+    const recent = Date.now() - at < 20000;
+    if (recent && n >= 3) return false;
+    sessionStorage.setItem("ciGateHops", String(recent ? n + 1 : 1));
+    sessionStorage.setItem("ciGateAt", String(Date.now()));
+    if (onLoginPage) location.replace(APP);
+    else location.reload();
+    return true;
+  }
+
+  function draw() {
+    if (busy) return;
+    // Until the server says who this is, a waiting visitor must not see the form flash.
+    if (!me) return;
+    const s = me.status || "none";
+    // Only redraw when something changed, so typing is never interrupted.
+    const sig = JSON.stringify([lang, s, view, me?.user?.name, invite?.ok, reset?.ok,
+      s === "waiting" ? Math.floor((Date.now() - Date.parse(me.user.createdAt)) / 60000) : 0]);
+    if (sig === drawn) return;
+    keep();
+    drawn = sig;
+    foot.textContent = "";
+
+    if (s === "approved" && !resetCode) {
+      card.innerHTML = statusCard("ok", t("inTitle"), t("inLead"), `<div class="row" style="margin-top:16px"><a class="btn primary" href="${APP}">${esc(t("openApp"))}</a></div>`);
+      goToApp();
+      return;
+    }
+    if (s === "waiting" && !resetCode) {
+      card.innerHTML = statusCard("", t("waitTitle"), t("waitLead"), whoBox() +
+        `<p class="foot" style="margin:0 0 14px">${esc(t("waitLater"))}</p>
+         <div class="row"><button class="btn" type="button" data-act="logout">${esc(t("logout"))}</button></div>`);
+      return;
+    }
+    if ((s === "denied" || s === "revoked") && !resetCode) {
+      card.innerHTML = statusCard("no", t(`${s}Title`), t(`${s}Lead`),
+        `<div class="row" style="margin-top:18px"><button class="btn" type="button" data-act="logout">${esc(t("otherUser"))}</button></div>`);
+      return;
+    }
+
+    if (resetCode) {
+      if (!reset) { card.innerHTML = '<div class="loading">…</div>'; return; }
+      card.innerHTML = reset.ok
+        ? `<h1>${esc(t("resetTitle"))}</h1><p class="lead">${esc(t("resetLead", { name: reset.name, username: reset.username }))}</p>${resetForm()}`
+        : `<h1>${esc(t("resetTitle"))}</h1><p class="note warn">${esc(t("resetBad"))}</p>
+           <a class="btn wide" href="${location.pathname}">${esc(t("login"))}</a>`;
+      return;
+    }
+
+    const isReg = view === "register";
+    const invited = isReg && invite?.ok;
+    card.innerHTML = `
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-view="login" aria-selected="${!isReg}">${esc(t("login"))}</button>
+        <button type="button" role="tab" data-view="register" aria-selected="${isReg}">${esc(t("register"))}</button>
+      </div>
+      <h1>${esc(t(invited ? "inviteTitle" : isReg ? "registerTitle" : "loginTitle"))}</h1>
+      <p class="lead">${esc(t(invited ? "inviteLead" : isReg ? "registerLead" : "loginLead"))}</p>
+      ${invited && invite.name ? `<p class="note">${esc(t("inviteFor", { name: invite.name }))}</p>` : ""}
+      ${isReg && inviteCode && invite && !invite.ok ? `<p class="note warn">${esc(t("inviteBad"))}</p>` : ""}
+      ${isReg ? registerForm() : loginForm()}`;
+    if (me?.tailnet) {
+      foot.innerHTML = `${esc(t("tailnet"))} <a class="link" href="${APP}">${esc(t("openApp"))}</a>`;
+    }
+    // Phones: no keyboard jumping up on open; desktops get the first field.
+    if (matchMedia("(hover: hover)").matches) card.querySelector("input:not([hidden]):not(.hp)")?.focus();
+  }
+
+  function showError(form, code) {
+    const el = form.querySelector(".err");
+    el.textContent = T[lang][`e_${code}`] ? t(`e_${code}`) : t("e_other");
+    const bad = { name: "name", username: "username", taken: "username", "password-short": "password", "password-long": "password", mismatch: "again" }[code];
+    for (const i of form.querySelectorAll("input")) i.removeAttribute("aria-invalid");
+    const target = bad && form.querySelector(`[name="${bad}"]`);
+    if (target) {
+      target.setAttribute("aria-invalid", "true");
+      target.focus();
+    }
+  }
+
+  async function submit(form) {
+    if (busy) return;
+    const kind = form.dataset.form;
+    const v = Object.fromEntries(new FormData(form));
+    const username = String(v.username || "").trim().toLowerCase();
+    // Checked here first, so the common slips need no round trip.
+    if (kind === "register") {
+      if (String(v.name || "").trim().length < 2) return showError(form, "name");
+      if (!/^[a-z0-9][a-z0-9._-]{1,30}[a-z0-9]$/.test(username)) return showError(form, "username");
+    }
+    if (kind === "login" && (!username || !v.password)) return showError(form, "wrong");
+    if (kind !== "login" && String(v.password || "").length < 8) return showError(form, "password-short");
+    if (kind === "reset" && v.password !== v.again) return showError(form, "mismatch");
+
+    const btn = form.querySelector("button[type=submit]");
+    const label = btn.textContent;
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = t("working");
+    const body = kind === "login" ? { username, password: v.password }
+      : kind === "register" ? { name: v.name, username, password: v.password, note: v.note || "", website: v.website || "", invite: invite?.ok ? inviteCode : "" }
+      : { code: resetCode, password: v.password };
+    const res = await call(kind, body);
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = label;
+    if (!res.ok) return showError(form, res.data.code || (res.status === 429 ? "rate" : "other"));
+    if (kind === "reset") history.replaceState(null, "", location.pathname);
+    me = { status: res.data.status, user: res.data.user, tailnet: me?.tailnet };
+    for (const k of Object.keys(kept)) delete kept[k];
+    if (kind === "reset") location.replace(APP);
+    else { drawn = ""; draw(); schedule(); }
+  }
+
+  /* —— Events —— */
+
+  document.addEventListener("click", async (e) => {
+    const l = e.target.closest("[data-lang]");
+    if (l) return setLang(l.dataset.lang);
+    const v = e.target.closest("[data-view]");
+    if (v && v.dataset.view !== view) {
+      keep();
+      view = v.dataset.view;
+      drawn = "";
+      return draw();
+    }
+    const peek = e.target.closest("[data-peek]");
+    if (peek) {
+      const input = peek.parentElement.querySelector("input");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      peek.textContent = t(show ? "hide" : "show");
+      return;
+    }
+    const act = e.target.closest("[data-act]");
+    if (act?.dataset.act === "logout") {
+      act.disabled = true;
+      await call("logout", {});
+      me = { status: "none", user: null, tailnet: me?.tailnet };
+      view = "login";
+      drawn = "";
+      draw();
+    }
+  });
+  card.addEventListener("submit", (e) => {
+    e.preventDefault();
+    submit(e.target);
+  });
+  card.addEventListener("input", (e) => {
+    if (e.target.name === "username") {
+      const pos = e.target.selectionStart;
+      const next = e.target.value.toLowerCase().replace(/\s+/g, "");
+      if (next !== e.target.value) {
+        e.target.value = next;
+        e.target.setSelectionRange?.(pos, pos);
+      }
+    }
+    e.target.removeAttribute("aria-invalid");
+  });
+  const catchUp = () => { if (!document.hidden && me && me.status !== "none") check(); };
+  document.addEventListener("visibilitychange", catchUp);
+  addEventListener("focus", catchUp);
+  addEventListener("online", catchUp);
+  // Back from the bfcache: what the page shows may be old.
+  addEventListener("pageshow", (e) => { if (e.persisted) { drawn = ""; check(); } });
+
+  setLang(lang);
+  (async () => {
+    const extras = [];
+    if (inviteCode) extras.push(fetch(`${API}/invite?code=${encodeURIComponent(inviteCode)}`).then((r) => r.json()).then((d) => (invite = d)).catch(() => (invite = { ok: false })));
+    if (resetCode) extras.push(fetch(`${API}/reset?code=${encodeURIComponent(resetCode)}`).then((r) => r.json()).then((d) => (reset = d)).catch(() => (reset = { ok: false })));
+    await Promise.all(extras);
+    await check();
+    if (!me) { me = { status: "none" }; draw(); }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -11,11 +11,13 @@ import {
   S,
   APP_VERSION_LABEL,
   FEEDBACK_URL,
+  checkGate,
   t,
   icon,
   escapeHtml,
 } from "./core.js?v=dev";
 import { toast, hapticTick } from "./ui.js?v=dev";
+import { account } from "./account.js?v=dev";
 
 const NAME_KEY = "cinemaInfoFeedbackName";
 const KINDS = ["bug", "idea", "other"];
@@ -156,6 +158,7 @@ async function send() {
     res = null;
   }
   setSending(false);
+  if (checkGate(res)) return;
 
   if (res?.ok) {
     draft = { kind: draft.kind, message: "" };
@@ -180,7 +183,7 @@ export function openFeedback() {
   }
   dialog.innerHTML = markup();
   dialog.querySelector(".fb-text").value = draft.message;
-  dialog.querySelector(".fb-name").value = savedName();
+  dialog.querySelector(".fb-name").value = savedName() || account.user?.name || "";
   setSending(false);
   dialog.showModal();
   // Phones: let the keyboard come up on purpose, not on open.

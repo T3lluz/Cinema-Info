@@ -1,0 +1,9 @@
+[Unit]
+Description=Mail Fredde when Cinema Info queues a note (someone asked to get in)
+
+[Path]
+DirectoryNotEmpty=%h/docker/cinema-info/data/outbox
+MakeDirectory=yes
+
+[Install]
+WantedBy=default.target

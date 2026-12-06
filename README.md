@@ -23,7 +23,9 @@ Mobile-friendly schedule for **Buen kino** — same info as the KinoProgram Chro
 - Optional tap haptics (Settings → Haptics), on by default; works in Chrome on Android
 - Optional DX account connection for **admissions** — how many of the sold tickets have been scanned
 - …and a **seat map** per showing: which seats are sold, and which of those are already inside
-- **Feedback** from Settings, straight to a private hub on the server
+- **Feedback** from Settings, straight to Fredde's admin page on the server
+- **Accounts**: only people Fredde has let in can open it. They make an
+  account, wait to be let in, and sign in on any device after that
 
 ## Staying live
 
@@ -192,6 +194,48 @@ Opened from the old home-screen icon, that page does not forward: it
 says the app has moved and links to the new address, so people add it
 again from there.
 
+## Who can open it
+
+Cinema Info shows live DX figures, so it is not open to everyone. Off
+Fredde's tailnet, opening any address under t3lluz.com/CinemaInfo shows
+a sign-in page in place of the app (Norwegian by default, English with
+one tap):
+
+1. **Lag bruker**: name, username, password, and an optional line on who
+   they are. The account starts out waiting.
+2. **Venter på å bli sluppet inn**: the page says so, and asks the server
+   every few seconds. Fredde gets a push on his phone and laptop and a
+   mail. The moment he lets them in, the page opens the app by itself.
+3. **Logg inn**: the same username and password on any other phone,
+   tablet or computer. Each device stays signed in for a year of use.
+
+Fredde decides on **t3lluz.com/CinemaInfo/admin/**, which answers only
+on his tailnet:
+
+| | |
+| --- | --- |
+| **Access** | who is waiting (Let in / Say no), everyone let in with their devices and last visit, and the ones he said no to or turned off |
+| **Invite links** | one link per person that skips the waiting: they make an account and are straight in. Works once, for a week |
+| **Password links** | for someone who forgot theirs: a one-time link (3 days) to choose a new one. No mail addresses are kept |
+| **Alerts** | push on this device (phone, laptop), mail on or off, a test button |
+| **Feedback** | what used to be the feedback hub |
+
+A request's push carries **Let in** and **Say no** buttons, so most of the
+time the admin page never needs opening. Turning someone off, or
+signing them out everywhere, takes effect on their next request: an open
+app goes back to the sign-in page within five seconds and says their
+access is off.
+
+Signed in, **Settings → Konto** shows who you are and has *Bytt passord*,
+*Logg ut* and *Logg ut overalt*. On the tailnet it links to the admin page
+instead. Fredde's own devices need no account there; off the tailnet he
+signs in like anyone else, so he makes one and lets himself in.
+
+The app files behind the gate are never public. `sw.js`, the manifest
+and the icons are, so installed apps keep updating and an install shows
+its icon before signing in. How it works on the server:
+[`deploy/server/README.md`](deploy/server/README.md).
+
 ## Updates
 
 Nobody is asked to update. Opening the app already runs the newest
@@ -213,9 +257,10 @@ the programme by itself every couple of minutes.
 **Settings → Tilbakemelding** opens a short form: what it is about (a
 bug, an idea, something else), a few words, and a name if they want to
 give one. The app version, the tab, the day and the screen size go
-along, so a bug report can be placed. Notes land in a hub on the server
-(`server/hub.html`, at feedback.t3lluz.com) that only answers on the
-maintainer's tailnet. The form lives in its own dialog, so the five-second
+along, so a bug report can be placed, and the name is filled in from
+the account. Notes land on the admin page's Feedback tab
+(t3lluz.com/CinemaInfo/admin/, tailnet only), with a push to Fredde's
+devices. feedback.t3lluz.com forwards there. The form lives in its own dialog, so the five-second
 beat never wipes what someone is halfway through typing.
 
 ## Layout
@@ -347,6 +392,8 @@ node scripts/dev-server.mjs                  # http://127.0.0.1:8080/ — reload
 
 Leave that process running. It serves `public/` and refreshes the open
 tab when HTML, JS, or data changes; CSS swaps in without a full reload.
+It has no sign-in gate: that lives in the Deno server. Its live figures
+come from t3lluz.com/CinemaInfo/api, which answers it on the tailnet.
 `python3 -m http.server 8080 --directory public` still works if you only
 need a static copy.
 
@@ -363,7 +410,7 @@ public/                 # what you serve / what the server publishes
   assets/               # favicon, apple-touch, PWA icons
 scripts/                # fetch snapshot, DX debug, regenerate icons
 supabase/               # the DX bridge and film lookups (Deno handlers)
-server/                 # the t3lluz.com server: app, prefetch, feedback hub
+server/                 # the t3lluz.com server: app, sign-in gate, admin, prefetch
 deploy/server/          # its compose file, deploy poller, public tunnel
 deploy/pages-redirect/  # what the old GitHub Pages address serves now
 ```

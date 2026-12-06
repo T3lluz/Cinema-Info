@@ -5,6 +5,11 @@
  * last-seen programme. Posters: cache first, they never change for a
  * given URL. Live DX and bridge calls are never cached.
  *
+ * Behind the sign-in gate on t3lluz.com: the sign-in page (marked with an
+ * X-Cinema-Gate header), /login and the admin page are never stored as
+ * the app, and a 401 from the gate is passed through so the page can go
+ * back to the sign-in screen.
+ *
  * Every `?v=dev` below (and in index.html and js/*.js) is replaced with
  * the build (the last commit that changed the app) on deploy by
  * scripts/stamp-version.mjs, so a new version always lands as a fresh
@@ -31,6 +36,7 @@ const PRECACHE = [
   "./js/ripple.js?v=dev",
   "./js/live.js?v=dev",
   "./js/feedback.js?v=dev",
+  "./js/account.js?v=dev",
   "./data/program.json",
   "./assets/favicon.svg",
   "./assets/apple-touch-icon.png",
@@ -88,9 +94,13 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // The server's own API (live feed, bridge, feedback) is never cached,
-  // whether it is same-origin (t3lluz.com) or not (the dev server).
+  // The server's own API (live feed, bridge, feedback, sign-in) is never
+  // cached, whether it is same-origin (t3lluz.com) or not (the dev server).
   if (url.pathname.includes("/api/")) return;
+
+  // The sign-in page and the admin page (which has its own worker) are
+  // never the app: straight to the network.
+  if (url.origin === self.location.origin && /\/(login|admin)(\/|$)/i.test(url.pathname)) return;
 
   if (
     LIVE_HOSTS.includes(url.hostname) ||
@@ -132,6 +142,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then(async (res) => {
+          // The gate answered instead of the app: show it, keep nothing.
+          if (res.headers.get("X-Cinema-Gate") || res.status === 401) return res;
           // Never let an error page overwrite the last good copy.
           if (res.ok) {
             const copy = res.clone();

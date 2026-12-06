@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Cinema Info admin</title>
+<link rel="icon" href="/CinemaInfo/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f4f2ef; --card: #fff; --sunk: #eeebe7; --ink: #1a1612; --ink-2: #5d5750; --ink-3: #8e877f;
+    --line: rgba(30,24,18,.09); --accent: #d0202e; --accent-text: #b81a27; --accent-soft: rgba(208,32,46,.1);
+    --bug: #d0202e; --idea: #2563eb; --other: #6b6560; --done: #138a43; --done-soft: rgba(19,138,67,.12);
+    --wait: #b45309; --wait-soft: rgba(217,119,6,.14);
+    --shadow: 0 1px 2px rgba(30,24,18,.05), 0 6px 20px rgba(30,24,18,.06);
+    color-scheme: light dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0c0e; --card: #17171a; --sunk: #222226; --ink: #f4f4f3; --ink-2: #aaa59f; --ink-3: #77726c;
+      --line: rgba(255,255,255,.08); --accent: #ff4757; --accent-text: #ff6b78; --accent-soft: rgba(255,71,87,.15);
+      --bug: #ff6b78; --idea: #6aa5ff; --other: #aaa59f; --done: #3ddc84; --done-soft: rgba(61,220,132,.14);
+      --wait: #fbbf24; --wait-soft: rgba(251,191,36,.15); --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+  main { max-width: 860px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px 70px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .title { display: flex; align-items: center; gap: 12px; }
+  .title img { width: 38px; height: 38px; border-radius: 10px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+  .sub { color: var(--ink-3); font-size: 13px; }
+  .health { font-size: 12.5px; color: var(--ink-3); text-align: right; }
+  .health b { color: var(--ink-2); font-weight: 600; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--ink-3); }
+  .dot.ok { background: var(--done); } .dot.bad { background: var(--accent); }
+
+  nav.tabs { display: flex; gap: 4px; background: var(--sunk); border-radius: 13px; padding: 4px; margin-bottom: 18px; position: sticky; top: 8px; z-index: 5; }
+  nav.tabs button { flex: 1; border: 0; background: none; color: var(--ink-2); font: inherit; font-weight: 650; font-size: 14px; padding: 9px 6px; border-radius: 10px; cursor: pointer; }
+  nav.tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 5px; border-radius: 10px; font-size: 12px; line-height: 20px; background: var(--line); color: var(--ink-2); }
+  .count.hot { background: var(--accent); color: #fff; }
+  .count:empty { display: none; }
+
+  section { margin-bottom: 26px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 0 0 10px 4px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .hint { color: var(--ink-3); font-size: 13.5px; margin: -4px 4px 12px; }
+  .list { display: grid; gap: 10px; }
+  .item { background: var(--card); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .item.req { border-color: color-mix(in srgb, var(--wait) 45%, transparent); }
+  .item.is-done, .item.is-off { opacity: .62; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+  .name { color: var(--ink); font-weight: 700; font-size: 15.5px; }
+  .handle { color: var(--ink-2); font-weight: 600; }
+  .pill { font-weight: 700; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; }
+  .pill.waiting { color: var(--wait); background: var(--wait-soft); }
+  .pill.approved { color: var(--done); background: var(--done-soft); }
+  .pill.denied, .pill.revoked { color: var(--accent); background: var(--accent-soft); }
+  .pill.invite { color: var(--idea); background: color-mix(in srgb, var(--idea) 12%, transparent); }
+  .kind { font-weight: 700; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; }
+  .kind.bug { color: var(--bug); background: color-mix(in srgb, var(--bug) 12%, transparent); }
+  .kind.idea { color: var(--idea); background: color-mix(in srgb, var(--idea) 12%, transparent); }
+  .kind.other { color: var(--other); background: color-mix(in srgb, var(--other) 14%, transparent); }
+  .msg { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 4px; font-size: 15px; }
+  .quote { margin: 8px 0 2px; padding: 8px 11px; background: var(--sunk); border-radius: 10px; font-size: 14.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+  .meta span { background: var(--sunk); border-radius: 6px; padding: 2px 7px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .top .actions { margin: 0 0 0 auto; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 650;
+    padding: 7px 12px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { background: var(--sunk); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.go { background: var(--done); border-color: transparent; color: #fff; }
+  .btn.go:hover { filter: brightness(1.05); }
+  .btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+  .btn.bad { color: var(--accent-text); }
+  .btn.big { padding: 10px 16px; font-size: 14.5px; }
+  details.more { margin-top: 10px; }
+  details.more summary { cursor: pointer; color: var(--ink-2); font-size: 13px; font-weight: 600; list-style: none; display: inline-block; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "▸ "; }
+  details.more[open] summary::before { content: "▾ "; }
+  .devices { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); display: grid; gap: 3px; }
+  .empty { text-align: center; color: var(--ink-3); padding: 34px 10px; background: var(--card); border: 1px dashed var(--line); border-radius: 16px; }
+  .empty b { display: block; color: var(--ink-2); font-size: 16px; margin-bottom: 2px; }
+  .err { background: var(--accent-soft); color: var(--accent-text); padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; display: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .seg { display: inline-flex; background: var(--sunk); border-radius: 11px; padding: 3px; }
+  .seg button { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  .seg .n { color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+  form.inline { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type=text] { flex: 1; min-width: 180px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; outline: none; }
+  input[type=text]:focus { border-color: var(--accent); }
+  .linkbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; background: var(--sunk); border-radius: 12px; padding: 10px 12px; }
+  .linkbox code { flex: 1; min-width: 200px; font-size: 12.5px; overflow-wrap: anywhere; color: var(--ink-2); }
+  .setting { display: flex; align-items: center; gap: 14px; justify-content: space-between; }
+  .setting p { margin: 2px 0 0; color: var(--ink-3); font-size: 13.5px; }
+  .switch { position: relative; width: 48px; height: 28px; border-radius: 14px; border: 0; background: var(--line); cursor: pointer; flex: none; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+  .switch[aria-checked="true"] { background: var(--done); }
+  .switch[aria-checked="true"]::after { transform: translateX(20px); }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 20; max-width: calc(100vw - 32px); }
+  .toast[hidden] { display: none; }
+  .stack { display: grid; gap: 10px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <img src="/CinemaInfo/assets/favicon.svg" alt="" width="38" height="38">
+      <div><h1>Cinema Info admin</h1><div class="sub">Tailnet only · <a href="/CinemaInfo/" style="color:inherit">open the app</a></div></div>
+    </div>
+    <div class="health" id="health"></div>
+  </header>
+  <div class="err" id="err"></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="access" aria-selected="true">Access<span class="count" id="cAccess"></span></button>
+    <button role="tab" data-tab="feedback" aria-selected="false">Feedback<span class="count" id="cFeedback"></span></button>
+    <button role="tab" data-tab="alerts" aria-selected="false">Alerts</button>
+  </nav>
+
+  <div data-pane="access">
+    <section id="requests">
+      <h2>Waiting to be let in</h2>
+      <div class="list" id="waiting"></div>
+    </section>
+    <section id="people">
+      <h2>People</h2>
+      <p class="hint">Everyone with an account. Turning someone off takes effect on their next request; they see "your access is off".</p>
+      <div class="bar">
+        <div class="seg" id="peopleSeg">
+          <button data-show="approved" aria-pressed="true">Let in<span class="n" id="nApproved"></span></button>
+          <button data-show="off" aria-pressed="false">Said no / off<span class="n" id="nOff"></span></button>
+        </div>
+      </div>
+      <div class="list" id="peopleList"></div>
+    </section>
+    <section id="invites">
+      <h2>Invite someone</h2>
+      <p class="hint">A link that lets one person make an account and get straight in, no waiting. Works once, runs out after a week.</p>
+      <form class="inline" id="inviteForm">
+        <input type="text" id="inviteName" maxlength="60" placeholder="Their name, for example Ola" aria-label="Their name">
+        <button class="btn primary" type="submit">Make link</button>
+      </form>
+      <div class="list" id="inviteList" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <div data-pane="feedback" hidden>
+    <section id="feedback">
+      <div class="bar">
+        <div class="seg" id="statusSeg">
+          <button data-status="new" aria-pressed="true">Open<span class="n" id="nOpen"></span></button>
+          <button data-status="done" aria-pressed="false">Done<span class="n" id="nDone"></span></button>
+          <button data-status="all" aria-pressed="false">All<span class="n" id="nAll"></span></button>
+        </div>
+        <div class="seg" id="kindSeg">
+          <button data-kind="all" aria-pressed="true">Everything</button>
+          <button data-kind="bug" aria-pressed="false">Bugs</button>
+          <button data-kind="idea" aria-pressed="false">Ideas</button>
+          <button data-kind="other" aria-pressed="false">Other</button>
+        </div>
+      </div>
+      <div class="list" id="fbList"></div>
+    </section>
+  </div>
+
+  <div data-pane="alerts" hidden>
+    <section id="alerts">
+      <h2>This device</h2>
+      <div class="item stack">
+        <div class="setting">
+          <div><b>Push notifications</b><p id="pushSay">Checking…</p></div>
+          <button class="btn primary big" type="button" id="pushBtn" hidden>Turn on</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Devices that get pushes</h2>
+      <p class="hint">A push for every new request, with Let in and Say no right on the notification. Turn it on here on your phone and on the laptop.</p>
+      <div class="list" id="pushList"></div>
+    </section>
+    <section>
+      <h2>Mail</h2>
+      <div class="item stack">
+        <div class="setting">
+          <div><b>Mail me new requests</b><p>Sent from your Gmail through Hermes, to the address in the server's .env (NOTIFY_EMAIL).</p></div>
+          <button class="switch" type="button" role="switch" id="mailSwitch" aria-checked="true" aria-label="Mail me new requests"></button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Check it works</h2>
+      <div class="item stack">
+        <div class="setting">
+          <div><b>Send a test</b><p>A push to every device above, and a mail if mail is on.</p></div>
+          <button class="btn big" type="button" id="testBtn">Send test</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(() => {
+  const API = "/CinemaInfo/admin/api";
+  const KIND = { bug: "Bug", idea: "Idea", other: "Other" };
+  const SITE = { pages: "GitHub Pages", t3lluz: "t3lluz.com", local: "local" };
+  const STATUS = { waiting: "Waiting", approved: "Let in", denied: "Said no", revoked: "Turned off" };
+  let state = null, v = "", tab = "access", people = "approved";
+  let fbFilter = { status: "new", kind: "all" };
+  let shownLink = null;  // { kind: "reset"|"invite", id, link }
+  let timer = 0;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function ago(iso) {
+    if (!iso) return "never";
+    const s = (Date.now() - (typeof iso === "number" ? iso : Date.parse(iso))) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return `${Math.round(s / 60)} min ago`;
+    if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+    return `${Math.round(s / 86400)} d ago`;
+  }
+  const until = (iso) => {
+    const d = Math.round((Date.parse(iso) - Date.now()) / 86400000);
+    return d <= 0 ? "today" : d === 1 ? "in 1 day" : `in ${d} days`;
+  };
+  const stamp = (iso) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  let toastTimer = 0;
+  function toast(text) {
+    const el = $("toast");
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (el.hidden = true), 2600);
+  }
+  function showErr(text) {
+    $("err").textContent = text;
+    $("err").style.display = text ? "block" : "none";
+  }
+
+  async function send(path, method = "POST", body) {
+    const res = await fetch(`${API}/${path}`, {
+      method,
+      headers: { "Content-Type": "application/json", "X-Cinema-Admin": "1" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  /* —— Drawing —— */
+
+  function linkBox(link) {
+    return `<div class="linkbox"><code>${esc(link)}</code>
+      <button class="btn" type="button" data-copy="${esc(link)}">Copy</button>
+      ${navigator.share ? `<button class="btn" type="button" data-share="${esc(link)}">Share</button>` : ""}</div>`;
+  }
+
+  function personCard(u, isReq) {
+    const devices = u.devices || [];
+    const meta = [
+      u.device && `asked on ${u.device}`,
+      u.country && `from ${u.country}`,
+      `account ${ago(u.createdAt)}`,
+      u.status === "approved" && `last seen ${ago(u.seenAt)}`,
+      u.decidedAt && u.status !== "waiting" && `${STATUS[u.status].toLowerCase()} ${ago(u.decidedAt)}`,
+    ].filter(Boolean);
+    const acts = isReq
+      ? `<button class="btn go big" data-user="${u.id}" data-do="approve">Let in</button>
+         <button class="btn bad big" data-user="${u.id}" data-do="deny">Say no</button>`
+      : u.status === "approved"
+        ? `<button class="btn" data-user="${u.id}" data-do="reset">Password link</button>
+           <button class="btn" data-user="${u.id}" data-do="signout" ${devices.length ? "" : "disabled"}>Sign out everywhere</button>
+           <button class="btn" data-user="${u.id}" data-do="rename">Rename</button>
+           <button class="btn bad" data-user="${u.id}" data-do="revoke">Turn off</button>`
+        : `<button class="btn go" data-user="${u.id}" data-do="approve">Let in</button>
+           <button class="btn" data-user="${u.id}" data-do="reset">Password link</button>
+           <button class="btn bad" data-user="${u.id}" data-do="delete">Delete</button>`;
+    const link = shownLink && shownLink.id === u.id ? linkBox(shownLink.link) +
+      `<p class="hint" style="margin:6px 2px 0">Send this to ${esc(u.name)}. It works once, for 3 days, and signs out their other devices.</p>` : "";
+    return `<article class="item ${isReq ? "req" : ""} ${u.status === "denied" || u.status === "revoked" ? "is-off" : ""}">
+      <div class="top">
+        <span class="name">${esc(u.name)}</span><span class="handle">@${esc(u.username)}</span>
+        ${isReq ? "" : `<span class="pill ${u.status}">${STATUS[u.status]}</span>`}
+        ${u.via === "invite" ? '<span class="pill invite">Invite</span>' : ""}
+        ${isReq ? `<span title="${esc(stamp(u.createdAt))}">${esc(ago(u.createdAt))}</span>` : ""}
+      </div>
+      ${u.note ? `<div class="quote">${esc(u.note)}</div>` : ""}
+      <div class="meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}${u.reset ? "<span>reset link out</span>" : ""}</div>
+      ${!isReq && devices.length ? `<details class="more"><summary>${devices.length} signed-in device${devices.length === 1 ? "" : "s"}</summary>
+        <ul class="devices">${devices.map((d) => `<li>${esc(d.device)} · ${esc(ago(d.seenAt))}</li>`).join("")}</ul></details>` : ""}
+      <div class="actions">${acts}</div>
+      ${link}
+    </article>`;
+  }
+
+  function drawAccess() {
+    const a = state.access;
+    const waiting = a.users.filter((u) => u.status === "waiting").sort((x, y) => x.createdAt.localeCompare(y.createdAt));
+    const approved = a.users.filter((u) => u.status === "approved");
+    const off = a.users.filter((u) => u.status === "denied" || u.status === "revoked");
+    $("waiting").innerHTML = waiting.length
+      ? waiting.map((u) => personCard(u, true)).join("")
+      : `<div class="empty"><b>Nobody waiting</b>New requests show up here, and as a push on your devices.</div>`;
+    $("nApproved").textContent = approved.length;
+    $("nOff").textContent = off.length;
+    const list = people === "approved" ? approved : off;
+    $("peopleList").innerHTML = list.length
+      ? list.map((u) => personCard(u, false)).join("")
+      : `<div class="empty"><b>${people === "approved" ? "Nobody let in yet" : "Nobody here"}</b>${people === "approved" ? "Let someone in from the requests above, or send an invite." : ""}</div>`;
+    $("inviteList").innerHTML = a.invites.map((i) => `<article class="item">
+      <div class="top"><span class="name">${esc(i.name || "Anyone")}</span><span>runs out ${esc(until(i.expires))}</span>
+        <span class="actions"><button class="btn bad" data-invite="${esc(i.code)}">Cancel</button></span></div>
+      ${linkBox(`${location.origin}/CinemaInfo/login?invite=${i.code}`)}
+    </article>`).join("");
+    const c = $("cAccess");
+    c.textContent = waiting.length || "";
+    c.classList.toggle("hot", waiting.length > 0);
+  }
+
+  function drawFeedback() {
+    const items = state.feedback.items;
+    const open = items.filter((f) => f.status === "new").length;
+    $("nOpen").textContent = open;
+    $("nDone").textContent = items.length - open;
+    $("nAll").textContent = items.length;
+    $("cFeedback").textContent = open || "";
+    const shown = items.filter((f) =>
+      (fbFilter.status === "all" || f.status === fbFilter.status) && (fbFilter.kind === "all" || f.kind === fbFilter.kind));
+    if (!shown.length) {
+      $("fbList").innerHTML = `<div class="empty"><b>${fbFilter.status === "new" ? "Inbox zero" : "Nothing here"}</b>${items.length ? "Try another filter." : "Feedback from the app lands here."}</div>`;
+      return;
+    }
+    $("fbList").innerHTML = shown.map((f) => {
+      const c = f.context || {};
+      const ctx = [c.version && `v${c.version}`, c.site && (SITE[c.site] || c.site), c.tab && `tab: ${c.tab}`, c.day && `day: ${c.day}`,
+        c.viewport, c.standalone === "yes" && "installed app", c.ua].filter(Boolean);
+      return `<article class="item ${f.status === "done" ? "is-done" : ""}">
+        <div class="top">
+          <span class="kind ${esc(f.kind)}">${esc(KIND[f.kind] || f.kind)}</span>
+          <span class="handle">${esc(f.name || "Anonymous")}</span>
+          ${f.account ? `<span>@${esc(f.account)}</span>` : ""}
+          <span title="${esc(stamp(f.at))}">${esc(ago(f.at))}</span>
+          <span class="actions">
+            <button class="btn" data-fb="${f.status === "done" ? "reopen" : "done"}" data-id="${esc(f.id)}">${f.status === "done" ? "Reopen" : "Mark done"}</button>
+            <button class="btn bad" data-fb="delete" data-id="${esc(f.id)}">Delete</button>
+          </span>
+        </div>
+        <div class="msg">${esc(f.message)}</div>
+        <div class="meta">${ctx.map((x) => `<span>${esc(x)}</span>`).join("")}<span title="Same code means same sender">from #${esc(f.sender)}</span></div>
+      </article>`;
+    }).join("");
+  }
+
+  function drawHealth() {
+    const h = state.health;
+    const ok = h.lastDxOk && (!h.lastDxErrorAt || h.lastDxOk > h.lastDxErrorAt);
+    $("health").innerHTML =
+      `<div><span class="dot ${ok ? "ok" : "bad"}"></span>DX ${ok ? "OK" : "failing"}, last answer ${esc(h.lastDxOk ? ago(h.lastDxOk) : "never")}</div>` +
+      `<div><b>${h.seatCharts}</b> seat charts · <b>${h.events}</b> showings · <b>${h.doorsOpen}</b> doors open</div>` +
+      (!ok && h.lastDxError ? `<div>${esc(h.lastDxError)}</div>` : "");
+  }
+
+  function drawAlerts() {
+    const a = state.access;
+    $("mailSwitch").setAttribute("aria-checked", String(!!a.settings.email));
+    $("pushList").innerHTML = a.push.length
+      ? a.push.map((p) => `<article class="item"><div class="top"><span class="name">${esc(p.device)}</span>
+          <span>${p.endpoint === myEndpoint ? "this device · " : ""}added ${esc(ago(p.createdAt))}</span>
+          <span class="actions"><button class="btn bad" data-unpush="${esc(p.id)}">Remove</button></span></div></article>`).join("")
+      : `<div class="empty"><b>No devices yet</b>Turn on push above, on each device you want pinged.</div>`;
+  }
+
+  function draw() {
+    if (!state) return;
+    // Keep what someone is typing, and where they are.
+    const focus = document.activeElement?.id;
+    drawAccess();
+    drawFeedback();
+    drawHealth();
+    drawAlerts();
+    if (focus) $(focus)?.focus();
+    const waiting = state.access.waiting;
+    document.title = waiting ? `(${waiting}) Cinema Info admin` : "Cinema Info admin";
+    navigator.setAppBadge?.(waiting || 0).catch?.(() => {});
+  }
+
+  /* —— Loading —— */
+
+  async function load(force = false) {
+    clearTimeout(timer);
+    try {
+      const res = await fetch(`${API}/state${force || !v ? "" : `?since=${encodeURIComponent(v)}`}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      showErr("");
+      if (!data.same) {
+        state = data;
+        v = data.v;
+        draw();
+      }
+    } catch (e) {
+      showErr(`Could not load: ${e.message}`);
+    }
+    timer = setTimeout(load, document.hidden ? 30000 : 4000);
+  }
+
+  /* —— Tabs —— */
+
+  function setTab(next) {
+    tab = next;
+    for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === next));
+    for (const p of document.querySelectorAll("[data-pane]")) p.hidden = p.dataset.pane !== next;
+  }
+  function fromHash() {
+    const h = location.hash.slice(1);
+    setTab(h === "feedback" ? "feedback" : h === "alerts" ? "alerts" : "access");
+    if (h === "people" || h === "invites" || h === "requests") $(h)?.scrollIntoView();
+  }
+  addEventListener("hashchange", fromHash);
+  fromHash();
+
+  /* —— Push on this device —— */
+
+  let myEndpoint = "";
+  async function pushStatus() {
+    const say = $("pushSay"), btn = $("pushBtn");
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      say.textContent = "This browser can't get push notifications here.";
+      btn.hidden = true;
+      return;
+    }
+    if (Notification.permission === "denied") {
+      say.textContent = "Notifications are blocked for this site. Allow them in the browser's site settings, then reload.";
+      btn.hidden = true;
+      return;
+    }
+    const reg = await navigator.serviceWorker.getRegistration("/CinemaInfo/admin/");
+    const sub = await reg?.pushManager.getSubscription();
+    myEndpoint = sub?.endpoint || "";
+    const known = state?.access.push.some((p) => p.endpoint === myEndpoint);
+    if (sub && known) {
+      say.textContent = "On. This device gets a push for every new request.";
+      btn.textContent = "Turn off";
+      btn.className = "btn big";
+    } else {
+      say.textContent = sub ? "Subscribed, but the server doesn't know it yet. Turn on again." : "Off on this device.";
+      btn.textContent = "Turn on";
+      btn.className = "btn primary big";
+    }
+    btn.hidden = false;
+    if (state) drawAlerts();
+  }
+
+  function keyBytes(b64) {
+    const s = b64.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(s + "=".repeat((4 - (s.length % 4)) % 4));
+    return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  }
+
+  async function turnPush() {
+    const btn = $("pushBtn");
+    btn.disabled = true;
+    try {
+      const reg = await navigator.serviceWorker.register("/CinemaInfo/admin/sw.js", { scope: "/CinemaInfo/admin/" });
+      await navigator.serviceWorker.ready;
+      const existing = await reg.pushManager.getSubscription();
+      const known = existing && state?.access.push.some((p) => p.endpoint === existing.endpoint);
+      if (known) {
+        await send("push/remove", "POST", { endpoint: existing.endpoint });
+        await existing.unsubscribe();
+        toast("Push is off on this device");
+      } else {
+        if ((await Notification.requestPermission()) !== "granted") throw new Error("Notifications were not allowed.");
+        const sub = existing || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(state.vapidKey) });
+        await send("push", "POST", { subscription: sub.toJSON() });
+        toast("Push is on. Try Send test.");
+      }
+      await load(true);
+    } catch (e) {
+      toast(e.message || "That didn't work");
+    } finally {
+      btn.disabled = false;
+      pushStatus();
+    }
+  }
+
+  // The admin worker tells open pages when a push comes in or a decision is made from one.
+  navigator.serviceWorker?.addEventListener("message", (e) => {
+    if (e.data?.type === "changed") load(true);
+  });
+
+  /* —— Clicks —— */
+
+  document.addEventListener("click", async (e) => {
+    const tabBtn = e.target.closest("[data-tab]");
+    if (tabBtn) {
+      history.replaceState(null, "", `#${tabBtn.dataset.tab === "access" ? "requests" : tabBtn.dataset.tab}`);
+      return setTab(tabBtn.dataset.tab);
+    }
+    const ps = e.target.closest("#peopleSeg button");
+    if (ps) {
+      people = ps.dataset.show;
+      for (const b of ps.parentElement.children) b.setAttribute("aria-pressed", String(b === ps));
+      return drawAccess();
+    }
+    const fs = e.target.closest("#statusSeg button, #kindSeg button");
+    if (fs) {
+      const key = fs.dataset.status ? "status" : "kind";
+      fbFilter[key] = fs.dataset[key];
+      for (const b of fs.parentElement.children) b.setAttribute("aria-pressed", String(b === fs));
+      return drawFeedback();
+    }
+    const copy = e.target.closest("[data-copy]");
+    if (copy) {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.copy);
+        toast("Link copied");
+      } catch {
+        prompt("Copy this link", copy.dataset.copy);
+      }
+      return;
+    }
+    const share = e.target.closest("[data-share]");
+    if (share) return navigator.share({ title: "Cinema Info", url: share.dataset.share }).catch(() => {});
+
+    const userBtn = e.target.closest("[data-user]");
+    if (userBtn) {
+      const id = userBtn.dataset.user, act = userBtn.dataset.do;
+      const u = state.access.users.find((x) => x.id === id);
+      const body = { action: act };
+      if (act === "delete" && !confirm(`Delete ${u.name}'s account for good? They can ask again later.`)) return;
+      if (act === "revoke" && !confirm(`Turn off ${u.name}'s access? They can't open the app until you let them in again.`)) return;
+      if (act === "signout" && !confirm(`Sign ${u.name} out on all ${u.devices.length} device(s)?`)) return;
+      if (act === "rename") {
+        const name = prompt("New name", u.name);
+        if (!name || name === u.name) return;
+        body.name = name;
+      }
+      userBtn.disabled = true;
+      try {
+        const out = await send(`users/${id}`, "POST", body);
+        if (act === "reset") shownLink = { id, link: out.link };
+        toast({ approve: `${u.name} is let in`, deny: `Said no to ${u.name}`, revoke: `${u.name} is turned off`, delete: "Deleted",
+          signout: "Signed out everywhere", rename: "Renamed", reset: "Password link made" }[act] || "Done");
+        await load(true);
+      } catch (err) {
+        toast(err.message);
+        userBtn.disabled = false;
+      }
+      return;
+    }
+    const inv = e.target.closest("[data-invite]");
+    if (inv) {
+      if (!confirm("Cancel this invite link?")) return;
+      await send(`invites/${inv.dataset.invite}`, "DELETE").catch((err) => toast(err.message));
+      return load(true);
+    }
+    const fb = e.target.closest("[data-fb]");
+    if (fb) {
+      const id = fb.dataset.id;
+      try {
+        if (fb.dataset.fb === "delete") {
+          if (!confirm("Delete this feedback for good?")) return;
+          await send(`feedback/${id}`, "DELETE");
+        } else {
+          await send(`feedback/${id}`, "PATCH", { status: fb.dataset.fb === "done" ? "done" : "new" });
+        }
+      } catch (err) {
+        toast(err.message);
+      }
+      return load(true);
+    }
+    const un = e.target.closest("[data-unpush]");
+    if (un) {
+      await send("push/remove", "POST", { id: un.dataset.unpush }).catch((err) => toast(err.message));
+      await load(true);
+      return pushStatus();
+    }
+  });
+
+  $("inviteForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const out = await send("invites", "POST", { name: $("inviteName").value });
+      $("inviteName").value = "";
+      await load(true);
+      try {
+        await navigator.clipboard.writeText(out.link);
+        toast("Invite link made and copied");
+      } catch {
+        toast("Invite link made");
+      }
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+  $("pushBtn").addEventListener("click", turnPush);
+  $("mailSwitch").addEventListener("click", async (e) => {
+    const on = e.currentTarget.getAttribute("aria-checked") !== "true";
+    try {
+      await send("settings", "POST", { email: on });
+      toast(on ? "Mail is on" : "Mail is off");
+      await load(true);
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+  $("testBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const out = await send("push/test", "POST", {});
+      toast(`Pushed to ${out.pushed} of ${out.devices} device(s)${out.mailed ? ", mail queued" : ""}${out.dropped ? `, ${out.dropped} dead removed` : ""}`);
+      await load(true);
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+  // Keep the worker current, so pushes keep their Let in / Say no buttons.
+  navigator.serviceWorker?.getRegistration("/CinemaInfo/admin/").then((r) => r?.update()).catch(() => {});
+  load(true).then(pushStatus);
+})();
+</script>
+</body>
+</html>

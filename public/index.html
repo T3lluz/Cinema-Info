@@ -53,6 +53,7 @@
     <link rel="modulepreload" href="js/ripple.js?v=dev" />
     <link rel="modulepreload" href="js/live.js?v=dev" />
     <link rel="modulepreload" href="js/feedback.js?v=dev" />
+    <link rel="modulepreload" href="js/account.js?v=dev" />
   </head>
   <body data-tab="day">
     <div id="app" class="app">
@@ -184,8 +185,8 @@
     <div class="edge-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
     <!-- Server endpoints, all on t3lluz.com/CinemaInfo/api (server/main.ts):
-         the DX bridge, film lookups, the prefetched live feed and staff
-         feedback. Served from t3lluz.com they are same-origin; from the dev
+         the DX bridge, film lookups, the prefetched live feed, staff
+         feedback and the account behind the sign-in gate. Served from t3lluz.com they are same-origin; from the dev
          server they are cross-origin calls to the same place. Without this block the app falls back to the Supabase Edge
          Functions and reads DX per showing. Details: deploy/server/README.md. -->
     <script>
@@ -199,6 +200,8 @@
           omdbLookup: `${api}/omdb`,
           live: `${api}/live`,
           feedback: `${api}/feedback`,
+          // Who is signed in. Only on t3lluz.com itself, behind the gate.
+          access: location.hostname === "t3lluz.com" ? `${api}/access` : "",
         };
       })();
     </script>

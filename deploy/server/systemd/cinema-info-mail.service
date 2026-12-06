@@ -1,0 +1,8 @@
+[Unit]
+Description=Send the mails Cinema Info queued in data/outbox
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/docker/cinema-info/repo/deploy/server/send-mail.sh
+TimeoutStartSec=5min

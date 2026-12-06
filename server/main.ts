@@ -3,22 +3,33 @@
  *
  * One Deno process, two listeners:
  *
- *   PORT (8080)        the public side, reached at t3lluz.com/CinemaInfo
- *                      both through the Cloudflare tunnel and through
- *                      Caddy on the tailnet:
- *                        /CinemaInfo/            the app (static, built by
- *                                                deploy/server/update.sh)
+ *   PORT (8080)        t3lluz.com/CinemaInfo, both through the Cloudflare
+ *                      tunnel (the public) and through Caddy on the
+ *                      tailnet (Fredde's devices):
+ *                        /CinemaInfo/            the app, behind the gate
+ *                        /CinemaInfo/login       sign in, make an account,
+ *                                                wait to be let in
+ *                        /CinemaInfo/admin/      requests, people, invites,
+ *                                                notifications, feedback
+ *                                                (tailnet only, else 404)
+ *                        /CinemaInfo/api/access  the sign-in page's API
  *                        /CinemaInfo/api/live    everything live, prefetched
  *                        /CinemaInfo/api/dx      the DX bridge, cached
  *                        /CinemaInfo/api/omdb    film lookups
  *                        /CinemaInfo/api/feedback  notes from staff
  *
- *   ADMIN_PORT (8081)  the feedback hub. Only Caddy on the tailnet proxies
- *                      to it (feedback.t3lluz.com), and it refuses anyone
- *                      outside ADMIN_ALLOW besides.
+ *   ADMIN_PORT (8081)  feedback.t3lluz.com, the old feedback hub. It now
+ *                      sends the browser on to /CinemaInfo/admin/.
+ *
+ * The gate: the tailnet goes straight through. Anyone else needs an
+ * account Fredde has let in (server/access.ts). Without one, opening a
+ * page shows the sign-in page in its place (a 200, so an installed app's
+ * old service worker shows it instead of its cached copy of the app) and
+ * every other request gets a 401 marked X-Cinema-Gate. sw.js, the
+ * manifest and the icons stay open, so installed apps keep updating.
  *
  * The dev server (scripts/dev-server.mjs) calls the same /api routes
- * across origins, so a local copy shows the same prefetched figures.
+ * across origins; it works from the tailnet, where the gate is open.
  */
 import { handler as omdbHandler } from "../supabase/functions/omdb-lookup/index.ts";
 import {
@@ -33,19 +44,53 @@ import {
   addFeedback,
   deleteFeedback,
   feedbackCounts,
+  feedbackVersion,
   listFeedback,
   startFeedback,
   updateFeedback,
 } from "./feedback.ts";
+import {
+  accessVersion,
+  addPush,
+  adminState,
+  changePassword,
+  decide,
+  deviceOf,
+  dropInvite,
+  dropPush,
+  findInvite,
+  findReset,
+  login,
+  logout,
+  makeInvite,
+  normUsername,
+  notify,
+  publicUser,
+  register,
+  sessionCookie,
+  setSettings,
+  startAccess,
+  testNotify,
+  useReset,
+  waitingCount,
+  whoIs,
+  type Where,
+} from "./access.ts";
+import { startPush, vapidPublicKey } from "./webpush.ts";
 
 const PORT = Number(Deno.env.get("PORT")) || 8080;
 const ADMIN_PORT = Number(Deno.env.get("ADMIN_PORT")) || 8081;
 const SITE_DIR = Deno.env.get("SITE_DIR") || "/build/current";
 const DATA_DIR = Deno.env.get("DATA_DIR") || "/data";
 const BASE = "/CinemaInfo";
+const PUBLIC_ORIGIN = "https://t3lluz.com";
 const ADMIN_ALLOW = (Deno.env.get("ADMIN_ALLOW") || "172.30.0.,127.0.0.1")
   .split(",").map((s) => s.trim()).filter(Boolean);
-const HUB_HTML = new URL("./hub.html", import.meta.url);
+/** Caddy's container: the one neighbour whose X-Forwarded-For is believed. */
+const TAILNET_PROXY = Deno.env.get("TAILNET_PROXY") || "ts-proxy";
+const GATE_HTML = new URL("./gate.html", import.meta.url);
+const ADMIN_HTML = new URL("./admin.html", import.meta.url);
+const ADMIN_SW = new URL("./admin-sw.js", import.meta.url);
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -64,6 +109,14 @@ const SECURITY = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
+/** Pages of our own: no framing, no caching, nothing cross-site. */
+const PAGE_HEADERS = {
+  ...SECURITY,
+  "Cache-Control": "no-store",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "same-origin",
+};
+
 function json(data: unknown, status = 200, extra: HeadersInit = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -76,6 +129,17 @@ function json(data: unknown, status = 200, extra: HeadersInit = {}) {
     },
   });
 }
+
+/** JSON for our own pages only: no CORS, so other sites can't read it. */
+function ownJson(data: unknown, status = 200, extra: HeadersInit = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { ...PAGE_HEADERS, "Content-Type": "application/json", ...extra },
+  });
+}
+
+const notFound = () =>
+  new Response("Not found", { status: 404, headers: { ...SECURITY, "Content-Type": "text/plain" } });
 
 /* —— Who is asking ————————————————————————————————————————————————— */
 
@@ -93,8 +157,66 @@ function clientIp(req: Request, info: Deno.ServeHandlerInfo) {
   return addr?.hostname || "unknown";
 }
 
+const CLOUDFLARE = ["cf-ray", "cf-connecting-ip", "cf-ipcountry", "cf-visitor", "cdn-loop"];
+let proxy = { at: 0, ips: new Set<string>() };
+
+async function proxyIps() {
+  if (Date.now() - proxy.at < 60_000) return proxy.ips;
+  try {
+    proxy = { at: Date.now(), ips: new Set(await Deno.resolveDns(TAILNET_PROXY, "A")) };
+  } catch {
+    // Docker's DNS hiccuped: keep what we had and ask again in a minute.
+    proxy = { at: Date.now(), ips: proxy.ips };
+  }
+  return proxy.ips;
+}
+
+function tailnetAddr(addr: string) {
+  const a = addr.trim().toLowerCase().replace(/^::ffff:/, "");
+  const v4 = a.match(/^100\.(\d+)\.\d+\.\d+$/);
+  if (v4) return Number(v4[1]) >= 64 && Number(v4[1]) <= 127;
+  return a.startsWith("fd7a:115c:a1e0:");
+}
+
 /**
- * Fixed windows per address. Generous on purpose: every phone at the box
+ * True for Fredde's devices: through Caddy (ts-proxy) from a tailnet
+ * address, with nothing from Cloudflare on it. Also true inside the
+ * container itself (the health check).
+ */
+async function isTailnet(req: Request, info: Deno.ServeHandlerInfo) {
+  if (CLOUDFLARE.some((h) => req.headers.has(h))) return false;
+  const peer = ((info.remoteAddr as Deno.NetAddr)?.hostname || "").replace(/^::ffff:/, "");
+  const xff = req.headers.get("x-forwarded-for");
+  if (peer === "127.0.0.1" || peer === "::1") return !xff;
+  if (!xff || !(await proxyIps()).has(peer)) return false;
+  return tailnetAddr(xff.split(",").pop() || "");
+}
+
+function where(req: Request): Where {
+  return {
+    country: (req.headers.get("cf-ipcountry") || "").slice(0, 2).toUpperCase().replace("XX", ""),
+    device: deviceOf(req.headers.get("user-agent")),
+  };
+}
+
+function secure(req: Request) {
+  return req.headers.get("x-forwarded-proto") === "https" ||
+    (req.headers.get("cf-visitor") || "").includes("https");
+}
+
+/**
+ * Writes from our own pages carry a header a cross-site form can't add
+ * without a preflight we never answer, and, where the browser says,
+ * come from the same origin.
+ */
+function sameSite(req: Request, header: string) {
+  if (req.headers.get(header) !== "1") return false;
+  const site = req.headers.get("sec-fetch-site");
+  return !site || site === "same-origin" || site === "none";
+}
+
+/**
+ * Fixed windows per key. Generous on purpose: every phone at the box
  * office shares one public address, and so do their feedback notes.
  */
 const buckets = new Map<string, { until: number; n: number }>();
@@ -135,24 +257,31 @@ const TYPES: Record<string, string> = {
 /**
  * Same rules as the dashboard's Caddyfile: the shell, the service worker
  * and the programme always revalidate; stamped scripts and styles never
- * change under the same URL; icons and posters keep for a day.
+ * change under the same URL; icons and posters keep for a day. Anything
+ * behind the gate is private to the browser that fetched it.
  */
-function cacheControl(rel: string, url: URL) {
+function cacheControl(rel: string, url: URL, open: boolean) {
+  const scope = open ? "public" : "private";
   const v = url.searchParams.get("v");
   if (/\.(js|css)$/.test(rel) && v && v !== "dev" && rel !== "sw.js") {
-    return "public, max-age=31536000, immutable";
+    return `${scope}, max-age=31536000, immutable`;
   }
   if (rel.startsWith("assets/") || rel.startsWith("posters/")) {
-    return "public, max-age=86400";
+    return `${scope}, max-age=86400`;
   }
-  return "no-cache";
+  return open ? "no-cache" : "private, no-cache";
+}
+
+/** Open to everyone: what an installed app needs to update itself and show its icon. */
+function openFile(rel: string) {
+  return rel === "sw.js" || rel === "manifest.webmanifest" || rel.startsWith("assets/");
 }
 
 async function serveStatic(req: Request, url: URL, rel: string) {
   if (rel === "" || rel.endsWith("/")) rel += "index.html";
   // Normalised by URL already; refuse anything that still climbs out.
   if (rel.split("/").some((part) => part === ".." || part.startsWith("."))) {
-    return new Response("Not found", { status: 404 });
+    return notFound();
   }
   const path = `${SITE_DIR}/${rel}`;
   let stat: Deno.FileInfo;
@@ -162,10 +291,7 @@ async function serveStatic(req: Request, url: URL, rel: string) {
       return Response.redirect(`${url.origin}${url.pathname}/`, 301);
     }
   } catch {
-    return new Response("Not found", {
-      status: 404,
-      headers: { ...SECURITY, "Content-Type": "text/plain" },
-    });
+    return notFound();
   }
 
   const etag = `W/"${stat.size.toString(36)}-${
@@ -175,8 +301,9 @@ async function serveStatic(req: Request, url: URL, rel: string) {
     ...SECURITY,
     "Content-Type": TYPES[rel.split(".").pop() || ""] ||
       "application/octet-stream",
-    "Cache-Control": cacheControl(rel, url),
+    "Cache-Control": cacheControl(rel, url, openFile(rel)),
     ETag: etag,
+    Vary: "Cookie",
   };
   if (req.headers.get("if-none-match") === etag) {
     return new Response(null, { status: 304, headers });
@@ -190,7 +317,37 @@ async function serveStatic(req: Request, url: URL, rel: string) {
   return new Response(file.readable, { headers });
 }
 
-/* —— API ———————————————————————————————————————————————————————————— */
+/* —— The gate ———————————————————————————————————————————————————————— */
+
+async function gatePage(req: Request) {
+  const html = await Deno.readTextFile(GATE_HTML);
+  return new Response(req.method === "HEAD" ? null : html, {
+    headers: {
+      ...PAGE_HEADERS,
+      "Content-Type": "text/html; charset=utf-8",
+      // The app's service worker never stores this as the app.
+      "X-Cinema-Gate": "page",
+    },
+  });
+}
+
+/** What a request that is not let in gets instead of what it asked for. */
+function shut(state: string, cors = false) {
+  const body = { error: "Sign in to Cinema Info first", gate: state };
+  return cors
+    ? json(body, 401, { "X-Cinema-Gate": state })
+    : ownJson(body, 401, { "X-Cinema-Gate": state });
+}
+
+function isNavigation(req: Request, rel: string) {
+  if (req.method !== "GET" && req.method !== "HEAD") return false;
+  const mode = req.headers.get("sec-fetch-mode");
+  if (mode) return mode === "navigate";
+  return rel === "" || rel.endsWith("/") || rel.endsWith(".html") ||
+    (req.headers.get("accept") || "").includes("text/html");
+}
+
+/* —— The sign-in page's API ————————————————————————————————————————— */
 
 async function readJson(req: Request, max = 64 * 1024) {
   const text = await req.text();
@@ -201,6 +358,88 @@ async function readJson(req: Request, max = 64 * 1024) {
   }
   return body as Record<string, unknown>;
 }
+
+async function accessApi(req: Request, route: string, ip: string, tailnet: boolean) {
+  const url = new URL(req.url);
+  const who = await whoIs(req.headers.get("cookie"));
+
+  if (req.method === "GET" && route === "me") {
+    return ownJson({
+      status: who?.user.status || "none",
+      user: who ? publicUser(who.user) : null,
+      tailnet,
+    });
+  }
+  if (req.method === "GET" && route === "invite") {
+    const inv = findInvite(url.searchParams.get("code") || "");
+    return ownJson(inv ? { ok: true, name: inv.name } : { ok: false });
+  }
+  if (req.method === "GET" && route === "reset") {
+    if (limited(`reset-look:${ip}`, 30, 10 * 60_000)) return ownJson({ ok: false }, 429);
+    const found = findReset(url.searchParams.get("code") || "");
+    return ownJson(
+      found ? { ok: true, name: found.user.name, username: found.user.username } : { ok: false },
+    );
+  }
+
+  if (req.method !== "POST") return ownJson({ error: "Method not allowed" }, 405);
+  if (!sameSite(req, "x-cinema")) return ownJson({ error: "Forbidden" }, 403);
+  let body: Record<string, unknown>;
+  try {
+    body = await readJson(req, 8 * 1024);
+  } catch {
+    return ownJson({ error: "Invalid JSON" }, 400);
+  }
+  const slow = () =>
+    ownJson({ error: "Too many tries. Wait a few minutes.", code: "rate" }, 429);
+  const answer = (out: { error: string; code: string; status?: number }) =>
+    ownJson({ error: out.error, code: out.code }, out.status || 400);
+  const signedIn = (user: Parameters<typeof publicUser>[0], token: string, status = 200) =>
+    ownJson({ status: user.status, user: publicUser(user) }, status, {
+      "Set-Cookie": sessionCookie(token, secure(req)),
+    });
+
+  if (route === "register") {
+    if (limited(`reg:${ip}`, 6, 3600_000) || limited("reg:all", 80, 3600_000)) return slow();
+    // A hidden field people never fill in; form-filling bots do.
+    if (body.website) return ownJson({ status: "waiting", user: null });
+    const out = await register(body, where(req));
+    if ("error" in out) return answer(out);
+    console.log(`access: @${out.user.username} ${out.user.status === "approved" ? "joined with an invite" : "asked to get in"}`);
+    return signedIn(out.user, out.token, 201);
+  }
+  if (route === "login") {
+    const name = normUsername(body.username).slice(0, 40);
+    if (
+      limited(`login:${ip}`, 20, 10 * 60_000) || limited(`login-user:${name}`, 10, 15 * 60_000) ||
+      limited("login:all", 300, 60_000)
+    ) return slow();
+    const out = await login(body, where(req));
+    if ("error" in out) return answer(out);
+    return signedIn(out.user, out.token);
+  }
+  if (route === "reset") {
+    if (limited(`reset:${ip}`, 10, 10 * 60_000)) return slow();
+    const out = await useReset(body, where(req));
+    if ("error" in out) return answer(out);
+    console.log(`access: @${out.user.username} set a new password with a reset link`);
+    return signedIn(out.user, out.token);
+  }
+  if (route === "logout") {
+    if (who) await logout(who.session.id, body.everywhere === true);
+    return ownJson({ ok: true }, 200, { "Set-Cookie": sessionCookie("", secure(req)) });
+  }
+  if (route === "password") {
+    if (!who) return shut("signed-out");
+    if (limited(`pw:${ip}`, 10, 10 * 60_000)) return slow();
+    const out = await changePassword(who.user, who.session.id, body);
+    if ("error" in out) return answer(out);
+    return ownJson({ ok: true });
+  }
+  return ownJson({ error: "Not found" }, 404);
+}
+
+/* —— The app's API ———————————————————————————————————————————————— */
 
 async function etagOf(text: string) {
   const digest = await crypto.subtle.digest(
@@ -214,11 +453,7 @@ async function etagOf(text: string) {
   }"`;
 }
 
-async function api(req: Request, route: string, ip: string) {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: CORS });
-  }
-
+async function api(req: Request, route: string, ip: string, account: string) {
   if (route === "live" && (req.method === "GET" || req.method === "HEAD")) {
     if (limited(`live:${ip}`, 900, 60_000)) return json({ error: "slow down" }, 429);
     const url = new URL(req.url);
@@ -232,7 +467,7 @@ async function api(req: Request, route: string, ip: string) {
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, {
         status: 304,
-        headers: { ...CORS, ETag: etag, "Cache-Control": "no-cache" },
+        headers: { ...CORS, ETag: etag, "Cache-Control": "private, no-cache" },
       });
     }
     return new Response(text, {
@@ -240,14 +475,10 @@ async function api(req: Request, route: string, ip: string) {
         ...CORS,
         ...SECURITY,
         "Content-Type": "application/json",
-        "Cache-Control": "no-cache",
+        "Cache-Control": "private, no-cache",
         ETag: etag,
       },
     });
-  }
-
-  if (route === "health" && req.method === "GET") {
-    return json({ ok: true, ...liveHealth() });
   }
 
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -288,13 +519,98 @@ async function api(req: Request, route: string, ip: string) {
     }
     // A hidden field people never fill in; form-filling bots do.
     if (body.website) return json({ ok: true });
-    const result = await addFeedback(body, ip);
+    const result = await addFeedback(body, ip, account);
     if ("error" in result) return json({ error: result.error }, 400);
     console.log(`feedback: new ${result.note.kind} (${result.note.message.length} chars)`);
+    const n = result.note;
+    const from = n.name || (account && account !== "tailnet" ? `@${account}` : "someone");
+    notify({
+      title: `${{ bug: "Bug report", idea: "Idea", other: "Feedback" }[n.kind]} from ${from}`,
+      body: n.message.length > 160 ? `${n.message.slice(0, 157)}…` : n.message,
+      tag: `fb-${n.id.slice(0, 8)}`,
+      url: "/CinemaInfo/admin/#feedback",
+    });
     return json({ ok: true, id: result.note.id }, 201);
   }
 
   return json({ error: "Not found" }, 404);
+}
+
+/* —— The admin page (tailnet only) ———————————————————————————————— */
+
+async function adminRoute(req: Request, route: string) {
+  const method = req.method;
+  if (route === "" && (method === "GET" || method === "HEAD")) {
+    const html = await Deno.readTextFile(ADMIN_HTML);
+    return new Response(method === "HEAD" ? null : html, {
+      headers: { ...PAGE_HEADERS, "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
+  if (route === "sw.js" && method === "GET") {
+    return new Response(await Deno.readTextFile(ADMIN_SW), {
+      headers: { ...SECURITY, "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" },
+    });
+  }
+  if (route === "api/state" && method === "GET") {
+    const url = new URL(req.url);
+    const since = url.searchParams.get("since");
+    const v = `${accessVersion()}-${feedbackVersion()}`;
+    if (since === v) return ownJson({ same: true, v });
+    return ownJson({
+      v,
+      access: adminState(),
+      feedback: { items: listFeedback(), ...feedbackCounts() },
+      health: liveHealth(),
+      vapidKey: vapidPublicKey(),
+    });
+  }
+  if (route === "api/health" && method === "GET") {
+    return ownJson({ ...liveHealth(), feedback: feedbackCounts(), waiting: waitingCount() });
+  }
+
+  if (method !== "POST" && method !== "PATCH" && method !== "DELETE") {
+    return ownJson({ error: "Not found" }, 404);
+  }
+  if (!sameSite(req, "x-cinema-admin")) return ownJson({ error: "Forbidden" }, 403);
+  let body: Record<string, unknown> = {};
+  if (method !== "DELETE") {
+    try {
+      body = await readJson(req, 8 * 1024);
+    } catch {
+      return ownJson({ error: "Invalid JSON" }, 400);
+    }
+  }
+  const out = (r: unknown) =>
+    r && typeof r === "object" && "error" in r
+      ? ownJson(r, (r as { status?: number }).status || 400)
+      : r
+      ? ownJson(r)
+      : ownJson({ error: "Not found" }, 404);
+
+  let m = route.match(/^api\/users\/([0-9a-f-]{36})$/);
+  if (m && method === "POST") {
+    const r = await decide(m[1], body);
+    if (!r || "error" in r) return out(r);
+    console.log(`access: ${String(body.action)} ${m[1].slice(0, 8)}`);
+    const code = (r as { code?: string }).code;
+    return ownJson(code ? { ...r, link: `${PUBLIC_ORIGIN}${BASE}/login?reset=${code}` } : r);
+  }
+  if (route === "api/invites" && method === "POST") {
+    const inv = await makeInvite(body);
+    return ownJson({ ...inv, link: `${PUBLIC_ORIGIN}${BASE}/login?invite=${inv.code}` });
+  }
+  m = route.match(/^api\/invites\/([A-Za-z0-9_-]{8,64})$/);
+  if (m && method === "DELETE") return out((await dropInvite(m[1])) ? { ok: true } : null);
+  if (route === "api/push" && method === "POST") {
+    return out(await addPush(body, deviceOf(req.headers.get("user-agent"))));
+  }
+  if (route === "api/push/remove" && method === "POST") return out(await dropPush(body));
+  if (route === "api/push/test" && method === "POST") return ownJson(await testNotify());
+  if (route === "api/settings" && method === "POST") return ownJson(await setSettings(body));
+  m = route.match(/^api\/feedback\/([0-9a-f-]{36})$/);
+  if (m && method === "PATCH") return out(await updateFeedback(m[1], body));
+  if (m && method === "DELETE") return out((await deleteFeedback(m[1])) ? { ok: true } : null);
+  return ownJson({ error: "Not found" }, 404);
 }
 
 /* —— Public listener ——————————————————————————————————————————————— */
@@ -308,21 +624,53 @@ async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
   if (lower === base) {
     return Response.redirect(`${url.origin}${BASE}/${url.search}`, 301);
   }
-  if (!lower.startsWith(`${base}/`)) {
-    return new Response("Not found", { status: 404 });
-  }
+  if (!lower.startsWith(`${base}/`)) return notFound();
 
   const rest = path.slice(BASE.length + 1);
-  if (rest.toLowerCase().startsWith("api/")) {
+  const restLower = rest.toLowerCase();
+  const tailnet = await isTailnet(req, info);
+  const ip = clientIp(req, info);
+
+  // The admin page answers the tailnet only. To anyone else it is not there.
+  if (restLower === "admin" || restLower.startsWith("admin/")) {
+    if (!tailnet) return notFound();
+    if (restLower === "admin" || !path.startsWith(`${BASE}/admin/`)) {
+      return Response.redirect(`${url.origin}${BASE}/admin/${url.search}`, 301);
+    }
     try {
-      return await api(req, rest.slice(4).replace(/\/+$/, ""), clientIp(req, info));
+      return await adminRoute(req, rest.slice("admin/".length).replace(/\/+$/, ""));
+    } catch (err) {
+      console.error("admin error", err);
+      return ownJson({ error: "Server error" }, 500);
+    }
+  }
+
+  if (restLower.startsWith("api/")) {
+    const route = rest.slice(4).replace(/\/+$/, "");
+    try {
+      if (route.startsWith("access/")) {
+        return await accessApi(req, route.slice("access/".length), ip, tailnet);
+      }
+      if (req.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: CORS });
+      }
+      if (route === "health" && req.method === "GET") {
+        // The public (and go-public.sh) only learn that it is up.
+        return json(tailnet ? { ok: true, ...liveHealth() } : { ok: true });
+      }
+      const who = tailnet ? null : await whoIs(req.headers.get("cookie"));
+      if (!tailnet && who?.user.status !== "approved") {
+        return shut(who?.user.status || "signed-out", true);
+      }
+      return await api(req, route, ip, who?.user.username || (tailnet ? "tailnet" : ""));
     } catch (err) {
       console.error("api error", err);
       return json({ error: "Server error" }, 500);
     }
   }
 
-  // One spelling, so the service worker and its caches see one app.
+  // One spelling, so the service worker, its caches and the session
+  // cookie (Path=/CinemaInfo) all see one app.
   if (!path.startsWith(`${BASE}/`) && req.method === "GET") {
     return Response.redirect(`${url.origin}${BASE}/${rest}${url.search}`, 301);
   }
@@ -335,72 +683,50 @@ async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
   } catch {
     return new Response("Bad request", { status: 400 });
   }
-  return serveStatic(req, url, rel);
+
+  // The sign-in page by name, for everyone (invite and reset links land here).
+  if (/^login\/?$/i.test(rel)) return gatePage(req);
+  if (tailnet || openFile(rel)) return serveStatic(req, url, rel);
+
+  const who = await whoIs(req.headers.get("cookie"));
+  if (who?.user.status === "approved") return serveStatic(req, url, rel);
+  if (isNavigation(req, rel)) return gatePage(req);
+  return shut(who?.user.status || "signed-out");
 }
 
-/* —— Admin listener (the feedback hub) ———————————————————————————— */
+/* —— Old feedback hub address ———————————————————————————————————— */
 
 function adminAllowed(info: Deno.ServeHandlerInfo) {
   const host = (info.remoteAddr as Deno.NetAddr)?.hostname || "";
   return ADMIN_ALLOW.some((prefix) => host === prefix || host.startsWith(prefix));
 }
 
-async function adminHandler(req: Request, info: Deno.ServeHandlerInfo) {
+/**
+ * feedback.t3lluz.com used to be the feedback hub. It now forwards to
+ * /CinemaInfo/admin/, which has the feedback and who may use the app.
+ * The dashboard still probes it with HEAD and reads /api/health.
+ */
+function oldHubHandler(req: Request, info: Deno.ServeHandlerInfo) {
   if (!adminAllowed(info)) return new Response("Forbidden", { status: 403 });
-  const url = new URL(req.url);
-  const path = url.pathname.replace(/\/+$/, "") || "/";
-  const noStore = { "Cache-Control": "no-store", ...SECURITY };
-
-  // The dashboard probes with HEAD. Falling through to 404 "Not found"
-  // advertises a 9-byte body and then sends none, which HTTP/2 treats as
-  // a truncated response, so the tile shows down even though GET is fine.
-  if (path === "/" && req.method === "HEAD") {
-    return new Response(null, { status: 200, headers: noStore });
-  }
-  if (path === "/" && req.method === "GET") {
-    return new Response(await Deno.readTextFile(HUB_HTML), {
-      headers: { ...noStore, "Content-Type": "text/html; charset=utf-8" },
-    });
-  }
-  if (path === "/api/feedback" && req.method === "GET") {
-    return new Response(
-      JSON.stringify({ items: listFeedback(), ...feedbackCounts() }),
-      { headers: { ...noStore, "Content-Type": "application/json" } },
-    );
+  const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
+  if (req.method === "HEAD") {
+    return new Response(null, { status: 200, headers: { "Cache-Control": "no-store" } });
   }
   if (path === "/api/health" && req.method === "GET") {
     return new Response(
-      JSON.stringify({ ...liveHealth(), feedback: feedbackCounts() }),
-      { headers: { ...noStore, "Content-Type": "application/json" } },
+      JSON.stringify({ ...liveHealth(), feedback: feedbackCounts(), waiting: waitingCount() }),
+      { headers: { "Cache-Control": "no-store", "Content-Type": "application/json" } },
     );
   }
-  const m = path.match(/^\/api\/feedback\/([0-9a-f-]{36})$/);
-  if (m && req.method === "PATCH") {
-    let body: Record<string, unknown>;
-    try {
-      body = await readJson(req, 4096);
-    } catch {
-      return new Response("Bad JSON", { status: 400 });
-    }
-    const note = await updateFeedback(m[1], body);
-    return note
-      ? new Response(JSON.stringify(note), {
-        headers: { ...noStore, "Content-Type": "application/json" },
-      })
-      : new Response("Not found", { status: 404 });
-  }
-  if (m && req.method === "DELETE") {
-    return (await deleteFeedback(m[1]))
-      ? new Response(null, { status: 204 })
-      : new Response("Not found", { status: 404 });
-  }
-  return new Response("Not found", { status: 404 });
+  return Response.redirect(`${PUBLIC_ORIGIN}${BASE}/admin/#feedback`, 302);
 }
 
 /* —— Start ————————————————————————————————————————————————————————— */
 
 await startFeedback(DATA_DIR);
+await startPush(DATA_DIR);
+await startAccess(DATA_DIR);
 await startLive({ siteDir: SITE_DIR, dataDir: DATA_DIR });
 
 Deno.serve({ port: PORT, hostname: "0.0.0.0" }, publicHandler);
-Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, adminHandler);
+Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, oldHubHandler);

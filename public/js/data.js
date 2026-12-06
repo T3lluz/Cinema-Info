@@ -11,6 +11,7 @@ import {
   hooks,
   seatState,
   DATA_URL,
+  checkGate,
   HISTORY_KEY,
   HISTORY_KEEP_DAYS,
   DX_AUTH_KEY,
@@ -283,6 +284,7 @@ export function cleanTags(tags) {
 
 async function loadProgramSnapshot() {
   const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+  checkGate(res);
   if (!res.ok) throw new Error(`${t("loadError")} (${res.status})`);
   return res.json();
 }
@@ -1032,6 +1034,7 @@ export async function callDxProxy(body) {
   } catch {
     throw dxError("DX bridge unreachable", "network");
   }
+  checkGate(res);
   let data = {};
   try {
     data = await res.json();

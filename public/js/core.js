@@ -37,6 +37,33 @@ export const OMDB_PROXY =
  */
 export const LIVE_URL = BRIDGE.live || "";
 export const FEEDBACK_URL = BRIDGE.feedback || "";
+/**
+ * The account behind this page (sign out, change password). Only set when
+ * the page is served by t3lluz.com itself, behind its sign-in gate.
+ */
+export const ACCESS_URL = BRIDGE.access || "";
+
+let leaving = false;
+/**
+ * The server's gate turned this request away: the session was signed
+ * out, or Fredde turned the account off. Reloading shows the sign-in page
+ * (or "your access is off") in place of the app. Only same-origin answers
+ * carry the header, so the dev server never reloads on it; a guard stops
+ * a loop if the reload brings the app straight back.
+ */
+export function checkGate(res) {
+  if (leaving || res?.status !== 401 || !res.headers?.get("X-Cinema-Gate")) return false;
+  try {
+    const last = Number(sessionStorage.getItem("cinemaInfoGateLeft") || 0);
+    if (Date.now() - last < 15_000) return false;
+    sessionStorage.setItem("cinemaInfoGateLeft", String(Date.now()));
+  } catch {
+    // No session storage: reload anyway, once per page.
+  }
+  leaving = true;
+  location.reload();
+  return true;
+}
 export const DX_LOGIN_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5cGVlZ3NiZmFpdnlxZWlkbnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODczMzQsImV4cCI6MjEwMDc2MzMzNH0.xUuL6dC8u_Nm6DqxS0y4KyjpMNlVn6IrxcvivSHeaaM";
 
@@ -44,7 +71,7 @@ export const DX_LOGIN_ANON_KEY =
  * The release, as people read it: bump it with every change that ships
  * (major.minor.patch — a fix is a patch, a new feature a minor).
  */
-export const APP_RELEASE = "2.8.0";
+export const APP_RELEASE = "2.9.0";
 
 /** The build this page runs (the commit), stamped into the script URL on deploy. */
 export const APP_VERSION =
@@ -446,6 +473,10 @@ export const ICONS = {
   gap: '<path d="M4 5v14M20 5v14"/><path d="M8 12h8"/><path d="m10.5 9-3 3 3 3M13.5 9l3 3-3 3"/>',
   users:
     '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
   play: '<path d="M7 4.5v15l12-7.5-12-7.5Z"/>',
   arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
   arrowDown: '<path d="M12 5v14M19 12l-7 7-7-7"/>',

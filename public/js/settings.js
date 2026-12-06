@@ -1,5 +1,5 @@
 /**
- * Settings: language and theme, the seat map's numbers, the device
+ * Settings: the account (on t3lluz.com), language and theme, the seat map's numbers, the device
  * (haptics, keeping the screen on), the DX admissions bridge with a
  * one-tap diagnosis, feedback, and the app itself — install, version,
  * updates.
@@ -21,6 +21,7 @@ import { syncScanned, runDxScanDiagnostics, resetScanDone } from "./data.js?v=de
 import { paint, viewHead, hapticTick, toast, SEG_IND, syncSegs } from "./ui.js?v=dev";
 import { paintSeatChart, seatChartExpanded } from "./seats.js?v=dev";
 import { feedbackAvailable, openFeedback } from "./feedback.js?v=dev";
+import { account, accountAvailable, loadAccount, openPassword, signOut } from "./account.js?v=dev";
 
 /** The last DX test, kept so a redraw does not wipe the verdict. */
 let dxTest = null;
@@ -67,6 +68,50 @@ function dxFacts() {
   ];
 }
 
+/** Who is signed in, or the way to the admin page on Fredde's own devices. */
+function accountGroup() {
+  if (!accountAvailable() || !account.known) return "";
+  const rows = [];
+  if (account.user && account.status === "approved") {
+    rows.push(
+      row(
+        "user",
+        account.user.name,
+        t("accountAs", { username: account.user.username }),
+        `<button type="button" class="btn btn-sm" data-action="password">${escapeHtml(t("accountPasswordBtn"))}</button>`
+      ),
+      row(
+        "logout",
+        t("accountSignOut"),
+        t("accountSignOutHint"),
+        `<button type="button" class="btn btn-sm" data-action="signout">${escapeHtml(t("accountSignOutBtn"))}</button>`
+      ),
+      row(
+        "shield",
+        t("accountSignOutAll"),
+        t("accountSignOutAllHint"),
+        `<button type="button" class="btn btn-sm" data-action="signout-all">${escapeHtml(t("accountSignOutAllBtn"))}</button>`
+      )
+    );
+  }
+  if (account.tailnet) {
+    if (!account.user) rows.push(row("shield", t("accountTailnet"), t("accountTailnetHint")));
+    rows.push(
+      row(
+        "users",
+        t("accountAdmin"),
+        t("accountAdminHint"),
+        `<a class="btn btn-sm btn-primary" href="admin/">${escapeHtml(t("accountAdminOpen"))}</a>`
+      )
+    );
+  }
+  if (!rows.length) return "";
+  return `<section class="group">
+          <h2 class="group-label">${escapeHtml(t("groupAccount"))}</h2>
+          <div class="card list">${rows.join("")}</div>
+        </section>`;
+}
+
 function programFetched() {
   const at = S.state?.updatedAt ? new Date(S.state.updatedAt) : null;
   if (!at || Number.isNaN(at.getTime())) return "–";
@@ -104,6 +149,7 @@ export function renderSettings() {
     `${viewHead(t("settingsTitle"), t("settingsSub"))}
     <div class="settings-grid">
       <div class="settings-col">
+        ${accountGroup()}
         <section class="group">
           <h2 class="group-label">${escapeHtml(t("groupLook"))}</h2>
           <div class="card list">
@@ -261,6 +307,7 @@ function setToggle(name) {
 
 export function setupSettings() {
   const host = els.settingsContent;
+  loadAccount(() => renderSettings());
   host?.addEventListener("click", async (e) => {
     const setBtn = e.target.closest("[data-set]");
     if (setBtn) {
@@ -289,7 +336,12 @@ export function setupSettings() {
     const action =
       e.target.closest("[data-action]")?.dataset.action ||
       e.target.closest("[data-row-action]")?.dataset.rowAction;
-    if (action === "feedback") {
+    if (action === "password") {
+      hapticTick("medium");
+      openPassword();
+    } else if (action === "signout" || action === "signout-all") {
+      signOut(action === "signout-all");
+    } else if (action === "feedback") {
       hapticTick("medium");
       openFeedback();
     } else if (action === "dx-test") runDxTest();

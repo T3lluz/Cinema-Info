@@ -11,7 +11,8 @@
 #   2. creates the Cloudflare tunnel "t3lluz-public" if it is missing, and
 #      routes t3lluz.com/CinemaInfo* to cinema-info:8080 and every other
 #      path on the apex to a 404 (keeping routes other apps added, such as
-#      YTMQ's /ytmq*)
+#      YTMQ's /ytmq*). /CinemaInfo/admin* gets a 404 from Cloudflare
+#      itself; the app refuses it off the tailnet as well.
 #   3. puts the tunnel token in ~/docker/cinema-info/.env and starts the
 #      tunnel container
 #   4. points public DNS for t3lluz.com at the tunnel (proxied CNAME);
@@ -103,14 +104,16 @@ main() {
   local others
   others=$(cf GET "/accounts/$account/cfd_tunnel/$tunnel/configurations" |
     jq -c --arg svc "$service" '[(.result.config.ingress // [])[]
-      | select(.service != $svc and has("hostname"))]')
+      | select(.service != $svc and has("hostname"))
+      | select((.path // "") | test("cinemainfo"; "i") | not)]')
   cf PUT "/accounts/$account/cfd_tunnel/$tunnel/configurations" "$(jq -nc \
     --arg host "$zone_name" --arg svc "$service" --argjson others "$others" '{config: {ingress: (
-      [{hostname: $host, path: "(?i)^/cinemainfo(/.*)?$", service: $svc}]
+      [{hostname: $host, path: "(?i)^/cinemainfo/admin(/.*)?$", service: "http_status:404"},
+       {hostname: $host, path: "(?i)^/cinemainfo(/.*)?$", service: $svc}]
       + $others
       + [{service: "http_status:404"}]
     )}}')" >/dev/null
-  echo "tunnel: $zone_name/CinemaInfo* -> $service, $(jq length <<<"$others") other route(s) kept, everything else 404"
+  echo "tunnel: $zone_name/CinemaInfo* -> $service (admin 404), $(jq length <<<"$others") other route(s) kept, everything else 404"
 
   # 3. Token into .env, tunnel up.
   local tunnel_token
