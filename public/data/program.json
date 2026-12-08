@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:10:10.079Z",
+  "updatedAt": "2026-12-08T22:19:32.254Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -19354,7 +19354,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -19533,7 +19533,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.78,
+          "value": 2.77,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19624,7 +19624,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -19811,7 +19811,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.78,
+          "value": 2.77,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19942,7 +19942,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20073,7 +20073,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.78,
+          "value": 2.77,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20112,7 +20112,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93875/purchase?kanal=dxf",
       "eventId": "93875",
       "promoterId": "202",
-      "sold": 13,
+      "sold": 77,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20121,9 +20121,9 @@
           "url": "https://www.imdb.com/title/tt41475646/"
         }
       },
-      "reserved": 50,
+      "reserved": 0,
       "capacity": 110,
-      "available": 47
+      "available": 33
     },
     {
       "id": "EDI20261109-2026-12-08T17:00:00-Storsal",
@@ -20152,7 +20152,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93655/purchase?kanal=dxf",
       "eventId": "93655",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20171,7 +20171,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 239
     },
     {
       "id": "EDI20250806-2026-12-08T18:00:00-Kinosal",
@@ -20245,7 +20245,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93877/purchase?kanal=dxf",
       "eventId": "93877",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20264,7 +20264,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 244
     },
     {
       "id": "UIP20241718-2026-12-08T20:30:00-Kinosal",
@@ -20300,7 +20300,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.78,
+          "value": 2.77,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20478,7 +20478,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20534,8 +20534,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "UIP20241718-2026-12-10T20:15:00-Storsal",
@@ -20571,7 +20571,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.78,
+          "value": 2.77,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20620,8 +20620,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "EDI20251703-2026-12-11T18:45:00-Kinosal",
@@ -20647,7 +20647,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93897/purchase?kanal=dxf",
       "eventId": "93897",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20657,8 +20657,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 108,
+      "available": 106
     },
     {
       "id": "EDI20261399-2026-12-11T21:00:00-Kinosal",
@@ -20777,7 +20777,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.5,
           "id": "tt32243339",
           "url": "https://www.imdb.com/title/tt32243339/"
         },
@@ -20814,7 +20814,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93888/purchase?kanal=dxf",
       "eventId": "93888",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20824,8 +20824,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 106
+      "capacity": 110,
+      "available": 103
     },
     {
       "id": "EDI20261399-2026-12-12T20:30:00-Kinosal",
@@ -20910,8 +20910,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "EDI20250806-2026-12-13T17:30:00-Kinosal",
@@ -20983,7 +20983,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 105,
+      "sold": 107,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20994,7 +20994,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 5
+      "available": 3
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -21020,7 +21020,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 9,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -21030,8 +21030,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 258,
-      "available": 254
+      "capacity": 256,
+      "available": 247
     },
     {
       "id": "EDI20251703-2026-12-15T19:30:00-Kinosal",
@@ -21100,8 +21100,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 245,
-      "available": 225
+      "capacity": 246,
+      "available": 226
     },
     {
       "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
@@ -21170,6 +21170,46 @@
       "available": 28
     },
     {
+      "id": "NOR20240691-2026-12-17T17:00:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-17T17:00:00",
+      "end": "2026-12-17T18:23:00",
+      "dayKey": "2026-12-17",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93343/purchase?kanal=dxf",
+      "eventId": "93343",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
       "id": "BVI20200545-2026-12-17T19:15:00-Kinosal",
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
@@ -21195,12 +21235,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 31,
+      "sold": 33,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 79
+      "available": 77
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -21335,6 +21375,43 @@
       "available": 110
     },
     {
+      "id": "EDI20251703-2026-12-20T18:00:00-Kinosal",
+      "title": "Velkommen til familien",
+      "screen": "Kinosal",
+      "start": "2026-12-20T18:00:00",
+      "end": "2026-12-20T19:45:00",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": "Regissør besøk",
+      "kinoklubb": false,
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Even Hafnor",
+      "premiere": "2026-11-13",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/36f2aeb3c5e2f75e430c2f28cb3bd64c5175221d-1080x1514.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
+      "eventId": "93873",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
       "id": "NOR20240710-2026-12-25T15:30:00-Kinosal",
       "title": "Bukkene Bruse drar til Syden",
       "screen": "Kinosal",
@@ -21359,12 +21436,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 105
     }
   ]
 }
