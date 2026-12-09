@@ -1,196 +1,7 @@
 {
-  "updatedAt": "2026-12-08T22:19:32.254Z",
+  "updatedAt": "2026-12-09T07:39:20.652Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "UIP20241749-2026-08-10T16:50:00-Storsal",
-      "title": "Minions & monstre",
-      "screen": "Storsal",
-      "start": "2026-08-10T16:50:00",
-      "end": "2026-08-10T18:30:00",
-      "dayKey": "2026-08-10",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Pierre Coffin",
-      "premiere": "2026-07-01",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92834/purchase?kanal=dxf",
-      "eventId": "92834",
-      "promoterId": "202",
-      "sold": 7,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 239
-    },
-    {
-      "id": "EDI20251106-2026-08-10T17:30:00-Kinosal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Kinosal",
-      "start": "2026-08-10T17:30:00",
-      "end": "2026-08-10T19:04:00",
-      "dayKey": "2026-08-10",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92787/purchase?kanal=dxf",
-      "eventId": "92787",
-      "promoterId": "202",
-      "sold": 30,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 80
-    },
-    {
-      "id": "UIP20241680-2026-08-10T19:10:00-Storsal",
-      "title": "The Odyssey",
-      "screen": "Storsal",
-      "start": "2026-08-10T19:10:00",
-      "end": "2026-08-10T22:12:23",
-      "dayKey": "2026-08-10",
-      "runningMinutes": 172,
-      "runningLabel": "2 t. 52 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "director": "Christopher Nolan",
-      "premiere": "2026-07-17",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/714c2df548403065609d371f42c15d648ba1c429-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92831/purchase?kanal=dxf",
-      "eventId": "92831",
-      "promoterId": "202",
-      "sold": 4,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8.5,
-          "id": "tt33764258",
-          "url": "https://www.imdb.com/title/tt33764258/"
-        },
-        "letterboxd": {
-          "value": 4.37,
-          "url": "https://letterboxd.com/film/the-odyssey-2026/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/the_odyssey_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 242
-    },
-    {
-      "id": "EDI20240688-2026-08-10T20:00:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-10T20:00:00",
-      "end": "2026-08-10T22:35:00",
-      "dayKey": "2026-08-10",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92720/purchase?kanal=dxf",
-      "eventId": "92720",
-      "promoterId": "202",
-      "sold": 53,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 57
-    },
     {
       "id": "UIP20241680-2026-08-11T12:30:00-Kinosal",
       "title": "The Odyssey",
@@ -19359,7 +19170,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19533,7 +19344,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.77,
+          "value": 2.76,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19629,7 +19440,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19811,7 +19622,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.77,
+          "value": 2.76,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19947,7 +19758,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20073,7 +19884,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.77,
+          "value": 2.76,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20300,7 +20111,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.77,
+          "value": 2.76,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20483,7 +20294,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20571,7 +20382,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.77,
+          "value": 2.76,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20782,7 +20593,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.21,
+          "value": 3.2,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21129,12 +20940,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 105
+      "available": 104
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
