@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:26:23.011Z",
+  "updatedAt": "2026-12-10T11:15:20.095Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -19108,7 +19108,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19386,7 +19386,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19648,7 +19648,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19875,7 +19875,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20146,7 +20146,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20810,12 +20810,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 33,
+      "sold": 37,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 77
+      "capacity": 106,
+      "available": 69
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -20880,8 +20880,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 105,
-      "available": 60
+      "capacity": 107,
+      "available": 62
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
