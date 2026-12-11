@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T04:19:35.647Z",
+  "updatedAt": "2026-12-11T12:00:12.323Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -14751,7 +14751,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -18789,7 +18789,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -18967,7 +18967,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -19245,7 +19245,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -19547,7 +19547,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -19734,7 +19734,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -19996,7 +19996,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93898/purchase?kanal=dxf",
       "eventId": "93898",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20007,7 +20007,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 102
     },
     {
       "id": "EDI20251703-2026-12-11T18:45:00-Kinosal",
@@ -20033,7 +20033,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93897/purchase?kanal=dxf",
       "eventId": "93897",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20042,9 +20042,9 @@
           "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
-      "reserved": 0,
+      "reserved": 2,
       "capacity": 110,
-      "available": 106
+      "available": 100
     },
     {
       "id": "EDI20261399-2026-12-11T21:00:00-Kinosal",
@@ -20119,7 +20119,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93884/purchase?kanal=dxf",
       "eventId": "93884",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20130,7 +20130,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20260849-2026-12-12T15:45:00-Kinosal",
@@ -20286,7 +20286,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93645/purchase?kanal=dxf",
       "eventId": "93645",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20296,8 +20296,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 101
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "EDI20250806-2026-12-13T17:30:00-Kinosal",
@@ -20371,7 +20371,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93951/purchase?kanal=dxf",
       "eventId": "93951",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20389,8 +20389,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 107,
+      "available": 104
     },
     {
       "id": "EDI20251703-2026-12-15T13:00:00-Kinosal",
@@ -20651,12 +20651,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 17,
+      "sold": 19,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 3,
       "capacity": 110,
-      "available": 90
+      "available": 88
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -20767,7 +20767,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
@@ -20982,7 +20982,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
@@ -20991,8 +20991,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 108
+      "capacity": 105,
+      "available": 98
     },
     {
       "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
@@ -21268,7 +21268,7 @@
           "url": "https://www.imdb.com/title/tt2321555/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
         },
         "tomatoes": {
