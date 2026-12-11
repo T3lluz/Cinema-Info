@@ -1,196 +1,7 @@
 {
-  "updatedAt": "2026-12-10T11:15:20.095Z",
+  "updatedAt": "2026-12-11T04:19:35.647Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "UIP20241749-2026-08-12T17:00:00-Storsal",
-      "title": "Minions & monstre",
-      "screen": "Storsal",
-      "start": "2026-08-12T17:00:00",
-      "end": "2026-08-12T18:40:00",
-      "dayKey": "2026-08-12",
-      "runningMinutes": 85,
-      "runningLabel": "1 t. 25 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Pierre Coffin",
-      "premiere": "2026-07-01",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f639a9cb4e51005f32fc6e6864e40753f9066914-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92790/purchase?kanal=dxf",
-      "eventId": "92790",
-      "promoterId": "202",
-      "sold": 15,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt32890033",
-          "url": "https://www.imdb.com/title/tt32890033/"
-        },
-        "letterboxd": {
-          "value": 3.13,
-          "url": "https://letterboxd.com/film/minions-monsters/"
-        },
-        "tomatoes": {
-          "value": 75,
-          "url": "https://www.rottentomatoes.com/m/minions_and_monsters"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 231
-    },
-    {
-      "id": "EDI20251106-2026-08-12T17:30:00-Kinosal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Kinosal",
-      "start": "2026-08-12T17:30:00",
-      "end": "2026-08-12T19:04:00",
-      "dayKey": "2026-08-12",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92789/purchase?kanal=dxf",
-      "eventId": "92789",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 110
-    },
-    {
-      "id": "UIP20241680-2026-08-12T19:15:00-Storsal",
-      "title": "The Odyssey",
-      "screen": "Storsal",
-      "start": "2026-08-12T19:15:00",
-      "end": "2026-08-12T22:17:23",
-      "dayKey": "2026-08-12",
-      "runningMinutes": 172,
-      "runningLabel": "2 t. 52 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "director": "Christopher Nolan",
-      "premiere": "2026-07-17",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/714c2df548403065609d371f42c15d648ba1c429-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92791/purchase?kanal=dxf",
-      "eventId": "92791",
-      "promoterId": "202",
-      "sold": 9,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8.5,
-          "id": "tt33764258",
-          "url": "https://www.imdb.com/title/tt33764258/"
-        },
-        "letterboxd": {
-          "value": 4.37,
-          "url": "https://letterboxd.com/film/the-odyssey-2026/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/the_odyssey_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 237
-    },
-    {
-      "id": "EDI20240688-2026-08-12T20:00:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-12T20:00:00",
-      "end": "2026-08-12T22:34:49",
-      "dayKey": "2026-08-12",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92788/purchase?kanal=dxf",
-      "eventId": "92788",
-      "promoterId": "202",
-      "sold": 19,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 91
-    },
     {
       "id": "EDI20251106-2026-08-13T16:50:00-Kinosal",
       "title": "Paw Patrol: Dinofilmen",
@@ -18021,12 +17832,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -18162,12 +17973,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -18380,12 +18191,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -18614,12 +18425,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -18934,7 +18745,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.2,
+          "value": 3.19,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19108,7 +18919,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.74,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19204,7 +19015,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.2,
+          "value": 3.19,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19288,12 +19099,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -19386,7 +19197,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.74,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19522,7 +19333,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.2,
+          "value": 3.19,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19648,7 +19459,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.74,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19777,12 +19588,12 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -19875,7 +19686,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.74,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20009,7 +19820,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93894/purchase?kanal=dxf",
       "eventId": "93894",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20020,7 +19831,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 108
+      "available": 103
     },
     {
       "id": "EDI20260849-2026-12-10T17:30:00-Storsal",
@@ -20049,7 +19860,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93878/purchase?kanal=dxf",
       "eventId": "93878",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20058,13 +19869,13 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.2,
+          "value": 3.19,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 243
+      "available": 239
     },
     {
       "id": "EDI20250806-2026-12-10T19:30:00-Kinosal",
@@ -20091,16 +19902,16 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93925/purchase?kanal=dxf",
       "eventId": "93925",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
@@ -20110,7 +19921,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 102
     },
     {
       "id": "UIP20241718-2026-12-10T20:15:00-Storsal",
@@ -20137,7 +19948,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93895/purchase?kanal=dxf",
       "eventId": "93895",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20146,7 +19957,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.74,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20156,7 +19967,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "NOR20240691-2026-12-11T16:50:00-Kinosal",
@@ -20222,7 +20033,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93897/purchase?kanal=dxf",
       "eventId": "93897",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20233,7 +20044,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 108
+      "available": 106
     },
     {
       "id": "EDI20261399-2026-12-11T21:00:00-Kinosal",
@@ -20357,7 +20168,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.2,
+          "value": 3.19,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20475,7 +20286,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93645/purchase?kanal=dxf",
       "eventId": "93645",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20485,8 +20296,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 107
+      "capacity": 107,
+      "available": 101
     },
     {
       "id": "EDI20250806-2026-12-13T17:30:00-Kinosal",
@@ -20513,21 +20324,68 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93950/purchase?kanal=dxf",
       "eventId": "93950",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt34966140",
           "url": "https://www.imdb.com/title/tt34966140/"
         },
         "letterboxd": {
-          "value": 3.04,
+          "value": 3.03,
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
           "value": 86,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
+        }
+      },
+      "reserved": 0,
+      "capacity": 107,
+      "available": 104
+    },
+    {
+      "id": "EDI20260369-2026-12-13T20:15:00-Kinosal",
+      "title": "Wild Horse Nine",
+      "screen": "Kinosal",
+      "start": "2026-12-13T20:15:00",
+      "end": "2026-12-13T22:21:22",
+      "dayKey": "2026-12-13",
+      "runningMinutes": 116,
+      "runningLabel": "1 t. 56 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "director": "Martin McDonagh",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/8a91c477621741a420bc5b7e29666ad3f7d40d4f-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93951/purchase?kanal=dxf",
+      "eventId": "93951",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.1,
+          "id": "tt15799564",
+          "url": "https://www.imdb.com/title/tt15799564/"
+        },
+        "letterboxd": {
+          "value": 4.14,
+          "url": "https://letterboxd.com/film/wild-horse-nine/"
+        },
+        "tomatoes": {
+          "value": 92,
+          "url": "https://www.rottentomatoes.com/m/wild_horse_nine"
         }
       },
       "reserved": 0,
@@ -20558,7 +20416,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 108,
+      "sold": 109,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20568,8 +20426,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 2
+      "capacity": 109,
+      "available": 0
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -20609,6 +20467,90 @@
       "available": 249
     },
     {
+      "id": "NOR20240691-2026-12-15T17:00:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-15T17:00:00",
+      "end": "2026-12-15T18:22:32",
+      "dayKey": "2026-12-15",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93987/purchase?kanal=dxf",
+      "eventId": "93987",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20260849-2026-12-15T17:30:00-Storsal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Storsal",
+      "start": "2026-12-15T17:30:00",
+      "end": "2026-12-15T19:06:00",
+      "dayKey": "2026-12-15",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93671/purchase?kanal=dxf",
+      "eventId": "93671",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.19,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "EDI20251703-2026-12-15T19:30:00-Kinosal",
       "title": "Velkommen til familien",
       "screen": "Kinosal",
@@ -20632,7 +20574,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 56,
+      "sold": 59,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20643,7 +20585,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 54
+      "available": 51
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -20654,7 +20596,7 @@
       "dayKey": "2026-12-15",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
-      "age": "15 år",
+      "age": "12 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -20671,12 +20613,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93119/purchase?kanal=dxf",
       "eventId": "93119",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 22,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.99,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        }
+      },
       "reserved": 0,
       "capacity": 246,
-      "available": 226
+      "available": 224
     },
     {
       "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
@@ -20704,12 +20651,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 17,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 3,
       "capacity": 110,
-      "available": 96
+      "available": 90
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -20785,6 +20732,54 @@
       "available": 110
     },
     {
+      "id": "EDI20261109-2026-12-17T17:30:00-Storsal",
+      "title": "Katten med hatten",
+      "screen": "Storsal",
+      "start": "2026-12-17T17:30:00",
+      "end": "2026-12-17T19:27:00",
+      "dayKey": "2026-12-17",
+      "runningMinutes": 107,
+      "runningLabel": "1 t. 47 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/051358c6db07b7d5eb86cc8bc9374ff3715237ec-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93345/purchase?kanal=dxf",
+      "eventId": "93345",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt2321555",
+          "url": "https://www.imdb.com/title/tt2321555/"
+        },
+        "letterboxd": {
+          "value": 3.04,
+          "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "BVI20200545-2026-12-17T19:15:00-Kinosal",
       "title": "Avengers: Doomsday",
       "screen": "Kinosal",
@@ -20810,11 +20805,11 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 37,
+      "sold": 40,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 106,
+      "capacity": 109,
       "available": 69
     },
     {
@@ -20826,7 +20821,7 @@
       "dayKey": "2026-12-17",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
-      "age": "15 år",
+      "age": "12 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -20845,7 +20840,12 @@
       "promoterId": "202",
       "sold": 2,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.99,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        }
+      },
       "reserved": 0,
       "capacity": 246,
       "available": 244
@@ -20882,6 +20882,46 @@
       "reserved": 0,
       "capacity": 107,
       "available": 62
+    },
+    {
+      "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
+      "title": "Julenissens verksted",
+      "screen": "Storsal",
+      "start": "2026-12-18T17:30:00",
+      "end": "2026-12-18T18:52:32",
+      "dayKey": "2026-12-18",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93989/purchase?kanal=dxf",
+      "eventId": "93989",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
@@ -20925,7 +20965,7 @@
       "dayKey": "2026-12-18",
       "runningMinutes": 150,
       "runningLabel": "2 t. 30 min.",
-      "age": "15 år",
+      "age": "12 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -20942,12 +20982,387 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
+      "sold": 2,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 3.99,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 108
+    },
+    {
+      "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-19T14:50:00",
+      "end": "2026-12-19T16:13:00",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93346/purchase?kanal=dxf",
+      "eventId": "93346",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20260849-2026-12-19T15:20:00-Storsal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Storsal",
+      "start": "2026-12-19T15:20:00",
+      "end": "2026-12-19T16:56:41",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93953/purchase?kanal=dxf",
+      "eventId": "93953",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.19,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20251026-2026-12-19T16:45:00-Kinosal",
+      "title": "Dune: Part Three",
+      "screen": "Kinosal",
+      "start": "2026-12-19T16:45:00",
+      "end": "2026-12-19T19:25:00",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/14336131d1a3bbf9b12e9a8af1496516e55b04e4-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93234/purchase?kanal=dxf",
+      "eventId": "93234",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 3.99,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20251703-2026-12-19T17:30:00-Storsal",
+      "title": "Velkommen til familien",
+      "screen": "Storsal",
+      "start": "2026-12-19T17:30:00",
+      "end": "2026-12-19T19:15:00",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Even Hafnor",
+      "premiere": "2026-11-13",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/36f2aeb3c5e2f75e430c2f28cb3bd64c5175221d-1080x1514.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
+      "eventId": "93954",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-19T20:00:00",
+      "end": "2026-12-19T22:39:36",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
+      "eventId": "93952",
+      "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
       "available": 110
+    },
+    {
+      "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
+      "title": "The Fix",
+      "screen": "Storsal",
+      "start": "2026-12-19T20:30:00",
+      "end": "2026-12-19T23:02:00",
+      "dayKey": "2026-12-19",
+      "runningMinutes": 142,
+      "runningLabel": "2 t. 22 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": "Guy Moshe",
+      "premiere": "2026-12-11",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b76ee55ce323632dd46d176f94032addedea6e46-1500x2250.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93926/purchase?kanal=dxf",
+      "eventId": "93926",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 4.8,
+          "id": "tt9601292",
+          "url": "https://www.imdb.com/title/tt9601292/"
+        },
+        "letterboxd": {
+          "value": 2.47,
+          "url": "https://letterboxd.com/film/the-fix-2026/"
+        },
+        "tomatoes": {
+          "value": 73,
+          "url": "https://www.rottentomatoes.com/m/the_fix_2026"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20261109-2026-12-20T14:50:00-Storsal",
+      "title": "Katten med hatten",
+      "screen": "Storsal",
+      "start": "2026-12-20T14:50:00",
+      "end": "2026-12-20T16:47:00",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 107,
+      "runningLabel": "1 t. 47 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/051358c6db07b7d5eb86cc8bc9374ff3715237ec-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93929/purchase?kanal=dxf",
+      "eventId": "93929",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt2321555",
+          "url": "https://www.imdb.com/title/tt2321555/"
+        },
+        "letterboxd": {
+          "value": 3.04,
+          "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "NOR20240691-2026-12-20T15:30:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-20T15:30:00",
+      "end": "2026-12-20T16:52:32",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93928/purchase?kanal=dxf",
+      "eventId": "93928",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20260849-2026-12-20T17:30:00-Storsal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Storsal",
+      "start": "2026-12-20T17:30:00",
+      "end": "2026-12-20T19:06:41",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93957/purchase?kanal=dxf",
+      "eventId": "93957",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.19,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "EDI20251703-2026-12-20T18:00:00-Kinosal",
@@ -20962,7 +21377,7 @@
       "tags": [
         "Norsk tekst"
       ],
-      "showType": "Regissør besøk",
+      "showType": "Regissørbesøk",
       "kinoklubb": false,
       "genres": [
         "Comedy"
@@ -20987,11 +21402,90 @@
       "available": 110
     },
     {
+      "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
+      "title": "Avengers: Doomsday",
+      "screen": "Storsal",
+      "start": "2026-12-20T19:45:00",
+      "end": "2026-12-20T22:25:00",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
+      "eventId": "93297",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
+      "title": "Violent Night 2",
+      "screen": "Kinosal",
+      "start": "2026-12-20T20:30:00",
+      "end": "2026-12-20T22:30:21",
+      "dayKey": "2026-12-20",
+      "runningMinutes": 110,
+      "runningLabel": "1 t. 50 min.",
+      "age": "15 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "director": "Tommy Wirkola",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/516c1eee0a0e5b8a8de321d87f9752271cd37fe0-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93956/purchase?kanal=dxf",
+      "eventId": "93956",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.2,
+          "id": "tt32432428",
+          "url": "https://www.imdb.com/title/tt32432428/"
+        },
+        "letterboxd": {
+          "value": 2.74,
+          "url": "https://letterboxd.com/film/violent-night-2/"
+        },
+        "tomatoes": {
+          "value": 81,
+          "url": "https://www.rottentomatoes.com/m/violent_night_2"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
       "id": "NOR20240710-2026-12-25T15:30:00-Kinosal",
       "title": "Bukkene Bruse drar til Syden",
       "screen": "Kinosal",
       "start": "2026-12-25T15:30:00",
-      "end": "2026-12-25T16:54:00",
+      "end": "2026-12-25T16:58:00",
       "dayKey": "2026-12-25",
       "runningMinutes": 78,
       "runningLabel": "1 t. 18 min.",
