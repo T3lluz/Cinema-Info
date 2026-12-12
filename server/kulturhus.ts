@@ -142,7 +142,7 @@ export async function readCalendar(today: string, read = readCulturePage) {
 
 type Calendar = Awaited<ReturnType<typeof readCalendar>>;
 let calendar: Calendar | undefined;
-let loading: Promise<Calendar> | undefined;
+let loading: Promise<Calendar | undefined> | undefined;
 let retryAt = 0;
 
 export function isCultureEvent(id: string) {
@@ -157,14 +157,23 @@ export async function cultureRoute(route: string) {
   };
   if (!calendar || Date.now() - calendar.updatedAt > 90_000) {
     if (Date.now() >= retryAt) {
-      try {
-        loading ??= readCalendar(osloDayKey()).finally(() => {
+      loading ??= readCalendar(osloDayKey())
+        .then((next) => {
+          calendar = next;
+          retryAt = 0;
+          return next;
+        })
+        .catch((err) => {
+          console.warn("kulturhus: DX calendar failed", err);
+          retryAt = Date.now() + 30_000;
+          return calendar;
+        })
+        .finally(() => {
           loading = undefined;
         });
-        calendar = await loading;
-      } catch {
-        retryAt = Date.now() + 30_000;
-      }
+      // A read takes seconds. Only the first one waits; later requests get
+      // the last calendar while the next one loads.
+      if (!calendar) await loading;
     }
   }
   if (!calendar) {

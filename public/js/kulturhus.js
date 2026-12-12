@@ -22,7 +22,7 @@ import {
 const $ = id => document.getElementById(id);
 const hosted = Boolean(window.CINEMA_INFO_BRIDGE?.access);
 const tabs = ["day", "program", "files", "settings"];
-let listings, calendar, days, loading, lastStrip;
+let listings, calendar, days, loading, lastStrip, retryTimer;
 let notices = [];
 let revoked = false;
 
@@ -181,8 +181,14 @@ async function fetchProgramme() {
     const live = await dx;
     if (live) calendar = live;
     notices = [];
-    if (!snapshot) notices.push(["Kunne ikke hente programmet fra Buen.","Couldn't load the venue listings."]);
-    if (hosted && (!live || live.stale)) notices.push(["DX svarte ikke. Salgstall og interninfo kan være utdaterte.", "DX unavailable. Sales and staff details may be outdated."]);
+    // Both failing at once is the connection or a server restart, not Buen or DX.
+    const unreachable = !snapshot && (!hosted || !live);
+    if (unreachable) notices.push(["Fikk ikke kontakt med serveren. Prøver igjen om litt.", "Couldn't reach the server. Trying again shortly."]);
+    else if (!snapshot) notices.push(["Kunne ikke hente programmet fra Buen.","Couldn't load the venue listings."]);
+    if (!unreachable && hosted && (!live || live.stale)) notices.push(["DX svarte ikke. Salgstall og interninfo kan være utdaterte.", "DX unavailable. Sales and staff details may be outdated."]);
+    // A failed fetch tries again soon instead of waiting for the next round.
+    clearTimeout(retryTimer);
+    if (!snapshot || (hosted && !live)) retryTimer = setTimeout(() => { if (!document.hidden) refresh(); }, 15000);
     if (!hosted) notices.push(["Lokal kopi. Åpne Buen Info på serveren for interninfo og salkart.", "Local copy. Open the hosted app for staff information and seat maps."]);
     if (revoked) return;
     renderNotice();
