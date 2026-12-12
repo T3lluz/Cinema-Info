@@ -28,14 +28,8 @@ and room bookings. The server shares each result for 90 seconds. The client
 requests maps only for the selected performance. The calendar and attachment
 responses use private, no-store caching.
 
-For a private preview, run a separate Deno process with `TAILNET_PREVIEW_IP`
-set to the host's Tailscale IPv4 address and `PUBLIC_ORIGIN` set to the
-matching HTTPS origin including the port. Use a separate stamped `SITE_DIR`
-and a private `DATA_DIR` with `tail.crt` and `tail.key`. Only that interface
-listens. The preview skips the old feedback listener and checks the peer
-and origin. Signing in there applies the test account's grants. Signed-out
-tailnet visitors see both pages. Set `TAILNET_LOGIN=1` to require accounts
-on the tailnet too. Admin remains tailnet-only.
+Signed-out tailnet visitors see both pages. Set `TAILNET_LOGIN=1` to
+require accounts on the tailnet too. Admin remains tailnet-only.
 
 ## What the server does
 

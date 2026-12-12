@@ -107,8 +107,7 @@ const ADMIN_PORT = Number(Deno.env.get("ADMIN_PORT")) || 8081;
 const SITE_DIR = Deno.env.get("SITE_DIR") || "/build/current";
 const DATA_DIR = Deno.env.get("DATA_DIR") || "/data";
 const BASE = "/CinemaInfo";
-const PUBLIC_ORIGIN = Deno.env.get("PUBLIC_ORIGIN") || "https://t3lluz.com";
-const PREVIEW_IP = Deno.env.get("TAILNET_PREVIEW_IP");
+const PUBLIC_ORIGIN = "https://t3lluz.com";
 const ADMIN_ALLOW = (Deno.env.get("ADMIN_ALLOW") || "172.30.0.,127.0.0.1")
   .split(",").map((s) => s.trim()).filter(Boolean);
 /** Caddy's container: the one neighbour whose X-Forwarded-For is believed. */
@@ -216,7 +215,6 @@ async function isTailnet(req: Request, info: Deno.ServeHandlerInfo) {
   if (CLOUDFLARE.some((h) => req.headers.has(h))) return false;
   const peer = ((info.remoteAddr as Deno.NetAddr)?.hostname || "").replace(/^::ffff:/, "");
   const xff = req.headers.get("x-forwarded-for");
-  if (PREVIEW_IP) return !xff && tailnetAddr(peer);
   if (peer === "127.0.0.1" || peer === "::1") return !xff;
   if (!xff || !(await proxyIps()).has(peer)) return false;
   return tailnetAddr(xff.split(",").pop() || "");
@@ -242,8 +240,7 @@ type Who = Awaited<ReturnType<typeof whoIs>>;
  */
 async function accessOf(req: Request, tailnet: boolean) {
   const who: Who = await whoIs(req.headers.get("cookie"));
-  // On a private preview, signing in opts into that test account's grants.
-  const bypass = tailnet && !tailnetLogin() && !(PREVIEW_IP && who);
+  const bypass = tailnet && !tailnetLogin();
   const pages: Page[] = bypass ? [...PAGES] : pagesOf(who?.user);
   return { tailnet, bypass, who, pages };
 }
@@ -837,18 +834,6 @@ if (import.meta.main) {
   await startLive({ siteDir: SITE_DIR, dataDir: DATA_DIR });
   if (tailnetLogin()) console.log("TAILNET_LOGIN is on: the tailnet signs in like everyone else");
 
-  if (PREVIEW_IP) {
-    if (!tailnetAddr(PREVIEW_IP)) throw new Error("Preview needs a Tailscale address");
-    Deno.serve({
-      port: PORT, hostname: PREVIEW_IP,
-      cert: await Deno.readTextFile(`${DATA_DIR}/tail.crt`),
-      key: await Deno.readTextFile(`${DATA_DIR}/tail.key`),
-    }, async (req, info) => {
-      if (new URL(req.url).origin !== PUBLIC_ORIGIN || !await isTailnet(req, info)) return notFound();
-      return publicHandler(req, info);
-    });
-  } else {
-    Deno.serve({ port: PORT, hostname: "0.0.0.0" }, publicHandler);
-    Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, oldHubHandler);
-  }
+  Deno.serve({ port: PORT, hostname: "0.0.0.0" }, publicHandler);
+  Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, oldHubHandler);
 }
