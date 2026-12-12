@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T04:06:20.707Z",
+  "updatedAt": "2026-12-12T12:18:14.645Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -19930,7 +19930,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93884/purchase?kanal=dxf",
       "eventId": "93884",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 24,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19941,7 +19941,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 86
     },
     {
       "id": "EDI20260849-2026-12-12T15:45:00-Kinosal",
@@ -19970,7 +19970,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93890/purchase?kanal=dxf",
       "eventId": "93890",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19984,7 +19984,7 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
+      "capacity": 110,
       "available": 104
     },
     {
@@ -20021,8 +20021,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 99
+      "capacity": 110,
+      "available": 101
     },
     {
       "id": "EDI20261399-2026-12-12T20:30:00-Kinosal",
@@ -20200,8 +20200,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "EDI20251703-2026-12-15T13:00:00-Kinosal",
@@ -20264,7 +20264,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 9,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20274,8 +20274,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 258,
-      "available": 249
+      "capacity": 256,
+      "available": 245
     },
     {
       "id": "NOR20240691-2026-12-15T17:00:00-Kinosal",
@@ -20385,7 +20385,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 69,
+      "sold": 74,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20395,7 +20395,7 @@
         }
       },
       "reserved": 0,
-      "capacity": 100,
+      "capacity": 105,
       "available": 31
     },
     {
@@ -20616,12 +20616,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 42,
+      "sold": 43,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 68
+      "capacity": 109,
+      "available": 66
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -21316,12 +21316,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 102
+      "capacity": 105,
+      "available": 92
     }
   ]
 }
