@@ -50,6 +50,7 @@ function context() {
   return {
     version: APP_VERSION_LABEL,
     site: siteOf(),
+    page: S.venue === "kulturhus" ? "kulturhus" : "kino",
     tab: S.activeTab,
     day: S.selectedDay,
     lang: S.lang,

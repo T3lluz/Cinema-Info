@@ -7,21 +7,21 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Cinema Info" />
+    <meta name="apple-mobile-web-app-title" content="Buen Info" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="description" content="Buen kino – program, tider, solgte billetter og innslipp" />
+    <meta name="description" content="Buen Kino og Buen Kulturhus. Program, tider, solgte billetter og innslipp" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Cinema Info" />
-    <meta property="og:description" content="Program, tider og solgte billetter for Buen kino" />
+    <meta property="og:title" content="Buen Info" />
+    <meta property="og:description" content="Program, tider og solgte billetter for Buen Kino og Buen Kulturhus" />
     <meta property="og:url" content="https://t3lluz.com/CinemaInfo/" />
     <meta property="og:image" content="https://t3lluz.com/CinemaInfo/assets/icons/icon-512.png" />
     <meta name="twitter:card" content="summary" />
-    <title>Buen kino</title>
+    <title>Buen Kino | Buen Info</title>
     <link rel="preconnect" href="https://api.dx.no" crossorigin />
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="stylesheet" href="css/styles.css?v=dev" />
@@ -62,10 +62,11 @@
       <div id="headerGlass" class="header-glass" aria-hidden="true"></div>
       <header id="appbar" class="appbar">
         <div class="appbar-row">
-          <div class="brand">
+          <button class="brand venue-switch" id="pages" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Buen Kino · Buen Kulturhus">
             <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30" />
-            <span class="brand-name">Buen kino</span>
-          </div>
+            <span class="brand-name">Buen Kino</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <button id="statusBtn" class="status-btn" type="button" data-kind="loading" aria-label="Oppdater">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="statusText" class="status-text">Henter…</span>
@@ -192,7 +193,7 @@
     <script>
       (() => {
         const api =
-          location.hostname === "t3lluz.com"
+          location.pathname.startsWith("/CinemaInfo/")
             ? `${location.origin}/CinemaInfo/api`
             : "https://t3lluz.com/CinemaInfo/api";
         window.CINEMA_INFO_BRIDGE = {
@@ -201,7 +202,7 @@
           live: `${api}/live`,
           feedback: `${api}/feedback`,
           // Who is signed in. Only on t3lluz.com itself, behind the gate.
-          access: location.hostname === "t3lluz.com" ? `${api}/access` : "",
+          access: location.pathname.startsWith("/CinemaInfo/") ? `${api}/access` : "",
         };
       })();
     </script>

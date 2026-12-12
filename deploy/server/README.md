@@ -1,6 +1,6 @@
-# Cinema Info on t3lluz.com
+# Buen Info on t3lluz.com
 
-The app runs at **https://t3lluz.com/CinemaInfo/** and nowhere else.
+The production app runs at **https://t3lluz.com/CinemaInfo/**.
 The server behind it lives on t3lluserver next to the rest of t3lluz.com.
 The old GitHub Pages address only forwards here (`deploy/pages-redirect/`).
 
@@ -15,6 +15,27 @@ The old GitHub Pages address only forwards here (`deploy/pages-redirect/`).
                                           ▼
                           cinema-info-mail.path → send-mail.sh → Gmail via Hermes
 ```
+
+## Page access and private previews
+
+Kino stays at the root and Kulturhus lives under `kulturhus/`. Existing
+accounts and invites keep Kino. The admin page handles requests for both
+venues. The server remembers which snapshot listed each DX event in
+`DATA_DIR/event-pages.json`. Unknown event IDs grant no access.
+
+The Kulturhus calendar reads non-film DX entries on demand, including drafts
+and room bookings. The server shares each result for 90 seconds. The client
+requests maps only for the selected performance. The calendar and attachment
+responses use private, no-store caching.
+
+For a private preview, run a separate Deno process with `TAILNET_PREVIEW_IP`
+set to the host's Tailscale IPv4 address and `PUBLIC_ORIGIN` set to the
+matching HTTPS origin including the port. Use a separate stamped `SITE_DIR`
+and a private `DATA_DIR` with `tail.crt` and `tail.key`. Only that interface
+listens. The preview skips the old feedback listener and checks the peer
+and origin. Signing in there applies the test account's grants. Signed-out
+tailnet visitors see both pages. Set `TAILNET_LOGIN=1` to require accounts
+on the tailnet too. Admin remains tailnet-only.
 
 ## What the server does
 

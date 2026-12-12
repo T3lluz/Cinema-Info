@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>Cinema Info admin</title>
+<title>Buen Info admin</title>
 <link rel="icon" href="/CinemaInfo/assets/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -109,6 +109,17 @@
   .toast[hidden] { display: none; }
   .stack { display: grid; gap: 10px; }
   [hidden] { display: none !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .chips .lbl { font-size: 12.5px; color: var(--ink-3); margin-right: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--sunk); color: var(--ink-2);
+    font: inherit; font-size: 13px; font-weight: 650; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .3; }
+  .chip[aria-pressed="true"] { background: var(--done-soft); color: var(--done); border-color: transparent; }
+  .chip[aria-pressed="true"]::before { opacity: 1; }
+  .chip.asked { border-color: color-mix(in srgb, var(--wait) 55%, transparent); }
+  .chip.asked[aria-pressed="false"] { color: var(--wait); }
+  .chip:disabled { cursor: default; opacity: .75; }
+  .pill.page { color: var(--ink-2); background: var(--sunk); }
 </style>
 </head>
 <body>
@@ -116,7 +127,7 @@
   <header>
     <div class="title">
       <img src="/CinemaInfo/assets/favicon.svg" alt="" width="38" height="38">
-      <div><h1>Cinema Info admin</h1><div class="sub">Tailnet only · <a href="/CinemaInfo/" style="color:inherit">open the app</a></div></div>
+      <div><h1>Buen Info admin</h1><div class="sub">Tailnet only · <a href="/CinemaInfo/" style="color:inherit">open the app</a></div></div>
     </div>
     <div class="health" id="health"></div>
   </header>
@@ -131,15 +142,21 @@
   <div data-pane="access">
     <section id="requests">
       <h2>Waiting to be let in</h2>
+      <p class="hint">Pick the pages each person gets, then Let in. Asks for the other page from people who are in show up here too.</p>
       <div class="list" id="waiting"></div>
     </section>
     <section id="people">
       <h2>People</h2>
-      <p class="hint">Everyone with an account. Turning someone off takes effect on their next request; they see "your access is off".</p>
+      <p class="hint">Everyone with an account. Tap a page to give it or take it away. Turning someone off takes effect on their next request; they see "your access is off".</p>
       <div class="bar">
         <div class="seg" id="peopleSeg">
           <button data-show="approved" aria-pressed="true">Let in<span class="n" id="nApproved"></span></button>
           <button data-show="off" aria-pressed="false">Said no / off<span class="n" id="nOff"></span></button>
+        </div>
+        <div class="seg" id="pageSeg">
+          <button data-page-filter="all" aria-pressed="true">Both pages</button>
+          <button data-page-filter="kino" aria-pressed="false">Kino<span class="n" id="nKino"></span></button>
+          <button data-page-filter="kulturhus" aria-pressed="false">Kulturhus<span class="n" id="nKulturhus"></span></button>
         </div>
       </div>
       <div class="list" id="peopleList"></div>
@@ -151,6 +168,7 @@
         <input type="text" id="inviteName" maxlength="60" placeholder="Their name, for example Ola" aria-label="Their name">
         <button class="btn primary" type="submit">Make link</button>
       </form>
+      <div class="chips" id="invitePages" role="group" aria-label="Pages the invite gives"></div>
       <div class="list" id="inviteList" style="margin-top:12px"></div>
     </section>
   </div>
@@ -216,7 +234,13 @@
   const KIND = { bug: "Bug", idea: "Idea", other: "Other" };
   const SITE = { pages: "GitHub Pages", t3lluz: "t3lluz.com", local: "local" };
   const STATUS = { waiting: "Waiting", approved: "Let in", denied: "Said no", revoked: "Turned off" };
-  let state = null, v = "", tab = "access", people = "approved";
+  const PAGES = ["kino", "kulturhus"];
+  const PAGE = { kino: "Kino", kulturhus: "Kulturhus" };
+  const names = (pages) => (pages || []).map((p) => PAGE[p] || p).join(" + ");
+  let state = null, v = "", tab = "access", people = "approved", pageFilter = "all";
+  /** Pages ticked on a waiting card before Let in, by user id. */
+  const picks = {};
+  let invitePick = ["kino"];
   let fbFilter = { status: "new", kind: "all" };
   let shownLink = null;  // { kind: "reset"|"invite", id, link }
   let timer = 0;
@@ -268,7 +292,29 @@
       ${navigator.share ? `<button class="btn" type="button" data-share="${esc(link)}">Share</button>` : ""}</div>`;
   }
 
-  function personCard(u, isReq) {
+  function pickFor(u) {
+    if (!picks[u.id]) picks[u.id] = u.requested?.length ? [...u.requested] : [...(u.pages || ["kino"])];
+    return picks[u.id];
+  }
+
+  /** The page chips: what they get (waiting), what they have (in), or just a list (off). */
+  function chips(u, kind) {
+    const asked = u.requested || [];
+    if (kind === "waiting") {
+      const sel = pickFor(u);
+      return `<div class="chips" role="group" aria-label="Pages to give"><span class="lbl">Give</span>${PAGES.map((p) =>
+        `<button class="chip ${asked.includes(p) ? "asked" : ""}" type="button" data-pick="${u.id}" data-page="${p}" aria-pressed="${sel.includes(p)}"
+          title="${asked.includes(p) ? "They asked for this" : "They did not ask for this"}">${PAGE[p]}</button>`).join("")}</div>`;
+    }
+    const has = u.pages || [];
+    const live = kind === "person" && u.status === "approved";
+    return `<div class="chips" role="group" aria-label="Pages"><span class="lbl">${live ? "Has" : "Would get"}</span>${PAGES.map((p) =>
+      `<button class="chip ${asked.includes(p) ? "asked" : ""}" type="button" ${live ? `data-grant="${u.id}" data-page="${p}"` : "disabled"}
+        aria-pressed="${has.includes(p)}" title="${has.includes(p) ? (live ? "Tap to take it away" : "") : asked.includes(p) ? "Asked for it" : live ? "Tap to give it" : ""}">${PAGE[p]}</button>`).join("")}</div>`;
+  }
+
+  function personCard(u, kind) {
+    const isReq = kind !== "person";
     const devices = u.devices || [];
     const meta = [
       u.device && `asked on ${u.device}`,
@@ -277,9 +323,12 @@
       u.status === "approved" && `last seen ${ago(u.seenAt)}`,
       u.decidedAt && u.status !== "waiting" && `${STATUS[u.status].toLowerCase()} ${ago(u.decidedAt)}`,
     ].filter(Boolean);
-    const acts = isReq
-      ? `<button class="btn go big" data-user="${u.id}" data-do="approve">Let in</button>
+    const acts = kind === "waiting"
+      ? `<button class="btn go big" data-user="${u.id}" data-do="approve" ${pickFor(u).length ? "" : "disabled"}>Let in</button>
          <button class="btn bad big" data-user="${u.id}" data-do="deny">Say no</button>`
+      : kind === "more"
+      ? `<button class="btn go big" data-user="${u.id}" data-do="approve">Give ${esc(names(u.requested))}</button>
+         <button class="btn bad big" data-user="${u.id}" data-do="refuse">Say no</button>`
       : u.status === "approved"
         ? `<button class="btn" data-user="${u.id}" data-do="reset">Password link</button>
            <button class="btn" data-user="${u.id}" data-do="signout" ${devices.length ? "" : "disabled"}>Sign out everywhere</button>
@@ -290,14 +339,17 @@
            <button class="btn bad" data-user="${u.id}" data-do="delete">Delete</button>`;
     const link = shownLink && shownLink.id === u.id ? linkBox(shownLink.link) +
       `<p class="hint" style="margin:6px 2px 0">Send this to ${esc(u.name)}. It works once, for 3 days, and signs out their other devices.</p>` : "";
+    const when = kind === "more" ? u.requestedAt || u.createdAt : u.createdAt;
     return `<article class="item ${isReq ? "req" : ""} ${u.status === "denied" || u.status === "revoked" ? "is-off" : ""}">
       <div class="top">
         <span class="name">${esc(u.name)}</span><span class="handle">@${esc(u.username)}</span>
-        ${isReq ? "" : `<span class="pill ${u.status}">${STATUS[u.status]}</span>`}
+        ${kind === "person" ? `<span class="pill ${u.status}">${STATUS[u.status]}</span>` : ""}
+        ${kind === "more" ? `<span class="pill waiting">Asks for ${esc(names(u.requested))}</span><span class="pill page">Has ${esc(names(u.pages))}</span>` : ""}
         ${u.via === "invite" ? '<span class="pill invite">Invite</span>' : ""}
-        ${isReq ? `<span title="${esc(stamp(u.createdAt))}">${esc(ago(u.createdAt))}</span>` : ""}
+        ${isReq ? `<span title="${esc(stamp(when))}">${esc(ago(when))}</span>` : ""}
       </div>
-      ${u.note ? `<div class="quote">${esc(u.note)}</div>` : ""}
+      ${u.note && kind !== "more" ? `<div class="quote">${esc(u.note)}</div>` : ""}
+      ${kind === "more" ? "" : chips(u, kind)}
       <div class="meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}${u.reset ? "<span>reset link out</span>" : ""}</div>
       ${!isReq && devices.length ? `<details class="more"><summary>${devices.length} signed-in device${devices.length === 1 ? "" : "s"}</summary>
         <ul class="devices">${devices.map((d) => `<li>${esc(d.device)} · ${esc(ago(d.seenAt))}</li>`).join("")}</ul></details>` : ""}
@@ -306,28 +358,40 @@
     </article>`;
   }
 
+  function drawInvitePick() {
+    $("invitePages").innerHTML = `<span class="lbl">Gives</span>${PAGES.map((p) =>
+      `<button class="chip" type="button" data-invite-page="${p}" aria-pressed="${invitePick.includes(p)}">${PAGE[p]}</button>`).join("")}`;
+  }
+
   function drawAccess() {
     const a = state.access;
     const waiting = a.users.filter((u) => u.status === "waiting").sort((x, y) => x.createdAt.localeCompare(y.createdAt));
+    const more = a.users.filter((u) => u.status === "approved" && u.requested?.length)
+      .sort((x, y) => (x.requestedAt || "").localeCompare(y.requestedAt || ""));
     const approved = a.users.filter((u) => u.status === "approved");
     const off = a.users.filter((u) => u.status === "denied" || u.status === "revoked");
-    $("waiting").innerHTML = waiting.length
-      ? waiting.map((u) => personCard(u, true)).join("")
+    $("waiting").innerHTML = waiting.length || more.length
+      ? waiting.map((u) => personCard(u, "waiting")).join("") + more.map((u) => personCard(u, "more")).join("")
       : `<div class="empty"><b>Nobody waiting</b>New requests show up here, and as a push on your devices.</div>`;
     $("nApproved").textContent = approved.length;
     $("nOff").textContent = off.length;
-    const list = people === "approved" ? approved : off;
+    $("nKino").textContent = approved.filter((u) => u.pages?.includes("kino")).length;
+    $("nKulturhus").textContent = approved.filter((u) => u.pages?.includes("kulturhus")).length;
+    const list = (people === "approved" ? approved : off)
+      .filter((u) => pageFilter === "all" || u.pages?.includes(pageFilter));
     $("peopleList").innerHTML = list.length
-      ? list.map((u) => personCard(u, false)).join("")
-      : `<div class="empty"><b>${people === "approved" ? "Nobody let in yet" : "Nobody here"}</b>${people === "approved" ? "Let someone in from the requests above, or send an invite." : ""}</div>`;
+      ? list.map((u) => personCard(u, "person")).join("")
+      : `<div class="empty"><b>${people === "approved" && pageFilter === "all" ? "Nobody let in yet" : "Nobody here"}</b>${people === "approved" && pageFilter === "all" ? "Let someone in from the requests above, or send an invite." : ""}</div>`;
     $("inviteList").innerHTML = a.invites.map((i) => `<article class="item">
-      <div class="top"><span class="name">${esc(i.name || "Anyone")}</span><span>runs out ${esc(until(i.expires))}</span>
+      <div class="top"><span class="name">${esc(i.name || "Anyone")}</span><span class="pill page">${esc(names(i.pages || ["kino"]))}</span><span>runs out ${esc(until(i.expires))}</span>
         <span class="actions"><button class="btn bad" data-invite="${esc(i.code)}">Cancel</button></span></div>
       ${linkBox(`${location.origin}/CinemaInfo/login?invite=${i.code}`)}
     </article>`).join("");
+    drawInvitePick();
     const c = $("cAccess");
-    c.textContent = waiting.length || "";
-    c.classList.toggle("hot", waiting.length > 0);
+    const n = waiting.length + more.length;
+    c.textContent = n || "";
+    c.classList.toggle("hot", n > 0);
   }
 
   function drawFeedback() {
@@ -345,7 +409,7 @@
     }
     $("fbList").innerHTML = shown.map((f) => {
       const c = f.context || {};
-      const ctx = [c.version && `v${c.version}`, c.site && (SITE[c.site] || c.site), c.tab && `tab: ${c.tab}`, c.day && `day: ${c.day}`,
+      const ctx = [c.version && `v${c.version}`, c.site && (SITE[c.site] || c.site), c.page && `page: ${PAGE[c.page] || c.page}`, c.tab && `tab: ${c.tab}`, c.day && `day: ${c.day}`,
         c.viewport, c.standalone === "yes" && "installed app", c.ua].filter(Boolean);
       return `<article class="item ${f.status === "done" ? "is-done" : ""}">
         <div class="top">
@@ -393,7 +457,7 @@
     drawAlerts();
     if (focus) $(focus)?.focus();
     const waiting = state.access.waiting;
-    document.title = waiting ? `(${waiting}) Cinema Info admin` : "Cinema Info admin";
+    document.title = waiting ? `(${waiting}) Buen Info admin` : "Buen Info admin";
     navigator.setAppBadge?.(waiting || 0).catch?.(() => {});
   }
 
@@ -534,13 +598,53 @@
       return;
     }
     const share = e.target.closest("[data-share]");
-    if (share) return navigator.share({ title: "Cinema Info", url: share.dataset.share }).catch(() => {});
+    if (share) return navigator.share({ title: "Buen Info", url: share.dataset.share }).catch(() => {});
+
+    const pf = e.target.closest("#pageSeg button");
+    if (pf) {
+      pageFilter = pf.dataset.pageFilter;
+      for (const b of pf.parentElement.children) b.setAttribute("aria-pressed", String(b === pf));
+      return drawAccess();
+    }
+    const pick = e.target.closest("[data-pick]");
+    if (pick) {
+      const u = state.access.users.find((x) => x.id === pick.dataset.pick);
+      const sel = pickFor(u);
+      const p = pick.dataset.page;
+      picks[u.id] = PAGES.filter((x) => (x === p ? !sel.includes(p) : sel.includes(x)));
+      return drawAccess();
+    }
+    const ip = e.target.closest("[data-invite-page]");
+    if (ip) {
+      const p = ip.dataset.invitePage;
+      invitePick = PAGES.filter((x) => (x === p ? !invitePick.includes(p) : invitePick.includes(x)));
+      return drawInvitePick();
+    }
+    const grant = e.target.closest("[data-grant]");
+    if (grant) {
+      const u = state.access.users.find((x) => x.id === grant.dataset.grant);
+      const p = grant.dataset.page;
+      const has = u.pages?.includes(p);
+      if (has && (u.pages || []).length === 1) return toast(`That is their only page. Use Turn off instead.`);
+      if (has && !confirm(`Take Buen ${PAGE[p]} away from ${u.name}? Their next request is refused.`)) return;
+      grant.disabled = true;
+      try {
+        await send(`users/${u.id}`, "POST", { action: has ? "drop" : "grant", page: p });
+        toast(has ? `${u.name} no longer has ${PAGE[p]}` : `${u.name} has ${PAGE[p]} now`);
+        await load(true);
+      } catch (err) {
+        toast(err.message);
+        grant.disabled = false;
+      }
+      return;
+    }
 
     const userBtn = e.target.closest("[data-user]");
     if (userBtn) {
       const id = userBtn.dataset.user, act = userBtn.dataset.do;
       const u = state.access.users.find((x) => x.id === id);
       const body = { action: act };
+      if (act === "approve" && u.status === "waiting") body.pages = pickFor(u);
       if (act === "delete" && !confirm(`Delete ${u.name}'s account for good? They can ask again later.`)) return;
       if (act === "revoke" && !confirm(`Turn off ${u.name}'s access? They can't open the app until you let them in again.`)) return;
       if (act === "signout" && !confirm(`Sign ${u.name} out on all ${u.devices.length} device(s)?`)) return;
@@ -553,7 +657,9 @@
       try {
         const out = await send(`users/${id}`, "POST", body);
         if (act === "reset") shownLink = { id, link: out.link };
-        toast({ approve: `${u.name} is let in`, deny: `Said no to ${u.name}`, revoke: `${u.name} is turned off`, delete: "Deleted",
+        if (act === "approve" || act === "deny") delete picks[id];
+        toast({ approve: u.status === "approved" ? `${u.name} has ${names(u.requested)} now` : `${u.name} is let in to ${names(body.pages || u.pages)}`,
+          deny: `Said no to ${u.name}`, refuse: `${u.name} keeps ${names(u.pages)}`, revoke: `${u.name} is turned off`, delete: "Deleted",
           signout: "Signed out everywhere", rename: "Renamed", reset: "Password link made" }[act] || "Done");
         await load(true);
       } catch (err) {
@@ -594,7 +700,8 @@
   $("inviteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      const out = await send("invites", "POST", { name: $("inviteName").value });
+      if (!invitePick.length) return toast("Pick at least one page for the invite");
+      const out = await send("invites", "POST", { name: $("inviteName").value, pages: invitePick });
       $("inviteName").value = "";
       await load(true);
       try {

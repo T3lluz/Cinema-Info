@@ -1,5 +1,5 @@
 /**
- * Cinema Info — Buen kino, for the people working it.
+ * Buen Info, cinema schedule.
  *
  * This is the entry point: it reads the settings, wires the modules
  * together through `hooks`, runs the five-second beat that keeps every
@@ -15,17 +15,12 @@ import {
   TAB_ORDER,
   DARK_MQ,
   SEATS_OPEN_MQ,
-  WIDE_MQ,
   t,
   icon,
   escapeHtml,
-  formatClock,
   todayKey,
-  headerHeight,
-  barHeight,
   loadPrefs,
   savePrefs,
-  reducedMotion,
 } from "./core.js?v=dev";
 import {
   BEAT_MS,
@@ -47,25 +42,25 @@ import {
   setupMotion,
   setupHScroll,
   syncHScroll,
-  slideTo,
   toast,
-  hapticTick,
 } from "./ui.js?v=dev";
+import {
+  activateTab, workerBuild, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
+  setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
+} from "./shell.js?v=dev";
+import { openPageAccess, pageAccessIsOpen } from "./page-access.js?v=dev";
 import { setupSeatCharts, refreshOpenSeatCharts } from "./seats.js?v=dev";
 import { pullServerLive } from "./live.js?v=dev";
 import {
   renderDay,
   renderDayStrip,
   markDoneDays,
-  moveDayIndicator,
-  centerSelectedChip,
   setupDaySwipe,
   setupDayInteractions,
   focusShow,
   goToDay,
   selectDay,
   stepDay,
-  updateJumpToday,
 } from "./day.js?v=dev";
 import { renderMovies, setupMovies, focusSearch, refreshSearchLanguage } from "./movies.js?v=dev";
 import { renderStats, setupStats } from "./stats.js?v=dev";
@@ -160,10 +155,11 @@ function boot() {
   setupMovies();
   setupStats();
   setupSettings();
+  document.getElementById("pages").addEventListener("click", openPageAccess);
   setupSheet();
-  setupTabs();
-  setupStatus();
-  setupPullToRefresh();
+  setupTabs(reloadAll);
+  setupStatus(refreshAll);
+  setupPullToRefresh(reloadAll, isSheetOpen);
   setupKeyboard();
   setupAppbarShadow();
   setupConnectivity();
@@ -360,66 +356,13 @@ function rollToTodayIfStale() {
 
 /* —— Tabs ——————————————————————————————————————————————————————————— */
 
-const scrollMemory = {};
-
-function setTab(tab, { initial = false } = {}) {
-  if (!els.views[tab]) return;
-  const prev = S.activeTab;
-  if (!initial && prev === tab) {
-    // Tapping the tab you are on: on Days, straight back to today (one
-    // tap, wherever the page is scrolled); otherwise back to the top.
-    popTabIcon(tab);
+function setTab(tab, options) {
+  if (!activateTab(tab, options, () => {
     const today = todayKey();
-    if (tab === "day" && S.selectedDay !== today && programDays().includes(today)) selectDay(today);
-    else if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
-    return;
-  }
-  if (!initial) {
-    scrollMemory[prev] = window.scrollY;
-    if (prev === "day") scrollMemory.dayKey = S.selectedDay;
-  }
-  S.activeTab = tab;
-  savePrefs();
-  document.body.dataset.tab = tab;
-
-  for (const [key, view] of Object.entries(els.views)) view.hidden = key !== tab;
-  for (const btn of els.tabbar.querySelectorAll(".tab")) {
-    const on = btn.dataset.tab === tab;
-    btn.setAttribute("aria-selected", String(on));
-    btn.tabIndex = on ? 0 : -1;
-  }
-  moveTabIndicator({ instant: initial });
-  if (!initial) popTabIcon(tab);
-
-  const view = els.views[tab];
-  if (!initial && !reducedMotion()) {
-    // Slide in from the side the tab sits on, the way the indicator moves.
-    view.dataset.dir = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prev) ? "next" : "prev";
-    view.classList.remove("is-entering");
-    void view.offsetWidth;
-    view.classList.add("is-entering");
-    clearTimeout(view._enter);
-    view._enter = setTimeout(() => view.classList.remove("is-entering"), 700);
-  }
-
-  renderActive();
-  if (tab === "day") {
-    // The strip could not be measured while hidden; seat it now.
-    requestAnimationFrame(() => {
-      moveDayIndicator({ instant: true });
-      centerSelectedChip("auto");
-      updateJumpToday();
-      syncHScroll();
-    });
-  }
-  if (!initial) {
-    // Back on Days but on another day than you left (a day picked from
-    // Stats, say): its top, not wherever the old day was scrolled to.
-    const otherDay = tab === "day" && scrollMemory.dayKey !== S.selectedDay;
-    window.scrollTo(0, otherDay ? 0 : scrollMemory[tab] || 0);
-  }
-  hooks.headerChanged();
-
+    if (S.selectedDay === today || !programDays().includes(today)) return false;
+    selectDay(today);
+    return true;
+  })) return;
   if (!S.state?.shows) return;
   if (tab === "day") {
     const stale =
@@ -428,129 +371,6 @@ function setTab(tab, { initial = false } = {}) {
     if (stale) enrichVisibleDay().catch((err) => console.warn("Day enrich failed", err));
   }
 }
-
-function moveTabIndicator({ instant = false } = {}) {
-  const ind = els.tabIndicator;
-  const btn = els.tabbar?.querySelector('.tab[aria-selected="true"]');
-  if (!ind || !btn) return;
-  slideTo(
-    ind,
-    { x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight },
-    // The bar is a row on phones and a column (the rail) on desktop.
-    { axis: WIDE_MQ.matches ? "y" : "x", instant }
-  );
-  ind.classList.add("is-placed");
-}
-
-/** The tab's icon plays its little animation (and again on a re-tap). */
-function popTabIcon(tab) {
-  if (reducedMotion()) return;
-  const btn = els.tabbar?.querySelector(`.tab[data-tab="${tab}"]`);
-  if (!btn) return;
-  btn.classList.remove("is-pop");
-  void btn.offsetWidth;
-  btn.classList.add("is-pop");
-  clearTimeout(btn._pop);
-  btn._pop = setTimeout(() => btn.classList.remove("is-pop"), 900);
-}
-
-function setupTabs() {
-  els.tabbar.addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
-    if (btn) setTab(btn.dataset.tab);
-  });
-  // Arrow keys move between tabs, as a tablist should.
-  els.tabbar.addEventListener("keydown", (e) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
-    const tabs = [...els.tabbar.querySelectorAll(".tab")];
-    const i = tabs.indexOf(document.activeElement);
-    if (i < 0) return;
-    e.preventDefault();
-    const d = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
-    const next = tabs[(i + d + tabs.length) % tabs.length];
-    next.focus();
-    setTab(next.dataset.tab);
-  });
-  const ro = "ResizeObserver" in window ? new ResizeObserver(() => moveTabIndicator({ instant: true })) : null;
-  ro?.observe(els.tabbar);
-  window.addEventListener("resize", () => moveTabIndicator({ instant: true }));
-  document.fonts?.ready?.then(() => moveTabIndicator({ instant: true }));
-
-  document.addEventListener("click", (e) => {
-    if (e.target.closest('[data-action="retry"]')) load({ forceLive: true });
-  });
-}
-
-/* —— Status chip ————————————————————————————————————————————————————— */
-
-function statusLabel() {
-  const { kind, at } = S.status;
-  const time = at ? formatClock(new Date(at)) : "";
-  if (kind === "live") return t("statusLive", { time });
-  if (kind === "snapshot") return t("statusSnapshot", { time });
-  if (kind === "offline") return t("statusOffline");
-  if (kind === "error") return t("statusError");
-  return t("statusLoading");
-}
-
-function renderStatus() {
-  const btn = els.statusBtn;
-  if (!btn) return;
-  let kind = S.status.kind;
-  // Live but quiet for a while (DX slow or unreachable): stop claiming it.
-  if (kind === "live" && Date.now() - S.lastLiveAt > 3 * 60_000) kind = "stale";
-  btn.dataset.kind = kind;
-  btn.classList.toggle("is-busy", S.busy > 0);
-  const label = statusLabel();
-  if (els.statusText.textContent !== label) els.statusText.textContent = label;
-  btn.setAttribute("aria-label", t("statusAria", { status: label }));
-}
-
-function setupStatus() {
-  els.statusBtn?.addEventListener("click", refreshAll);
-}
-
-/* —— Theme & language ——————————————————————————————————————————————— */
-
-const THEME_COLORS = { light: "#f4f2ef", dark: "#0c0c0e" };
-
-function applyTheme(next, { silent = false } = {}) {
-  S.theme = next;
-  const resolved = next === "system" ? (DARK_MQ.matches ? "dark" : "light") : next;
-  const root = document.documentElement;
-  if (!silent && !reducedMotion()) {
-    root.classList.add("theme-anim");
-    clearTimeout(applyTheme._t);
-    applyTheme._t = setTimeout(() => root.classList.remove("theme-anim"), 420);
-  }
-  root.dataset.theme = resolved;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = THEME_COLORS[resolved];
-}
-
-function applyLanguage() {
-  document.documentElement.lang = S.lang === "en" ? "en" : "nb";
-  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
-  for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
-  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
-    el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
-  }
-  renderStatus();
-  requestAnimationFrame(() => moveTabIndicator({ instant: true }));
-}
-
-/* —— Pull to refresh ————————————————————————————————————————————————
- * The DailyDash way: no spinner. The page under the header follows the
- * finger, a light tick every tenth of the way, a firmer click the moment
- * a release would refresh. Let go there and the page springs back, the
- * programme and every live figure are read again, and the liquid ripple
- * runs out from the header — the only sign it ran. The browser's own
- * pull-to-refresh is switched off (overscroll-behavior) so it cannot
- * reload the page.
- */
-const PULL_THRESHOLD = 72;
-const PULL_TICKS = 10;
-const PULL_FOLLOW = 0.6;
 
 /** One manual reload at a time; a second ask joins the one running. */
 let manualReload = null;
@@ -568,100 +388,13 @@ async function refreshAll() {
   await done;
 }
 
-function setupPullToRefresh() {
-  const root = document.documentElement;
-  let startY = 0;
-  let startX = 0;
-  let mode = "idle"; // idle | pending | pull
-  let pull = 0;
-  let lastTick = 0;
-  let armed = false;
-
-  const set = (y) => {
-    pull = y;
-    root.style.setProperty("--pull-y", `${(y * PULL_FOLLOW).toFixed(1)}px`);
-    const fraction = y / PULL_THRESHOLD;
-    const tick = Math.min(PULL_TICKS, Math.floor(fraction * PULL_TICKS));
-    if (fraction >= 1) {
-      if (!armed) {
-        // Past the point of no return: the click, and the wave starts
-        // running out from the header under the finger, as in DailyDash.
-        hapticTick("medium");
-        playRipple({ follow: true });
-      }
-      armed = true;
-    } else {
-      if (armed) armed = false;
-      if (tick > lastTick) hapticTick("light");
-    }
-    lastTick = tick;
-  };
-
-  document.addEventListener(
-    "touchstart",
-    (e) => {
-      if (isSheetOpen() || e.touches.length !== 1) return;
-      if (window.scrollY > 0 || e.target.closest?.(".tl-scroll, .carousel, .day-strip, .cast, .sheet, .tabbar")) return;
-      startY = e.touches[0].clientY;
-      startX = e.touches[0].clientX;
-      mode = "pending";
-    },
-    { passive: true }
-  );
-  document.addEventListener(
-    "touchmove",
-    (e) => {
-      if (mode !== "pending" && mode !== "pull") return;
-      const dy = e.touches[0].clientY - startY;
-      const dx = e.touches[0].clientX - startX;
-      if (mode === "pending") {
-        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
-          mode = "idle";
-          return;
-        }
-        if (dy < 8 || window.scrollY > 0) return;
-        mode = "pull";
-        lastTick = 0;
-        armed = false;
-        root.classList.remove("is-pull-settling");
-        root.classList.add("is-pulling");
-      }
-      set(Math.max(0, Math.min(140, (dy - 8) * 0.5)));
-    },
-    { passive: true }
-  );
-  const end = () => {
-    if (mode !== "pull") {
-      if (mode === "pending") mode = "idle";
-      return;
-    }
-    mode = "idle";
-    const go = armed;
-    armed = false;
-    root.classList.remove("is-pulling");
-    root.classList.add("is-pull-settling");
-    root.style.setProperty("--pull-y", "0px");
-    pull = 0;
-    const settle = reducedMotion() ? 0 : 420;
-    setTimeout(() => {
-      root.classList.remove("is-pull-settling");
-      root.style.removeProperty("--pull-y");
-    }, settle);
-    if (!go) return;
-    hapticTick("strong");
-    reloadAll().catch(() => {});
-  };
-  document.addEventListener("touchend", end, { passive: true });
-  document.addEventListener("touchcancel", end, { passive: true });
-}
-
 /* —— Keyboard ——————————————————————————————————————————————————————— */
 
 function setupKeyboard() {
   document.addEventListener("keydown", (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
-    if (isSheetOpen()) return;
+    if (isSheetOpen() || pageAccessIsOpen()) return;
     const key = e.key;
     if (S.activeTab === "day" && (key === "ArrowLeft" || key === "ArrowRight")) {
       if (e.target.closest?.(".tabbar, .seg")) return;
@@ -681,63 +414,6 @@ function setupKeyboard() {
   });
 }
 
-/* —— Chrome ————————————————————————————————————————————————————————— */
-
-/**
- * The header is one sheet of frosted glass (#headerGlass) behind the
- * brand row. A bar that pins under it — the day strip, or the stats
- * period switch — drops its own glass when it docks and the sheet grows
- * to cover it, so the two read as one panel with no seam between them.
- * The hairline and shadow sit at the bottom of the whole panel.
- */
-function dockedBar() {
-  if (S.activeTab === "day") return els.dayDock;
-  return els.views[S.activeTab]?.querySelector(".period-bar") || null;
-}
-
-function setupAppbarShadow() {
-  const glass = document.getElementById("headerGlass");
-  const root = document.documentElement.style;
-  let queued = false;
-  let joined = null;
-  const update = () => {
-    queued = false;
-    const bar = barHeight();
-    const scrolled = window.scrollY > 4;
-    const dock = dockedBar();
-    const docked =
-      scrolled && dock?.offsetHeight > 0 && dock.getBoundingClientRect().top <= bar + 0.5 ? dock : null;
-    if (joined && joined !== docked) joined.classList.remove("is-docked");
-    docked?.classList.add("is-docked");
-    joined = docked;
-    root.setProperty("--glass-h", `${bar + (docked ? docked.offsetHeight : 0)}px`);
-    glass?.classList.toggle("is-scrolled", scrolled);
-  };
-  // Sticky pieces below the bars (stats period, desktop day summary, the
-  // pull-to-refresh bubble) need their real heights, which change per tab.
-  const measure = () => {
-    root.setProperty("--bar-h", `${barHeight()}px`);
-    root.setProperty("--appbar-h", `${headerHeight()}px`);
-    update();
-  };
-  if ("ResizeObserver" in window && els.appbar) {
-    const ro = new ResizeObserver(measure);
-    ro.observe(els.appbar);
-    if (els.dayDock) ro.observe(els.dayDock);
-  }
-  measure();
-  hooks.headerChanged = measure;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true }
-  );
-}
-
 function setupConnectivity() {
   window.addEventListener("offline", () => {
     setStatus("offline");
@@ -747,32 +423,6 @@ function setupConnectivity() {
     toast(t("backOnline"), { id: "net", timeout: 1800 });
     load({ forceLive: true, silent: true }).then(() => refreshForTab());
   });
-}
-
-/* —— Keep the screen on ——————————————————————————————————————————————— */
-
-let wakeLock = null;
-
-async function applyWakeLock() {
-  if (!("wakeLock" in navigator)) return;
-  if (S.keepAwake && document.visibilityState === "visible") {
-    if (wakeLock) return;
-    try {
-      wakeLock = await navigator.wakeLock.request("screen");
-      wakeLock.addEventListener("release", () => {
-        wakeLock = null;
-      });
-    } catch {
-      wakeLock = null;
-    }
-  } else if (wakeLock) {
-    try {
-      await wakeLock.release();
-    } catch {
-      /* already gone */
-    }
-    wakeLock = null;
-  }
 }
 
 /* —— Service worker & updates —————————————————————————————————————————
@@ -842,20 +492,6 @@ function setupServiceWorker() {
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") applyUpdateIfQuiet({ hidden: true });
-  });
-}
-
-/** Which build a worker serves. "" when it does not say (one from before it could). */
-function workerBuild(worker) {
-  return new Promise((resolve) => {
-    if (!worker) return resolve("");
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => resolve(""), 3000);
-    channel.port1.onmessage = (e) => {
-      clearTimeout(timer);
-      resolve(String(e.data || ""));
-    };
-    worker.postMessage({ type: "build" }, [channel.port2]);
   });
 }
 
@@ -942,45 +578,6 @@ async function checkUpdate({ apply = false } = {}) {
 
 function maybeCheckUpdate() {
   if (Date.now() - lastUpdateCheck > UPDATE_CHECK_MS) checkUpdate();
-}
-
-/* —— Install ————————————————————————————————————————————————————————— */
-
-let installPrompt = null;
-
-function isStandalone() {
-  return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-}
-
-function installState() {
-  if (isStandalone()) return "installed";
-  if (installPrompt) return "available";
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) return "ios";
-  return "none";
-}
-
-async function promptInstall() {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  try {
-    await installPrompt.userChoice;
-  } catch {
-    /* dismissed */
-  }
-  installPrompt = null;
-  if (S.activeTab === "settings") renderSettings();
-}
-
-function setupInstall() {
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    installPrompt = e;
-    if (S.activeTab === "settings") renderSettings();
-  });
-  window.addEventListener("appinstalled", () => {
-    installPrompt = null;
-    if (S.activeTab === "settings") renderSettings();
-  });
 }
 
 // Last, so every const above is initialised before boot reads it.

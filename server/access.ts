@@ -1,12 +1,19 @@
 /**
- * Who may open Cinema Info.
+ * Who may open Buen Info, and which of its pages.
  *
  * Everyone off the tailnet needs an account that Fredde has let in. People
- * make one on the sign-in page (server/gate.html), land on "waiting to be
- * let in", and Fredde gets a push on his phone and laptop plus a mail. Once
- * he approves them on /CinemaInfo/admin/ the waiting page opens the app by
+ * make one on the sign-in page (server/gate.html), pick Buen Kino, Buen
+ * Kulturhus or both, land on "waiting to be let in", and Fredde gets a push
+ * on his phone and laptop plus a mail. He lets them into the pages he
+ * chooses on /CinemaInfo/admin/ and the waiting page opens the app by
  * itself. The account works on any device: sign in with the same username
  * and password.
+ *
+ * Pages: `pages` is what an account is let into, `requested` what it has
+ * asked for and not been given yet. Someone who is in can ask for the other
+ * page from Settings; that is a request like the first one, with its own
+ * push. Accounts from before there were two pages have no `pages` and get
+ * Kino, which is what they had.
  *
  * - Passwords: PBKDF2-SHA256, 600 000 rounds, a salt per account.
  * - Sessions: a random token in an HttpOnly cookie; only its SHA-256 is kept.
@@ -20,6 +27,7 @@
  * like feedback.json. A few dozen people at most.
  */
 import { sendPush, type PushSubscriptionJSON } from "./webpush.ts";
+import { cleanPages, LEGACY_PAGES, type Page, PAGE_NAMES, pageNames, PAGES } from "./pages.ts";
 
 export type Status = "waiting" | "approved" | "denied" | "revoked";
 
@@ -39,6 +47,11 @@ export type User = {
   via: "request" | "invite";
   country: string;
   device: string;
+  /** Pages this account is let into. Missing on accounts from before: Kino. */
+  pages?: Page[];
+  /** Pages asked for and not decided yet. */
+  requested?: Page[];
+  requestedAt?: string;
 };
 
 type Session = {
@@ -50,7 +63,15 @@ type Session = {
   device: string;
 };
 
-type Invite = { code: string; name: string; createdAt: string; expires: string; usedBy?: string };
+type Invite = {
+  code: string;
+  name: string;
+  createdAt: string;
+  expires: string;
+  usedBy?: string;
+  /** Missing on links made before there were two pages: Kino. */
+  pages?: Page[];
+};
 type Reset = { code: string; userId: string; createdAt: string; expires: string };
 type PushSub = PushSubscriptionJSON & { id: string; device: string; createdAt: string };
 
@@ -220,6 +241,39 @@ function now() {
   return new Date().toISOString();
 }
 
+/* —— Pages ———————————————————————————————————————————————————————— */
+
+/** What the account is let into, if it were let in. */
+export function grantedPages(user: User): Page[] {
+  return user.pages ? cleanPages(user.pages) : [...LEGACY_PAGES];
+}
+
+/** Asked for and not given yet. A waiting account from before asked for Kino. */
+export function requestedPages(user: User): Page[] {
+  const granted = grantedPages(user);
+  const asked = user.requested
+    ? cleanPages(user.requested)
+    : user.status === "waiting" && !user.pages
+    ? [...LEGACY_PAGES]
+    : [];
+  return asked.filter((p) => user.status !== "approved" || !granted.includes(p));
+}
+
+/** The pages this account opens right now. */
+export function pagesOf(user: User | null | undefined): Page[] {
+  return user?.status === "approved" ? grantedPages(user) : [];
+}
+
+export function invitePages(invite: Invite): Page[] {
+  const pages = cleanPages(invite.pages);
+  return pages.length ? pages : [...LEGACY_PAGES];
+}
+
+/** Approved accounts with a page request open. */
+function asking(user: User) {
+  return user.status === "approved" && requestedPages(user).length > 0;
+}
+
 /* —— Sessions ————————————————————————————————————————————————————— */
 
 export function readCookie(header: string | null) {
@@ -295,6 +349,9 @@ export function publicUser(user: User) {
     status: user.status,
     createdAt: user.createdAt,
     via: user.via,
+    pages: pagesOf(user),
+    requestedPages: requestedPages(user),
+    requestedAt: user.requestedAt,
   };
 }
 
@@ -302,6 +359,11 @@ export function findInvite(code: string) {
   const inv = db.invites.find((i) => i.code === code);
   if (!inv || inv.usedBy || Date.parse(inv.expires) < Date.now()) return null;
   return inv;
+}
+
+/** What the sign-in page may know about an invite link. */
+export function publicInvite(inv: Invite) {
+  return { name: inv.name, pages: invitePages(inv) };
 }
 
 export function findReset(code: string) {
@@ -332,6 +394,11 @@ export async function register(body: Record<string, unknown>, where: Where) {
   const code = String(body.invite ?? "");
   const invite = code ? findInvite(code) : null;
   if (code && !invite) return fail("invite", "That invite link was used already or has run out.");
+  // Older sign-in pages send no pages: they were asking for Kino.
+  const chosen = body.pages === undefined ? [...LEGACY_PAGES] : cleanPages(body.pages);
+  const given = invite ? invitePages(invite) : [];
+  const asked = chosen.filter((p) => !given.includes(p));
+  if (!invite && !asked.length) return fail("pages", "Pick at least one page.");
   if (!invite && db.users.filter((u) => u.status === "waiting").length >= MAX_WAITING) {
     return fail("full", "A lot of people are waiting already. Try again later.", 429);
   }
@@ -352,6 +419,9 @@ export async function register(body: Record<string, unknown>, where: Where) {
     via: invite ? "invite" : "request",
     country: where.country,
     device: where.device,
+    pages: given,
+    requested: asked,
+    requestedAt: asked.length ? now() : undefined,
   };
   // Someone may have taken the name while the hash was being made.
   if (db.users.some((u) => u.username === username)) {
@@ -364,21 +434,32 @@ export async function register(body: Record<string, unknown>, where: Where) {
 
   if (invite) {
     notify({
-      title: `${user.name} joined Cinema Info`,
-      body: `@${user.username} used the invite${invite.name ? ` for ${invite.name}` : ""}.`,
+      title: `${user.name} joined Buen Info`,
+      body: [
+        `@${user.username} used the invite${invite.name ? ` for ${invite.name}` : ""}: ${pageNames(given)}.`,
+        asked.length ? `Also asks for ${pageNames(asked)}.` : "",
+      ].filter(Boolean).join("\n"),
       tag: `access-${user.id}`,
-      url: "/CinemaInfo/admin/#people",
-    }, mailText(user, "came in with an invite link"));
+      url: asked.length ? "/CinemaInfo/admin/#requests" : "/CinemaInfo/admin/#people",
+      actions: asked.length > 0,
+      userId: asked.length ? user.id : undefined,
+      who: user.name,
+      kind: "pages",
+    }, mailText(user, `came in with an invite link (${pageNames(given)})`, asked));
   } else {
     notify({
-      title: `${user.name} wants into Cinema Info`,
-      body: [`@${user.username} · ${user.device}${user.country ? ` · ${user.country}` : ""}`, note]
-        .filter(Boolean).join("\n"),
+      title: `${user.name} wants into Buen Info`,
+      body: [
+        `${pageNames(asked)} · @${user.username} · ${user.device}${user.country ? ` · ${user.country}` : ""}`,
+        note,
+      ].filter(Boolean).join("\n"),
       tag: `access-${user.id}`,
       url: "/CinemaInfo/admin/#requests",
       actions: true,
       userId: user.id,
-    }, mailText(user, "is waiting to be let in"));
+      who: user.name,
+      kind: "account",
+    }, mailText(user, "is waiting to be let in", asked));
   }
   return { user, token: raw };
 }
@@ -447,6 +528,43 @@ export async function useReset(body: Record<string, unknown>, where: Where) {
   return { user, token: raw };
 }
 
+/**
+ * Someone asks for pages from Settings or the sign-in page. Let in: the
+ * pages they lack become a request. Still waiting: this replaces what they
+ * asked for. Said no or turned off: nothing to ask.
+ */
+export async function requestPagesFor(user: User, body: Record<string, unknown>) {
+  const pages = cleanPages(body.pages);
+  if (!pages.length) return fail("pages", "Pick at least one page.");
+  if (user.status === "denied" || user.status === "revoked") {
+    return fail("off", "This account is turned off.", 403);
+  }
+  if (user.status === "waiting") {
+    user.requested = pages;
+    user.requestedAt = now();
+    await save();
+    return { ok: true, user };
+  }
+  const granted = grantedPages(user);
+  const before = requestedPages(user);
+  const fresh = pages.filter((p) => !granted.includes(p) && !before.includes(p));
+  if (!fresh.length) return { ok: true, user };
+  user.requested = PAGES.filter((p) => before.includes(p) || fresh.includes(p));
+  user.requestedAt = now();
+  await save();
+  notify({
+    title: `${user.name} asks for ${pageNames(fresh)}`,
+    body: `@${user.username} has ${pageNames(granted) || "no page"} now.`,
+    tag: `access-${user.id}`,
+    url: "/CinemaInfo/admin/#requests",
+    actions: true,
+    userId: user.id,
+    who: user.name,
+    kind: "pages",
+  }, mailText(user, `asks for ${pageNames(fresh)}`, fresh));
+  return { ok: true, user };
+}
+
 /* —— The admin page —————————————————————————————————————————————— */
 
 export function adminState() {
@@ -468,20 +586,26 @@ export function adminState() {
           device: u.device,
           createdAt: u.createdAt,
           decidedAt: u.decidedAt,
+          pages: grantedPages(u),
+          requested: requestedPages(u),
+          requestedAt: u.requestedAt,
           seenAt: sessions[0]?.seenAt || u.seenAt,
           devices: sessions.map((s) => ({ device: s.device, seenAt: s.seenAt })),
           reset: db.resets.some((r) => r.userId === u.id && Date.parse(r.expires) > t),
         };
       }),
-    invites: db.invites.filter((i) => !i.usedBy && Date.parse(i.expires) > t),
+    invites: db.invites.filter((i) => !i.usedBy && Date.parse(i.expires) > t)
+      .map((i) => ({ ...i, pages: invitePages(i) })),
     push: db.push.map((p) => ({ id: p.id, device: p.device, createdAt: p.createdAt, endpoint: p.endpoint })),
     settings: db.settings,
-    waiting: db.users.filter((u) => u.status === "waiting").length,
+    waiting: waitingCount(),
+    asking: db.users.filter(asking).length,
   };
 }
 
+/** Everything waiting on Fredde: new accounts and page requests. */
 export function waitingCount() {
-  return db.users.filter((u) => u.status === "waiting").length;
+  return db.users.filter((u) => u.status === "waiting" || asking(u)).length;
 }
 
 export async function decide(id: string, body: Record<string, unknown>) {
@@ -489,9 +613,44 @@ export async function decide(id: string, body: Record<string, unknown>) {
   if (!user) return null;
   const action = String(body.action ?? "");
   let extra: Record<string, unknown> = {};
-  if (action === "approve" || action === "deny" || action === "revoke") {
-    user.status = action === "approve" ? "approved" : action === "deny" ? "denied" : "revoked";
+  const picked = body.pages === undefined ? null : cleanPages(body.pages);
+  const page = cleanPages([body.page])[0];
+  // A push answered after the admin page changed the account opens the admin page instead.
+  if (body.expect !== undefined && body.expect !== user.status) {
+    return fail("stale", "That request has already been handled.", 409);
+  }
+  if (action === "approve") {
+    // Without a choice (the push's Let in): what they have plus what they asked for.
+    const was = user.status === "waiting" && !user.pages ? [] : grantedPages(user);
+    const pages = picked ?? PAGES.filter((p) => was.includes(p) || requestedPages(user).includes(p));
+    if (!pages.length) return fail("pages", "Pick at least one page.");
+    if (user.status !== "approved") user.decidedAt = now();
+    user.status = "approved";
+    setGranted(user, pages);
+    // Picking fewer than they asked for is a no to the rest.
+    user.requested = [];
+  } else if (action === "deny") {
+    if (user.status === "approved") {
+      // A no to a page request keeps the account as it is.
+      user.requested = [];
+    } else {
+      user.status = "denied";
+      user.decidedAt = now();
+    }
+  } else if (action === "revoke") {
+    user.status = "revoked";
     user.decidedAt = now();
+  } else if (action === "pages") {
+    if (!picked?.length) return fail("pages", "Pick at least one page, or turn the account off.");
+    setGranted(user, picked);
+  } else if (action === "grant" || action === "drop") {
+    if (!page) return fail("page", "Unknown page.");
+    const has = grantedPages(user);
+    const next = action === "grant" ? [...has, page] : has.filter((p) => p !== page);
+    if (!next.length) return fail("pages", "That is their last page. Turn the account off instead.");
+    setGranted(user, PAGES.filter((p) => next.includes(p)));
+  } else if (action === "refuse") {
+    user.requested = page ? requestedPages(user).filter((p) => p !== page) : [];
   } else if (action === "delete") {
     db.users = db.users.filter((u) => u !== user);
     db.sessions = db.sessions.filter((s) => s.userId !== id);
@@ -519,12 +678,21 @@ export async function decide(id: string, body: Record<string, unknown>) {
   return { ok: true, ...extra };
 }
 
+function setGranted(user: User, pages: Page[]) {
+  user.pages = pages;
+  const asked = user.requested ? cleanPages(user.requested) : [];
+  user.requested = asked.filter((p) => !pages.includes(p));
+}
+
 export async function makeInvite(body: Record<string, unknown>) {
+  const pages = body.pages === undefined ? [...LEGACY_PAGES] : cleanPages(body.pages);
+  if (!pages.length) return fail("pages", "Pick at least one page.");
   const invite: Invite = {
     code: token(18),
     name: clean(body.name, 60),
     createdAt: now(),
     expires: new Date(Date.now() + INVITE_DAYS * DAY).toISOString(),
+    pages,
   };
   db.invites.push(invite);
   await save();
@@ -583,17 +751,22 @@ type Note = {
   url: string;
   actions?: boolean;
   userId?: string;
+  /** Their name, for the push's "is let in" answer. */
+  who?: string;
+  /** A new account, or more pages for one that is in. */
+  kind?: "account" | "pages";
 };
 
-function mailText(user: User, what: string) {
+function mailText(user: User, what: string, asked: Page[] = []) {
   return {
-    subject: `Cinema Info: ${user.name} ${what}`,
+    subject: `Buen Info: ${user.name} ${what}`,
     text: [
       `${user.name} (@${user.username}) ${what}.`,
       "",
+      ...(asked.length ? [`Asks for: ${asked.map((p) => PAGE_NAMES[p]).join(", ")}`] : []),
       user.note ? `They wrote: ${user.note}` : "They did not write a note.",
       `Device: ${user.device}${user.country ? `, from ${user.country}` : ""}`,
-      `Asked: ${new Date(user.createdAt).toLocaleString("en-GB", { timeZone: "Europe/Oslo" })}`,
+      `Asked: ${new Date(user.requestedAt || user.createdAt).toLocaleString("en-GB", { timeZone: "Europe/Oslo" })}`,
       "",
       "Let them in or say no on the admin page (tailnet only):",
       "https://t3lluz.com/CinemaInfo/admin/#requests",
@@ -637,7 +810,7 @@ export async function testNotify() {
   const results = await Promise.all(
     subs.map((s) =>
       sendPush(s, {
-        title: "Cinema Info test",
+        title: "Buen Info test",
         body: "Notifications reach this device.",
         tag: "test",
         url: "/CinemaInfo/admin/#alerts",
@@ -652,8 +825,8 @@ export async function testNotify() {
   let mailed = false;
   if (db.settings.email) {
     await queueMail({
-      subject: "Cinema Info: test mail",
-      text: "Mail from the Cinema Info admin page reaches you.\n\nhttps://t3lluz.com/CinemaInfo/admin/",
+      subject: "Buen Info: test mail",
+      text: "Mail from the Buen Info admin page reaches you.\n\nhttps://t3lluz.com/CinemaInfo/admin/",
     });
     mailed = true;
   }

@@ -1,8 +1,12 @@
 /**
- * Settings: the account (on t3lluz.com), language and theme, the seat map's numbers, the device
- * (haptics, keeping the screen on), the DX admissions bridge with a
- * one-tap diagnosis, feedback, and the app itself — install, version,
- * updates.
+ * Settings: the account (on t3lluz.com) and which Buen Info pages it
+ * opens, language and theme, the seat map's numbers, the device (haptics,
+ * keeping the screen on), the DX admissions bridge with a one-tap
+ * diagnosis, feedback, and the app itself — install, version, updates.
+ *
+ * Both pages use it. On Buen Kulturhus (S.venue "kulturhus") the
+ * Kino-only parts stay out: the DX admissions card and the
+ * day-strip keyboard shortcuts.
  */
 import {
   S,
@@ -22,12 +26,32 @@ import { paint, viewHead, hapticTick, toast, SEG_IND, syncSegs } from "./ui.js?v
 import { paintSeatChart, seatChartExpanded } from "./seats.js?v=dev";
 import { feedbackAvailable, openFeedback } from "./feedback.js?v=dev";
 import { account, accountAvailable, loadAccount, openPassword, signOut } from "./account.js?v=dev";
+import {
+  PAGES,
+  PAGE_NAMES,
+  askForPage,
+  getPageAccess,
+  pageAccessText,
+  pageAskBusy,
+  pageHref,
+  pageState,
+} from "./page-access.js?v=dev";
+
+/** The site root (where Kino lives), from js/settings.js. */
+const SITE_ROOT = new URL("../", import.meta.url);
+const ADMIN_HREF = new URL("admin/", SITE_ROOT).href;
+const LOGIN_HREF = new URL("login", SITE_ROOT).href;
+
+const isKulturhus = () => S.venue === "kulturhus";
+const venuePage = () => (isKulturhus() ? "kulturhus" : "kino");
 
 /** The last DX test, kept so a redraw does not wipe the verdict. */
 let dxTest = null;
 let dxBusy = "";
 /** Settings → Check for updates is running. */
 let updateBusy = false;
+/** What getPageAccess() last said: the pages this account opens and has asked for. */
+let pageAccess = null;
 
 function row(iconName, title, hint, control, { stack = false, attrs = "" } = {}) {
   return `<div class="row${stack ? " is-stack" : ""}" ${attrs}>
@@ -101,7 +125,13 @@ function accountGroup() {
         "users",
         t("accountAdmin"),
         t("accountAdminHint"),
-        `<a class="btn btn-sm btn-primary" href="admin/">${escapeHtml(t("accountAdminOpen"))}</a>`
+        `<a class="btn btn-sm btn-primary" href="${escapeHtml(ADMIN_HREF)}">${escapeHtml(t("accountAdminOpen"))}</a>`
+      ),
+      row(
+        "key",
+        t("accountLogin"),
+        t("accountLoginHint"),
+        `<a class="btn btn-sm" href="${escapeHtml(LOGIN_HREF)}">${escapeHtml(t("accountAdminOpen"))}</a>`
       )
     );
   }
@@ -110,6 +140,44 @@ function accountGroup() {
           <h2 class="group-label">${escapeHtml(t("groupAccount"))}</h2>
           <div class="card list">${rows.join("")}</div>
         </section>`;
+}
+
+/** Buen Kino and Buen Kulturhus: open the other one, or ask Fredde for it. */
+function pagesGroup() {
+  if (!pageAccess?.known) return "";
+  const rows = PAGES.map((page) => {
+    const state = pageState(pageAccess, page, venuePage());
+    const control =
+      state === "here"
+        ? `<span class="pill pill-ok"><span class="dot"></span>${escapeHtml(pageAccessText("here"))}</span>`
+        : state === "open"
+          ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(pageHref(page))}">${escapeHtml(pageAccessText("open"))}</a>`
+          : state === "asked"
+            ? `<span class="pill">${escapeHtml(pageAccessText("asked"))}</span>`
+            : `<button type="button" class="btn btn-sm" data-action="page-ask" data-page="${page}" ${pageAskBusy() ? "disabled" : ""}>${escapeHtml(
+                pageAccessText(pageAskBusy() ? "asking" : "ask")
+              )}</button>`;
+    const hint = state === "asked" ? pageAccessText("askedHint") : pageAccessText(`${page}Hint`);
+    return row(page === "kino" ? "movie" : "ticket", PAGE_NAMES[page], hint, control);
+  });
+  return `<section class="group">
+          <h2 class="group-label">${escapeHtml(pageAccessText("title"))}</h2>
+          <div class="card list">${rows.join("")}</div>
+        </section>`;
+}
+
+async function askPage(page) {
+  hapticTick("medium");
+  const out = await askForPage(page, renderSettings);
+  if (!out) return;
+  if (out.ok) pageAccess = out.access;
+  toast(out.ok ? pageAccessText("askedToast") : pageAccessText(out.code === "off" ? "off" : "error"));
+  renderSettings();
+}
+
+async function loadPageAccess(fresh = false) {
+  pageAccess = await getPageAccess({ fresh });
+  renderSettings();
 }
 
 function programFetched() {
@@ -124,6 +192,7 @@ export function renderSettings() {
   const bridgeDown = Boolean(S.dxScanStatus.error);
   const install = hooks.installState();
   const wakeSupported = "wakeLock" in navigator;
+  const kino = !isKulturhus();
 
   const installRow =
     install === "available"
@@ -146,10 +215,11 @@ export function renderSettings() {
 
   paint(
     host,
-    `${viewHead(t("settingsTitle"), t("settingsSub"))}
+    `${viewHead(t("settingsTitle"), t(kino ? "settingsSub" : "settingsSubCulture"))}
     <div class="settings-grid">
       <div class="settings-col">
         ${accountGroup()}
+        ${pagesGroup()}
         <section class="group">
           <h2 class="group-label">${escapeHtml(t("groupLook"))}</h2>
           <div class="card list">
@@ -199,7 +269,9 @@ export function renderSettings() {
       </div>
 
       <div class="settings-col">
-        <section class="group">
+        ${
+          kino
+            ? `<section class="group">
           <div class="group-head">
             <h2 class="group-label">${escapeHtml(t("dxTitle"))}</h2>
             <span class="pill ${bridgeDown ? "pill-bad" : "pill-ok"}"><span class="dot"></span>${escapeHtml(
@@ -221,7 +293,9 @@ export function renderSettings() {
               )}</button>
             </div>
           </div>
-        </section>
+        </section>`
+            : ""
+        }
 
         ${
           feedbackAvailable()
@@ -254,7 +328,7 @@ export function renderSettings() {
             )}
             ${row("day", t("programUpdated"), programFetched())}
           </div>
-          <p class="group-foot hide-touch">${escapeHtml(t("shortcutsHint"))}</p>
+          ${kino ? `<p class="group-foot hide-touch">${escapeHtml(t("shortcutsHint"))}</p>` : ""}
         </section>
       </div>
     </div>`
@@ -291,7 +365,8 @@ async function runDxTest() {
 function setToggle(name) {
   if (name === "seatNumbers") {
     S.showSeatNumbers = !S.showSeatNumbers;
-    for (const show of S.state?.shows || []) if (seatChartExpanded(show)) paintSeatChart(show);
+    if (isKulturhus()) hooks.seatNumbersChanged();
+    else for (const show of S.state?.shows || []) if (seatChartExpanded(show)) paintSeatChart(show);
   } else if (name === "haptics") {
     S.hapticsOn = !S.hapticsOn;
     if (S.hapticsOn) hapticTick("medium");
@@ -308,6 +383,15 @@ function setToggle(name) {
 export function setupSettings() {
   const host = els.settingsContent;
   loadAccount(() => renderSettings());
+  loadPageAccess();
+  document.addEventListener("page-access-changed", e => {
+    pageAccess = e.detail;
+    if (S.activeTab === "settings") renderSettings();
+  });
+  // Fredde may say yes while the app is in the background.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && pageAccess?.requestedPages?.length) loadPageAccess(true);
+  });
   host?.addEventListener("click", async (e) => {
     const setBtn = e.target.closest("[data-set]");
     if (setBtn) {
@@ -341,11 +425,13 @@ export function setupSettings() {
       openPassword();
     } else if (action === "signout" || action === "signout-all") {
       signOut(action === "signout-all");
+    } else if (action === "page-ask") {
+      askPage(e.target.closest("[data-page]")?.dataset.page);
     } else if (action === "feedback") {
       hapticTick("medium");
       openFeedback();
-    } else if (action === "dx-test") runDxTest();
-    else if (action === "dx-refresh") {
+    } else if (action === "dx-test" && !isKulturhus()) runDxTest();
+    else if (action === "dx-refresh" && !isKulturhus()) {
       dxBusy = "refresh";
       renderSettings();
       resetScanDone();

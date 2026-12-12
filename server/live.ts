@@ -216,7 +216,8 @@ function isFinal(show: Show | undefined, now: number) {
 
 /** How old a seat chart (and with it the check-in count) may get. */
 function seatsFreshMs(show: Show | undefined, now: number) {
-  if (!show) return 30 * MIN;
+  // Kulturhus charts are requested on demand, outside the cinema prefetch list.
+  if (!show) return 10 * SEC;
   if (inDoor(show, now)) return 6 * SEC;
   if (isFinal(show, now)) return Infinity;
   if (inActive(show, now) || now > endOf(show)) return 30 * SEC;

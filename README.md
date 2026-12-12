@@ -1,6 +1,32 @@
-# Cinema Info
+# Buen Info
 
-Mobile-friendly schedule for **Buen kino** — same info as the KinoProgram Chrome extension:
+A staff schedule for Buen Kino and Buen Kulturhus. Tap the venue name
+to switch pages or request access. The existing install and URL still work.
+
+## Buen Kulturhus
+
+Open `/CinemaInfo/kulturhus/` and tap the name in the header to switch venues.
+
+- **Dager** shows each room booking and performance on a timeline. Swipe to
+  change days or tap the active tab to return to today.
+- **Program** filters performances, bookings and drafts by month and room.
+  Search by title, time, event number, notes, resource or filename.
+- **Filer** groups downloads by performance. Tap the performance to open
+  the seat map, sales, admissions, staff notes, resources and photos.
+- **Innstillinger** shares the language, theme, haptics, refresh animation
+  and seat number preferences with Kino. Each venue remembers its own tab.
+
+`node scripts/fetch-kulturhus.mjs` refreshes the public schedule and photos
+in `public/data/kulturhus.json` using Buen's listings and public DX sales.
+The static dev server can show this snapshot. The hosted app adds the staff
+calendar from DX through `api/kulturhus`. Notes and attachment downloads
+require Kulturhus access and stay out of the snapshot and offline cache.
+
+Run `node --test scripts/*test.mjs` for the importer and schedule tests.
+Run `deno test --allow-read --allow-write --allow-env server/` to check
+the account flows, page permissions and private calendar.
+
+## Buen Kino
 
 - Movies with posters
 - Upcoming movies: the next three coming titles (Buen premieres first, then well-known films); Show more pages three at a time, Close snaps back to three
@@ -196,13 +222,17 @@ again from there.
 
 ## Who can open it
 
-Cinema Info shows live DX figures, so it is not open to everyone. Off
+Existing accounts keep Buen Kino. Staff can request the other venue under
+**Innstillinger → Sider**. Admins can approve one page or both, change an
+account's pages later and choose which pages an invite grants.
+
+Off
 Fredde's tailnet, opening any address under t3lluz.com/CinemaInfo shows
 a sign-in page in place of the app (Norwegian by default, English with
 one tap):
 
-1. **Lag bruker**: name, username, password, and an optional line on who
-   they are. The account starts out waiting.
+1. Choose **Lag bruker**, enter a name, username and password, then pick
+   Buen Kino, Buen Kulturhus or both. The account starts out waiting.
 2. **Venter på å bli sluppet inn**: the page says so, and asks the server
    every few seconds. Fredde gets a push on his phone and laptop and a
    mail. The moment he lets them in, the page opens the app by itself.
@@ -222,9 +252,7 @@ on his tailnet:
 
 A request's push carries **Let in** and **Say no** buttons, so most of the
 time the admin page never needs opening. Turning someone off, or
-signing them out everywhere, takes effect on their next request: an open
-app goes back to the sign-in page within five seconds and says their
-access is off.
+signing them out everywhere, takes effect on their next request: the next refresh sends the app back to the gate.
 
 Signed in, **Settings → Konto** shows who you are and has *Bytt passord*,
 *Logg ut* and *Logg ut overalt*. On the tailnet it links to the admin page

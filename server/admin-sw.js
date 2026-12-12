@@ -1,7 +1,9 @@
 /* The admin page's worker, scope /CinemaInfo/admin/. It only shows pushes:
- * someone asking to get in, someone using an invite, a test. A request
- * carries Let in / Say no buttons that answer straight from the
- * notification; anything else opens the admin page. It caches nothing. */
+ * someone asking to get in, someone who is in asking for the other page,
+ * someone using an invite, a test. A request carries Let in / Say no
+ * buttons that answer straight from the notification (Let in gives the
+ * pages they asked for); anything else opens the admin page. It caches
+ * nothing. */
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
@@ -18,14 +20,14 @@ self.addEventListener("push", (event) => {
   try {
     d = event.data ? event.data.json() : {};
   } catch {
-    d = { title: "Cinema Info", body: event.data ? event.data.text() : "" };
+    d = { title: "Buen Info", body: event.data ? event.data.text() : "" };
   }
   const options = {
     body: d.body || "",
     tag: d.tag || "cinema-info",
     renotify: true,
     icon: ICON,
-    data: { url: d.url || "/CinemaInfo/admin/", userId: d.userId || "" },
+    data: { url: d.url || "/CinemaInfo/admin/", userId: d.userId || "", who: d.who || "", kind: d.kind || "account" },
     timestamp: Date.now(),
   };
   if (d.actions && d.userId) {
@@ -36,7 +38,7 @@ self.addEventListener("push", (event) => {
     options.requireInteraction = true;
   }
   event.waitUntil(
-    Promise.all([self.registration.showNotification(d.title || "Cinema Info", options), tellPages()]),
+    Promise.all([self.registration.showNotification(d.title || "Buen Info", options), tellPages()]),
   );
 });
 
@@ -57,15 +59,19 @@ async function decide(action, data, title) {
   const res = await fetch(`/CinemaInfo/admin/api/users/${data.userId}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Cinema-Admin": "1" },
-    body: JSON.stringify({ action }),
+    // The account as the push saw it, so an old notification cannot undo a later decision.
+    body: JSON.stringify({ action, expect: data.kind === "pages" ? "approved" : "waiting" }),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   await tellPages();
-  const who = title.replace(/ wants into Cinema Info$/, "");
+  const who = data.who || title.replace(/ wants into (Cinema|Buen) Info$/, "");
+  const more = data.kind === "pages";
   await self.registration.showNotification(action === "approve" ? `${who} is let in` : `Said no to ${who}`, {
     tag: `done-${data.userId}`,
     icon: ICON,
-    body: action === "approve" ? "Their waiting page opens the app now." : "Their page says not this time.",
+    body: more
+      ? action === "approve" ? "They have the page they asked for now." : "They keep the pages they had."
+      : action === "approve" ? "Their waiting page opens the app now." : "Their page says not this time.",
     data: { url: "/CinemaInfo/admin/#people" },
   });
 }

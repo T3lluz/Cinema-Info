@@ -1,12 +1,13 @@
 /**
- * Cinema Info on t3lluz.com.
+ * Buen Info on t3lluz.com.
  *
  * One Deno process, two listeners:
  *
  *   PORT (8080)        t3lluz.com/CinemaInfo, both through the Cloudflare
  *                      tunnel (the public) and through Caddy on the
  *                      tailnet (Fredde's devices):
- *                        /CinemaInfo/            the app, behind the gate
+ *                        /CinemaInfo/            Buen Kino, behind the gate
+ *                        /CinemaInfo/kulturhus/  Buen Kulturhus, same gate
  *                        /CinemaInfo/login       sign in, make an account,
  *                                                wait to be let in
  *                        /CinemaInfo/admin/      requests, people, invites,
@@ -27,6 +28,15 @@
  * old service worker shows it instead of its cached copy of the app) and
  * every other request gets a 401 marked X-Cinema-Gate. sw.js, the
  * manifest and the icons stay open, so installed apps keep updating.
+ *
+ * Pages: an account is let into Kino, Kulturhus or both (server/pages.ts).
+ * A file, a DX event or a live figure of a page it lacks gets a 403 marked
+ * X-Cinema-Page (no reload, unlike the gate's 401); opening that page shows
+ * the sign-in page, which offers to ask for it. Kulturhus-only accounts
+ * opening the Kino address are sent to /CinemaInfo/kulturhus/.
+ *
+ * TAILNET_LOGIN=1 makes the tailnet sign in like everyone else, to try the
+ * gate from a preview. The admin page stays tailnet-only either way.
  *
  * The dev server (scripts/dev-server.mjs) calls the same /api routes
  * across origins; it works from the tailnet, where the gate is open.
@@ -72,10 +82,24 @@ import {
   startAccess,
   testNotify,
   useReset,
+  pagesOf,
+  publicInvite,
+  requestPagesFor,
   waitingCount,
   whoIs,
   type Where,
 } from "./access.ts";
+import {
+  decideStatic,
+  limitDxBody,
+  limitLive,
+  type Page,
+  pagePath,
+  PAGES,
+  refreshEvents,
+  startPages,
+} from "./pages.ts";
+import { cultureRoute } from "./kulturhus.ts";
 import { startPush, vapidPublicKey } from "./webpush.ts";
 
 const PORT = Number(Deno.env.get("PORT")) || 8080;
@@ -83,11 +107,16 @@ const ADMIN_PORT = Number(Deno.env.get("ADMIN_PORT")) || 8081;
 const SITE_DIR = Deno.env.get("SITE_DIR") || "/build/current";
 const DATA_DIR = Deno.env.get("DATA_DIR") || "/data";
 const BASE = "/CinemaInfo";
-const PUBLIC_ORIGIN = "https://t3lluz.com";
+const PUBLIC_ORIGIN = Deno.env.get("PUBLIC_ORIGIN") || "https://t3lluz.com";
+const PREVIEW_IP = Deno.env.get("TAILNET_PREVIEW_IP");
 const ADMIN_ALLOW = (Deno.env.get("ADMIN_ALLOW") || "172.30.0.,127.0.0.1")
   .split(",").map((s) => s.trim()).filter(Boolean);
 /** Caddy's container: the one neighbour whose X-Forwarded-For is believed. */
 const TAILNET_PROXY = Deno.env.get("TAILNET_PROXY") || "ts-proxy";
+/** Preview switch: the tailnet signs in too. The admin page stays tailnet-only. */
+function tailnetLogin() {
+  return /^(1|true|yes|on)$/i.test(Deno.env.get("TAILNET_LOGIN") || "");
+}
 const GATE_HTML = new URL("./gate.html", import.meta.url);
 const ADMIN_HTML = new URL("./admin.html", import.meta.url);
 const ADMIN_SW = new URL("./admin-sw.js", import.meta.url);
@@ -187,6 +216,7 @@ async function isTailnet(req: Request, info: Deno.ServeHandlerInfo) {
   if (CLOUDFLARE.some((h) => req.headers.has(h))) return false;
   const peer = ((info.remoteAddr as Deno.NetAddr)?.hostname || "").replace(/^::ffff:/, "");
   const xff = req.headers.get("x-forwarded-for");
+  if (PREVIEW_IP) return !xff && tailnetAddr(peer);
   if (peer === "127.0.0.1" || peer === "::1") return !xff;
   if (!xff || !(await proxyIps()).has(peer)) return false;
   return tailnetAddr(xff.split(",").pop() || "");
@@ -200,8 +230,22 @@ function where(req: Request): Where {
 }
 
 function secure(req: Request) {
-  return req.headers.get("x-forwarded-proto") === "https" ||
+  return req.url.startsWith("https://") || req.headers.get("x-forwarded-proto") === "https" ||
     (req.headers.get("cf-visitor") || "").includes("https");
+}
+
+type Who = Awaited<ReturnType<typeof whoIs>>;
+
+/**
+ * Who this is and what they may open. The tailnet sees every page without
+ * an account, unless TAILNET_LOGIN is set.
+ */
+async function accessOf(req: Request, tailnet: boolean) {
+  const who: Who = await whoIs(req.headers.get("cookie"));
+  // On a private preview, signing in opts into that test account's grants.
+  const bypass = tailnet && !tailnetLogin() && !(PREVIEW_IP && who);
+  const pages: Page[] = bypass ? [...PAGES] : pagesOf(who?.user);
+  return { tailnet, bypass, who, pages };
 }
 
 /**
@@ -269,6 +313,8 @@ function cacheControl(rel: string, url: URL, open: boolean) {
   if (rel.startsWith("assets/") || rel.startsWith("posters/")) {
     return `${scope}, max-age=86400`;
   }
+  // Everything else under a page (schedules, attachments) asks again every
+  // time, so an account that loses the page stops getting it at once.
   return open ? "no-cache" : "private, no-cache";
 }
 
@@ -333,10 +379,20 @@ async function gatePage(req: Request) {
 
 /** What a request that is not let in gets instead of what it asked for. */
 function shut(state: string, cors = false) {
-  const body = { error: "Sign in to Cinema Info first", gate: state };
+  const body = { error: "Sign in to Buen Info first", gate: state };
   return cors
     ? json(body, 401, { "X-Cinema-Gate": state })
     : ownJson(body, 401, { "X-Cinema-Gate": state });
+}
+
+/**
+ * Signed in, but not into this page. A 403 without X-Cinema-Gate, so the
+ * app does not reload into the sign-in page for one figure it may not see.
+ */
+function notYours(page: Page | "", cors = false) {
+  const body = { error: "Your account does not have this page", code: "page", page };
+  const extra = { "X-Cinema-Page": page || "denied" };
+  return cors ? json(body, 403, extra) : ownJson(body, 403, extra);
 }
 
 function isNavigation(req: Request, rel: string) {
@@ -361,18 +417,23 @@ async function readJson(req: Request, max = 64 * 1024) {
 
 async function accessApi(req: Request, route: string, ip: string, tailnet: boolean) {
   const url = new URL(req.url);
-  const who = await whoIs(req.headers.get("cookie"));
+  const { who, bypass, pages } = await accessOf(req, tailnet);
 
   if (req.method === "GET" && route === "me") {
+    const user = who ? publicUser(who.user) : null;
     return ownJson({
       status: who?.user.status || "none",
-      user: who ? publicUser(who.user) : null,
+      user,
       tailnet,
+      // The tailnet opens every page without an account (unless TAILNET_LOGIN).
+      open: bypass,
+      pages,
+      requestedPages: bypass ? [] : user?.requestedPages || [],
     });
   }
   if (req.method === "GET" && route === "invite") {
     const inv = findInvite(url.searchParams.get("code") || "");
-    return ownJson(inv ? { ok: true, name: inv.name } : { ok: false });
+    return ownJson(inv ? { ok: true, ...publicInvite(inv) } : { ok: false });
   }
   if (req.method === "GET" && route === "reset") {
     if (limited(`reset-look:${ip}`, 30, 10 * 60_000)) return ownJson({ ok: false }, 429);
@@ -429,6 +490,17 @@ async function accessApi(req: Request, route: string, ip: string, tailnet: boole
     if (who) await logout(who.session.id, body.everywhere === true);
     return ownJson({ ok: true }, 200, { "Set-Cookie": sessionCookie("", secure(req)) });
   }
+  if (route === "request") {
+    if (!who) return shut("signed-out");
+    if (limited(`ask:${ip}`, 20, 3600_000) || limited(`ask-user:${who.user.id}`, 8, 3600_000)) {
+      return slow();
+    }
+    const out = await requestPagesFor(who.user, body);
+    if ("error" in out) return answer(out);
+    console.log(`access: @${who.user.username} asked for pages`);
+    const user = publicUser(out.user);
+    return ownJson({ status: user.status, user, pages: user.pages, requestedPages: user.requestedPages });
+  }
   if (route === "password") {
     if (!who) return shut("signed-out");
     if (limited(`pw:${ip}`, 10, 10 * 60_000)) return slow();
@@ -453,7 +525,15 @@ async function etagOf(text: string) {
   }"`;
 }
 
-async function api(req: Request, route: string, ip: string, account: string) {
+async function api(req: Request, route: string, ip: string, account: string, pages: Page[]) {
+  if (route === "kulturhus" || route.startsWith("kulturhus/")) {
+    if (!pages.includes("kulturhus")) return notYours("kulturhus");
+    if (req.method !== "GET") return ownJson({ error: "Method not allowed" }, 405);
+    if (limited(`culture:${ip}`, 180, 60_000)) return ownJson({ error: "slow down" }, 429);
+    return await cultureRoute(route);
+  }
+  // Which programme an event is in; re-read at most every 20 s.
+  await refreshEvents();
   if (route === "live" && (req.method === "GET" || req.method === "HEAD")) {
     if (limited(`live:${ip}`, 900, 60_000)) return json({ error: "slow down" }, 429);
     const url = new URL(req.url);
@@ -462,7 +542,7 @@ async function api(req: Request, route: string, ip: string, account: string) {
     const have = new Set(
       (url.searchParams.get("have") || "").split(",").filter(Boolean),
     );
-    const text = JSON.stringify(liveSnapshot(days, have));
+    const text = JSON.stringify(limitLive(liveSnapshot(days, have), pages));
     const etag = await etagOf(text);
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, {
@@ -485,11 +565,21 @@ async function api(req: Request, route: string, ip: string, account: string) {
 
   if (route === "dx" || route === "dx-web-login") {
     if (limited(`dx:${ip}`, 1200, 60_000)) return json({ error: "slow down" }, 429);
-    let body: Record<string, unknown>;
+    let raw: Record<string, unknown>;
     try {
-      body = await readJson(req);
+      raw = await readJson(req);
     } catch {
       return json({ error: "Invalid JSON" }, 400);
+    }
+    // Only the events of the pages this account has.
+    const body = limitDxBody(raw, pages);
+    if (!body) {
+      // A check-in batch with nothing this account may read has no counts.
+      // Answering 403 would read as an expired DX session to the app.
+      if (raw.action === "scanned" && String(raw.partnerId ?? "202") === "202" && pages.length) {
+        return json({ counts: {} }, 200);
+      }
+      return notYours(PAGES.find((p) => !pages.includes(p)) || "", true);
     }
     const out = body.debug
       ? await passThrough(body)
@@ -597,6 +687,7 @@ async function adminRoute(req: Request, route: string) {
   }
   if (route === "api/invites" && method === "POST") {
     const inv = await makeInvite(body);
+    if ("error" in inv) return out(inv);
     return ownJson({ ...inv, link: `${PUBLIC_ORIGIN}${BASE}/login?invite=${inv.code}` });
   }
   m = route.match(/^api\/invites\/([A-Za-z0-9_-]{8,64})$/);
@@ -615,7 +706,7 @@ async function adminRoute(req: Request, route: string) {
 
 /* —— Public listener ——————————————————————————————————————————————— */
 
-async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
+export async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
   const url = new URL(req.url);
   const path = url.pathname;
   const lower = path.toLowerCase();
@@ -658,11 +749,10 @@ async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
         // The public (and go-public.sh) only learn that it is up.
         return json(tailnet ? { ok: true, ...liveHealth() } : { ok: true });
       }
-      const who = tailnet ? null : await whoIs(req.headers.get("cookie"));
-      if (!tailnet && who?.user.status !== "approved") {
-        return shut(who?.user.status || "signed-out", true);
-      }
-      return await api(req, route, ip, who?.user.username || (tailnet ? "tailnet" : ""));
+      const { who, bypass, pages } = await accessOf(req, tailnet);
+      if (!pages.length) return shut(who?.user.status || "signed-out", true);
+      const account = who?.user.username || (bypass ? "tailnet" : "");
+      return await api(req, route, ip, account, pages);
     } catch (err) {
       console.error("api error", err);
       return json({ error: "Server error" }, 500);
@@ -686,12 +776,26 @@ async function publicHandler(req: Request, info: Deno.ServeHandlerInfo) {
 
   // The sign-in page by name, for everyone (invite and reset links land here).
   if (/^login\/?$/i.test(rel)) return gatePage(req);
-  if (tailnet || openFile(rel)) return serveStatic(req, url, rel);
+  if (openFile(rel)) return serveStatic(req, url, rel);
 
-  const who = await whoIs(req.headers.get("cookie"));
-  if (who?.user.status === "approved") return serveStatic(req, url, rel);
-  if (isNavigation(req, rel)) return gatePage(req);
-  return shut(who?.user.status || "signed-out");
+  const { who, bypass, pages } = await accessOf(req, tailnet);
+  if (bypass) return serveStatic(req, url, rel);
+  const verdict = decideStatic(rel, pages, isNavigation(req, rel));
+  switch (verdict.do) {
+    case "serve":
+      return serveStatic(req, url, rel);
+    case "gate":
+      return gatePage(req);
+    case "redirect":
+      return new Response(null, {
+        status: 302,
+        headers: { ...PAGE_HEADERS, Location: `${BASE}/${pagePath(verdict.to)}${url.search}` },
+      });
+    case "forbidden":
+      return notYours(verdict.page);
+    default:
+      return shut(who?.user.status || "signed-out");
+  }
 }
 
 /* —— Old feedback hub address ———————————————————————————————————— */
@@ -723,10 +827,28 @@ function oldHubHandler(req: Request, info: Deno.ServeHandlerInfo) {
 
 /* —— Start ————————————————————————————————————————————————————————— */
 
-await startFeedback(DATA_DIR);
-await startPush(DATA_DIR);
-await startAccess(DATA_DIR);
-await startLive({ siteDir: SITE_DIR, dataDir: DATA_DIR });
+// Imported by the tests (server/main_test.ts), nothing starts: they call
+// publicHandler themselves.
+if (import.meta.main) {
+  await startFeedback(DATA_DIR);
+  await startPush(DATA_DIR);
+  await startAccess(DATA_DIR);
+  await startPages({ siteDir: SITE_DIR, dataDir: DATA_DIR });
+  await startLive({ siteDir: SITE_DIR, dataDir: DATA_DIR });
+  if (tailnetLogin()) console.log("TAILNET_LOGIN is on: the tailnet signs in like everyone else");
 
-Deno.serve({ port: PORT, hostname: "0.0.0.0" }, publicHandler);
-Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, oldHubHandler);
+  if (PREVIEW_IP) {
+    if (!tailnetAddr(PREVIEW_IP)) throw new Error("Preview needs a Tailscale address");
+    Deno.serve({
+      port: PORT, hostname: PREVIEW_IP,
+      cert: await Deno.readTextFile(`${DATA_DIR}/tail.crt`),
+      key: await Deno.readTextFile(`${DATA_DIR}/tail.key`),
+    }, async (req, info) => {
+      if (new URL(req.url).origin !== PUBLIC_ORIGIN || !await isTailnet(req, info)) return notFound();
+      return publicHandler(req, info);
+    });
+  } else {
+    Deno.serve({ port: PORT, hostname: "0.0.0.0" }, publicHandler);
+    Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, oldHubHandler);
+  }
+}

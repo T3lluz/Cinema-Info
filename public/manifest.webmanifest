@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Cinema Info – Buen kino",
-  "short_name": "Cinema Info",
-  "description": "Program, tider, solgte billetter og innslipp for Buen kino",
+  "name": "Buen Info",
+  "short_name": "Buen Info",
+  "description": "Program, tider, solgte billetter og innslipp for Buen Kino og Buen Kulturhus",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,6 +14,12 @@
   "dir": "ltr",
   "categories": ["entertainment", "business", "productivity"],
   "shortcuts": [
+    {
+      "name": "Buen Kulturhus",
+      "short_name": "Kulturhus",
+      "url": "./kulturhus/",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
     {
       "name": "I dag",
       "short_name": "I dag",

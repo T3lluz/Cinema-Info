@@ -285,6 +285,11 @@ export function cleanTags(tags) {
 async function loadProgramSnapshot() {
   const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
   checkGate(res);
+  // Signed in, but Kino was taken off this account: go to the page it has.
+  if (res.status === 403 && res.headers.get("X-Cinema-Page") === "kino") {
+    location.replace("kulturhus/");
+    return new Promise(() => {});
+  }
   if (!res.ok) throw new Error(`${t("loadError")} (${res.status})`);
   return res.json();
 }
@@ -1051,6 +1056,8 @@ async function fetchScannedCounts(partnerId, eventIds, { retry = true } = {}) {
   if (dxToken()) payload.token = dxToken();
 
   const { status, ok, data } = await callDxProxy(payload);
+  // Not this account's page: nothing to count, and the DX session is fine.
+  if (status === 403 && data.code === "page") return {};
   if (status === 401 || status === 403) {
     if (retry) {
       clearDxToken();

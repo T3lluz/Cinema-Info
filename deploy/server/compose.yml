@@ -31,6 +31,7 @@ services:
       DENO_DIR: /tmp/deno
       PORT: "8080"
       ADMIN_PORT: "8081"
+      TAILNET_LOGIN: ${TAILNET_LOGIN:-}
       SITE_DIR: /build/current
       DATA_DIR: /data
       # Caddy's address on proxynet; nothing else may open the hub.

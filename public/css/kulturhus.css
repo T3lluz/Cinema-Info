@@ -1,0 +1,365 @@
+/* Kino owns the shell, theme and controls. Kulturhus uses wider artwork
+   and a room reservation can run much longer than the performance. */
+#notice {
+  padding: 10px var(--pad);
+  max-width: var(--page-max);
+  margin: auto;
+  color: var(--soon);
+  font-size: 14px;
+}
+.ku-timeline {
+  --name: clamp(96px, 29%, 180px);
+  padding: 0 5px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.ku-sold {
+  display: grid;
+  text-align: right;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.15;
+}
+.ku-sold strong {
+  color: var(--ink);
+  letter-spacing: -.04em;
+  font: 760 24px/1.12 var(--font-display);
+}
+.ku-lanes { position: relative; }
+.ku-now {
+  position: absolute;
+  inset: 0 0 0 var(--name);
+  pointer-events: none;
+}
+.ku-now i {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: var(--live);
+  box-shadow: 0 0 0 1px var(--bg-elev);
+}
+.ku-now i::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  background: var(--live);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.ku-lane {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--name) 1fr;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  --lane: var(--accent);
+}
+.ku-lane[data-kind="other"] { --lane: var(--hold); }
+.ku-lane[data-kind="draft"] { --lane: var(--soon); }
+.ku-lane-label {
+  color: var(--ink-2);
+  font-size: 12px;
+  padding-right: 10px;
+}
+.ku-lane-label b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-size: 13px;
+}
+.ku-track {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.ku-track::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+}
+.ku-track i, .ku-track b {
+  position: absolute;
+  background: var(--lane);
+  min-width: 3px;
+  height: 100%;
+  border-radius: 5px;
+  transform-origin: left;
+  transition: left .4s var(--ease), width .4s var(--ease), height .2s;
+}
+.ku-track i { opacity: .22; }
+.ku-lane[data-kind="draft"] .ku-track b {
+  background: repeating-linear-gradient(115deg,var(--soon) 0 4px,var(--soon-soft) 4px 7px);
+}
+.ku-axis {
+  position: relative;
+  height: 22px;
+  margin-left: var(--name);
+}
+.ku-axis i {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-style: normal;
+}
+.ku-legend {
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.ku-legend::before {
+  content: "";
+  display: inline-block;
+  height: 8px;
+  width: 18px;
+  margin-right: 6px;
+  background: var(--ink);
+  opacity: .2;
+  border-radius: 3px;
+}
+
+/* The programme and attachment library. */
+.ku-filters, .ku-selects { display: grid; gap: 10px; }
+.ku-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ku-selects label { position: relative; min-width: 0; }
+.ku-selects label::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  height: 7px;
+  width: 7px;
+  border: solid var(--ink-2);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.ku-selects select {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 32px 0 14px;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font: 620 14px var(--font);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.ku-modes { width: 100%; max-width: 520px; }
+.ku-modes .seg-btn { flex: 1 1 auto; height: 38px; padding: 0 6px; }
+.ku-results, .ku-library {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ku-month {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  letter-spacing: -.025em;
+  font: 740 21px/1.25 var(--font-display);
+}
+.ku-empty, .ku-library > .empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.ku-empty .empty { padding-bottom: 12px; }
+.ku-event {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  transition: box-shadow .24s, transform .26s var(--ease);
+}
+.ku-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.35;
+  overflow: hidden;
+  background: var(--bg-sunk);
+}
+.ku-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  transition: transform .55s var(--ease);
+}
+.ku-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ku-when {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent-text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ku-date { font-size: 14px; font-weight: 650; color: var(--ink-2); }
+.ku-when .pill { margin-left: auto; }
+.ku-event[data-kind="other"] .ku-when { color: var(--hold); }
+.ku-event[data-kind="draft"] .ku-when { color: var(--soon); }
+.ku-when .pill-warn { color: var(--soon); background: var(--soon-soft); }
+.ku-title {
+  font: 740 20px/1.16 var(--font-display);
+  letter-spacing: -.025em;
+}
+.ku-day .ku-event.has-art .ku-title { font-size: clamp(22px, 3.5vw, 28px); }
+.ku-room, .ku-booked { color: var(--ink-2); font-size: 14px; }
+.ku-room:empty { display: none; }
+.ku-booked { font-variant-numeric: tabular-nums; }
+.ku-sales { margin-top: 10px; display: grid; gap: 6px; }
+.ku-figures {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ku-figures strong { color: var(--ink); font-size: 21px; letter-spacing: -.02em; }
+.ku-reserved { font-size: 12px; font-weight: 600; color: var(--hold); }
+.ku-meter {
+  display: flex;
+  background: var(--bg-sunk);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 7px;
+}
+.ku-meter i { background: var(--accent); transition: width .48s var(--ease); }
+.ku-meter i + i { background: var(--hold); }
+.ku-footer {
+  margin-top: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 620;
+}
+.ku-footer > span { display: inline-flex; align-items: center; gap: 4px; }
+.ku-footer .icon { width: 15px; height: 15px; }
+.ku-more { margin-left: auto; color: var(--accent-text); font-size: 13px; }
+.ku-body > .pill { align-self: flex-start; margin-top: 6px; }
+.ku-files { overflow: hidden; min-width: 0; }
+.ku-origin, .ku-file {
+  display: flex;
+  width: 100%;
+  padding: 15px 16px;
+  text-align: left;
+  gap: 12px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+  border: 0;
+  transition: background-color .2s;
+}
+.ku-origin { font-size: 17px; font-weight: 720; letter-spacing: -.015em; }
+.ku-origin small, .ku-file small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ku-origin small { color: var(--accent-text); font-weight: 650; margin-bottom: 4px; }
+.ku-file { border-top: 1px solid var(--line); }
+.ku-origin .icon, .ku-file .icon { margin-left: auto; flex: none; color: var(--ink-2); }
+.ku-type {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 48px;
+  background: var(--gap-soft);
+  color: var(--gap-ink);
+  border-radius: 6px 13px 6px 6px;
+  font: 750 11px var(--font);
+}
+.ku-type[data-ext="PDF"] { color: var(--accent-text); background: var(--accent-soft); }
+.ku-type[data-ext^="DOC"] { color: var(--hold); background: var(--hold-soft); }
+
+@media (hover:hover) {
+  .ku-event:hover { box-shadow: var(--shadow-md); }
+  .ku-event:hover img { transform: scale(1.035); }
+  .ku-origin:hover, .ku-file:hover { background: var(--bg-hover); }
+  .ku-lane:hover .ku-track b { height: 125%; }
+}
+.ku-event:active { transform: scale(.985); }
+@media (max-width: 350px) {
+  .status-text { display: none; }
+}
+@media (max-width: 380px) {
+  .brand-name { font-size: 16px; }
+  .status-btn { gap: 5px; padding-inline: 8px; }
+  .appbar-row { gap: 5px; }
+  .ku-modes .seg-btn { font-size: 12px; padding: 0 3px; }
+  .ku-body { padding: 14px; }
+}
+@media (min-width: 1024px) {
+  .ku-filters { grid-template-columns: minmax(310px, 1fr) minmax(340px, .85fr); max-width: 1100px; }
+  .ku-results, .ku-library { grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 18px; }
+  .ku-day { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ku-day .ku-event { flex-direction: row; }
+  .ku-day .ku-event.has-art { grid-column: 1 / -1; }
+  .ku-day .ku-art { position: relative; flex: 0 0 43%; aspect-ratio: auto; min-height: 235px; }
+  .ku-day .ku-art img { position: absolute; inset: 0; }
+  .ku-day .ku-body { padding: 22px; justify-content: center; }
+  .ku-day .ku-event:only-child { grid-column: 1 / -1; }
+  .ku-timeline { --name: 215px; }
+  .ku-lane-label { display: flex; gap: 10px; align-items: baseline; }
+  .ku-lane-label b { flex: 1; }
+}
+@media (min-width: 1450px) {
+  .ku-day .ku-event.has-art { grid-column: auto; }
+  .ku-day .ku-event.has-art:only-child { grid-column: 1 / -1; }
+  .ku-day .ku-event:not(:only-child) .ku-art { flex-basis: 34%; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .tab.is-pop .ni-program { animation: ku-ticket .5s var(--ease-spring); }
+  .tab.is-pop .ku-flap { transform-origin: center bottom; animation: ku-folder .52s var(--ease-spring); }
+  .view.is-entering .ku-track b { animation: ku-length .46s var(--ease) both; }
+  .view.is-entering :is(.ku-event,.ku-files):nth-child(-n+6) { animation: rise .4s var(--ease) both; }
+  .view.is-entering :is(.ku-event,.ku-files):nth-child(n+2) { animation-delay: 45ms; }
+  .view.is-entering :is(.ku-event,.ku-files):nth-child(n+3) { animation-delay: 85ms; }
+  .view.is-entering :is(.ku-event,.ku-files):nth-child(n+4) { animation-delay: 120ms; }
+}
+@keyframes ku-ticket {
+  35% { transform: translateY(-2px) rotate(-14deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes ku-folder { 45% { transform: skewX(-12deg) scaleY(.68); } }
+@keyframes ku-length { from { transform: scaleX(.08); } }

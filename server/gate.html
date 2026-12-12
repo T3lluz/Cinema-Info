@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4f2ef">
 <meta name="color-scheme" content="light dark">
-<title>Buen kino · Logg inn</title>
+<title>Buen Info · Logg inn</title>
 <link rel="manifest" href="/CinemaInfo/manifest.webmanifest">
 <link rel="icon" href="/CinemaInfo/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/CinemaInfo/assets/apple-touch-icon.png">
@@ -126,13 +126,30 @@
   @keyframes blink { 40% { opacity: 1; } }
   .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .loading { display: grid; place-items: center; min-height: 180px; color: var(--ink-3); }
+
+  /* Which pages */
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 6px; }
+  legend { padding: 0; margin-bottom: 6px; font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
+  legend small { font-weight: 500; color: var(--ink-3); }
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px 12px 12px 40px; border-radius: 13px;
+    background: var(--sunk); border: 1.5px solid transparent; cursor: pointer; color: var(--ink); font-size: 15px; font-weight: 650;
+    transition: border-color .15s, background .15s; }
+  .pick small { font-weight: 500; font-size: 12.5px; line-height: 1.35; color: var(--ink-3); }
+  .pick input { position: absolute; left: 13px; top: 14px; width: 18px; height: 18px; margin: 0; padding: 0;
+    accent-color: var(--accent); cursor: pointer; }
+  .pick:has(input:checked) { border-color: var(--accent); background: var(--card); }
+  .pick:has(input:disabled) { cursor: default; }
+  .pick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  fieldset[aria-invalid="true"] .pick { border-color: var(--accent); }
+  .asked { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
 </style>
 </head>
 <body>
 <main>
   <div class="top">
     <img src="/CinemaInfo/assets/favicon.svg" alt="" width="44" height="44">
-    <div class="brand"><b>Buen kino</b><span>Cinema Info</span></div>
+    <div class="brand"><b>Buen Info</b><span>Kino · Kulturhus</span></div>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="nb" aria-pressed="true">NO</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -151,12 +168,20 @@
   const inviteCode = params.get("invite") || "";
   const resetCode = params.get("reset") || "";
   const onLoginPage = /\/login\/?$/i.test(location.pathname);
+  const PAGES = ["kino", "kulturhus"];
+  const PAGE_NAMES = { kino: "Buen Kino", kulturhus: "Buen Kulturhus" };
+  /** The page this address is for: Kulturhus lives under /kulturhus/; /login?page= names one. */
+  const wanted = (() => {
+    if (onLoginPage) return PAGES.includes(params.get("page")) ? params.get("page") : "";
+    return /^\/CinemaInfo\/kulturhus(\/|$)/i.test(location.pathname) ? "kulturhus" : "kino";
+  })();
+  const appFor = (page) => APP + (page === "kulturhus" ? "kulturhus/" : "");
 
   const T = {
     nb: {
-      title: "Buen kino · Logg inn",
+      title: "Buen Info · Logg inn",
       login: "Logg inn", register: "Lag bruker",
-      loginTitle: "Logg inn", loginLead: "Cinema Info er bare for folk som er sluppet inn. Logg inn med brukeren din, på hvilken som helst enhet.",
+      loginTitle: "Logg inn", loginLead: "Buen Info er bare for folk som er sluppet inn. Logg inn med brukeren din, på hvilken som helst enhet.",
       registerTitle: "Lag bruker", registerLead: "Lag en bruker og be om å bli sluppet inn. Fredde får beskjed med en gang.",
       inviteTitle: "Du er invitert", inviteLead: "Lag en bruker, så kommer du rett inn.", inviteFor: "Invitasjon til {name}.",
       inviteBad: "Den invitasjonslenken er brukt eller utløpt. Du kan fortsatt lage bruker og be om å bli sluppet inn.",
@@ -172,7 +197,14 @@
       waitLead: "Fredde har fått beskjed. Siden åpner appen av seg selv når du er sluppet inn.",
       waitAsked: "Spurte {ago}",
       waitLater: "Du kan lukke siden. Logg inn igjen senere, på hvilken som helst enhet.",
-      inTitle: "Du er sluppet inn", inLead: "Åpner Cinema Info…", openApp: "Åpne appen",
+      inTitle: "Du er sluppet inn", inLead: "Åpner Buen Info…", openApp: "Åpne appen",
+      pagesLabel: "Hva trenger du?", pagesHint: "velg én eller begge",
+      kinoHint: "Kinoprogram, salg og innslipp", kulturhusHint: "Arrangementer i kulturhuset",
+      inInvite: "Med i invitasjonen", inviteMore: "Kryss av for mer hvis du trenger det. Fredde får beskjed.",
+      waitPages: "Ber om {pages}",
+      pageTitle: "Du har ikke {page} ennå", pageLead: "Brukeren din åpner {have}. Be Fredde om {page}, så åpner siden seg selv når han sier ja.",
+      pageAsk: "Be om {page}", pageAskedTitle: "Venter på {page}",
+      pageAskedLead: "Fredde har fått beskjed. Siden åpner seg selv når du får tilgang.", openPage: "Åpne {page}",
       deniedTitle: "Ikke denne gangen", deniedLead: "Fredde har sagt nei til denne forespørselen. Snakk med ham hvis du mener det er feil.",
       revokedTitle: "Tilgangen er slått av", revokedLead: "Brukeren din har ikke tilgang lenger. Snakk med Fredde hvis du mener det er feil.",
       logout: "Logg ut", otherUser: "Logg inn som en annen",
@@ -186,12 +218,13 @@
       e_invite: "Den invitasjonslenken er brukt eller utløpt.", e_full: "Mange venter allerede. Prøv igjen senere.",
       e_wrong: "Feil brukernavn eller passord.", e_rate: "For mange forsøk. Vent noen minutter.",
       e_reset: "Den lenken er brukt eller utløpt.", e_network: "Fikk ikke kontakt. Sjekk nettet og prøv igjen.",
+      e_pages: "Velg minst én side.", e_off: "Brukeren din er slått av.",
       e_other: "Noe gikk galt. Prøv igjen.",
     },
     en: {
-      title: "Buen kino · Sign in",
+      title: "Buen Info · Sign in",
       login: "Sign in", register: "Create account",
-      loginTitle: "Sign in", loginLead: "Cinema Info is only for people who have been let in. Sign in with your account, on any device.",
+      loginTitle: "Sign in", loginLead: "Buen Info is only for people who have been let in. Sign in with your account, on any device.",
       registerTitle: "Create an account", registerLead: "Make an account and ask to be let in. Fredde hears about it right away.",
       inviteTitle: "You're invited", inviteLead: "Make an account and you're straight in.", inviteFor: "Invite for {name}.",
       inviteBad: "That invite link was used already or has run out. You can still make an account and ask to be let in.",
@@ -207,7 +240,14 @@
       waitLead: "Fredde has been told. This page opens the app by itself once you're let in.",
       waitAsked: "Asked {ago}",
       waitLater: "You can close this page. Sign in again later, on any device.",
-      inTitle: "You're in", inLead: "Opening Cinema Info…", openApp: "Open the app",
+      inTitle: "You're in", inLead: "Opening Buen Info…", openApp: "Open the app",
+      pagesLabel: "What do you need?", pagesHint: "pick one or both",
+      kinoHint: "Cinema schedule, sales and admissions", kulturhusHint: "Events at the culture house",
+      inInvite: "In the invite", inviteMore: "Tick more if you need it. Fredde gets told.",
+      waitPages: "Asking for {pages}",
+      pageTitle: "You don't have {page} yet", pageLead: "Your account opens {have}. Ask Fredde for {page} and this page opens by itself once he says yes.",
+      pageAsk: "Ask for {page}", pageAskedTitle: "Waiting for {page}",
+      pageAskedLead: "Fredde has been told. This page opens by itself once you have it.", openPage: "Open {page}",
       deniedTitle: "Not this time", deniedLead: "Fredde said no to this request. Talk to him if you think that's a mistake.",
       revokedTitle: "Your access is off", revokedLead: "Your account can't open the app any more. Talk to Fredde if you think that's a mistake.",
       logout: "Sign out", otherUser: "Sign in as someone else",
@@ -221,12 +261,13 @@
       e_invite: "That invite link was used already or has run out.", e_full: "A lot of people are waiting already. Try again later.",
       e_wrong: "Wrong username or password.", e_rate: "Too many tries. Wait a few minutes.",
       e_reset: "That link was used already or has run out.", e_network: "Couldn't reach the server. Check your connection and try again.",
+      e_pages: "Pick at least one page.", e_off: "Your account is turned off.",
       e_other: "Something went wrong. Try again.",
     },
   };
 
   let lang = document.documentElement.lang === "en" ? "en" : "nb";
-  let me = null;          // { status, user, tailnet }
+  let me = null;          // { status, user, tailnet, open, pages, requestedPages }
   let view = inviteCode ? "register" : "login";
   let invite = null;      // { ok, name }
   let reset = null;       // { ok, name, username }
@@ -234,6 +275,7 @@
   let drawn = "";
   let timer = 0;
   const kept = {};        // what was typed, kept across language switches and redraws
+  let picked = null;      // the pages ticked on the sign-up form, once someone has touched them
 
   const t = (k, vars) => String(T[lang][k] ?? T.nb[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars?.[v] ?? "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -302,15 +344,44 @@
   function schedule() {
     clearTimeout(timer);
     const s = me?.status;
-    if (s === "waiting") timer = setTimeout(check, document.hidden ? 20000 : 3000);
+    if (s === "waiting" || pageAsked()) timer = setTimeout(check, document.hidden ? 20000 : 3000);
     else if (s === "denied" || s === "revoked") timer = setTimeout(check, document.hidden ? 60000 : 15000);
+  }
+
+  /* —— Pages —— */
+
+  const names = (pages) => (pages || []).map((p) => PAGE_NAMES[p] || p).join(" + ");
+  const myPages = () => me?.pages || [];
+  const myAsked = () => me?.requestedPages || me?.user?.requestedPages || [];
+  /** Let in, but not into the page this address is for. */
+  const missingPage = () => me?.status === "approved" && wanted && !myPages().includes(wanted);
+  const pageAsked = () => missingPage() && myAsked().includes(wanted);
+
+  function pagePicker() {
+    const given = invite?.ok ? invite.pages || ["kino"] : [];
+    const chosen = picked || (given.length ? given : [wanted || "kino"]);
+    const boxes = PAGES.map((p) => {
+      const inInvite = given.includes(p);
+      return `<label class="pick"><input type="checkbox" name="page" value="${p}" ${inInvite || chosen.includes(p) ? "checked" : ""} ${inInvite ? "disabled" : ""}>
+        ${esc(PAGE_NAMES[p])}<small>${esc(inInvite ? t("inInvite") : t(`${p}Hint`))}</small></label>`;
+    }).join("");
+    const allGiven = PAGES.every((p) => given.includes(p));
+    if (allGiven) return "";
+    return `<fieldset data-pages>
+      <legend>${esc(t("pagesLabel"))} <small>${esc(given.length ? t("inviteMore") : t("pagesHint"))}</small></legend>
+      <div class="pages">${boxes}</div>
+    </fieldset>`;
+  }
+
+  function pickedPages(form) {
+    return [...form.querySelectorAll('input[name="page"]:checked:not(:disabled)')].map((i) => i.value);
   }
 
   /* —— Drawing —— */
 
   function keep() {
     for (const el of card.querySelectorAll("input[name], textarea[name]")) {
-      if (el.type !== "password" && el.name !== "website") kept[el.name] = el.value;
+      if (el.type !== "password" && el.type !== "checkbox" && el.name !== "website") kept[el.name] = el.value;
     }
   }
 
@@ -340,6 +411,7 @@
       ${field("name", { label: t("name"), ph: invite?.name || t("namePh"), auto: "name", extra: 'maxlength="60" required' })}
       ${field("username", { label: t("username"), hint: t("usernameHint"), ph: t("usernamePh"), auto: "username", extra: 'autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" required' })}
       ${field("password", { type: "password", label: t("passwordNew"), hint: t("passwordHint"), auto: "new-password", extra: 'maxlength="200" minlength="8" required' })}
+      ${pagePicker()}
       ${invited ? "" : field("note", { type: "textarea", label: t("note"), hint: t("noteHint"), ph: t("notePh") })}
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="err" role="alert"></p>
@@ -357,10 +429,10 @@
     </form>`;
   }
 
-  function statusCard(kind, title, lead, inner = "") {
+  function statusCard(kind, title, lead, inner = "", dots = kind === "") {
     return `<div class="wait">
       <div class="pulse ${kind}"><span>${ICON[kind === "ok" ? "check" : kind === "no" ? "no" : "clock"]}</span></div>
-      <h1>${esc(title)}${kind === "" ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : ""}</h1>
+      <h1>${esc(title)}${dots ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : ""}</h1>
       <p class="lead" style="margin:0">${esc(lead)}</p>
       ${inner}
     </div>`;
@@ -368,7 +440,9 @@
 
   function whoBox() {
     const u = me.user;
-    return `<div class="who"><b>${esc(u.name)}</b><span>@${esc(u.username)} · ${esc(t("waitAsked", { ago: ago(u.createdAt) }))}</span></div>`;
+    const asked = myAsked();
+    return `<div class="who"><b>${esc(u.name)}</b><span>@${esc(u.username)} · ${esc(t("waitAsked", { ago: ago(u.requestedAt || u.createdAt) }))}</span>
+      ${asked.length ? `<span class="asked">${esc(t("waitPages", { pages: names(asked) }))}</span>` : ""}</div>`;
   }
 
   function goToApp() {
@@ -380,7 +454,7 @@
     if (recent && n >= 3) return false;
     sessionStorage.setItem("ciGateHops", String(recent ? n + 1 : 1));
     sessionStorage.setItem("ciGateAt", String(Date.now()));
-    if (onLoginPage) location.replace(APP);
+    if (onLoginPage) location.replace(appFor(wanted));
     else location.reload();
     return true;
   }
@@ -391,15 +465,28 @@
     if (!me) return;
     const s = me.status || "none";
     // Only redraw when something changed, so typing is never interrupted.
-    const sig = JSON.stringify([lang, s, view, me?.user?.name, invite?.ok, reset?.ok,
-      s === "waiting" ? Math.floor((Date.now() - Date.parse(me.user.createdAt)) / 60000) : 0]);
+    const sig = JSON.stringify([lang, s, view, me?.user?.name, invite?.ok, reset?.ok, myPages(), myAsked(),
+      s === "waiting" ? Math.floor((Date.now() - Date.parse(me.user.requestedAt || me.user.createdAt)) / 60000) : 0]);
     if (sig === drawn) return;
     keep();
     drawn = sig;
     foot.textContent = "";
 
+    if (missingPage() && !resetCode) {
+      const page = PAGE_NAMES[wanted];
+      const others = myPages().filter((p) => p !== wanted);
+      const openOther = others.map((p) => `<a class="btn" href="${appFor(p)}">${esc(t("openPage", { page: PAGE_NAMES[p] }))}</a>`).join("");
+      const signOut = `<button class="btn" type="button" data-act="logout">${esc(t("otherUser"))}</button>`;
+      card.innerHTML = pageAsked()
+        ? statusCard("", t("pageAskedTitle", { page }), t("pageAskedLead"), whoBox() + `<div class="row">${openOther}${signOut}</div>`)
+        : statusCard("no", t("pageTitle", { page }), t("pageLead", { page, have: names(others) }),
+          `<p class="err" role="alert" style="margin-top:14px"></p>
+           <div class="row" style="margin-top:16px"><button class="btn primary" type="button" data-act="ask">${esc(t("pageAsk", { page }))}</button>${openOther}</div>
+           <div class="row" style="margin-top:10px">${signOut}</div>`, false);
+      return;
+    }
     if (s === "approved" && !resetCode) {
-      card.innerHTML = statusCard("ok", t("inTitle"), t("inLead"), `<div class="row" style="margin-top:16px"><a class="btn primary" href="${APP}">${esc(t("openApp"))}</a></div>`);
+      card.innerHTML = statusCard("ok", t("inTitle"), t("inLead"), `<div class="row" style="margin-top:16px"><a class="btn primary" href="${appFor(wanted)}">${esc(t("openApp"))}</a></div>`);
       goToApp();
       return;
     }
@@ -436,8 +523,8 @@
       ${invited && invite.name ? `<p class="note">${esc(t("inviteFor", { name: invite.name }))}</p>` : ""}
       ${isReg && inviteCode && invite && !invite.ok ? `<p class="note warn">${esc(t("inviteBad"))}</p>` : ""}
       ${isReg ? registerForm() : loginForm()}`;
-    if (me?.tailnet) {
-      foot.innerHTML = `${esc(t("tailnet"))} <a class="link" href="${APP}">${esc(t("openApp"))}</a>`;
+    if (me?.open) {
+      foot.innerHTML = `${esc(t("tailnet"))} <a class="link" href="${appFor(wanted)}">${esc(t("openApp"))}</a>`;
     }
     // Phones: no keyboard jumping up on open; desktops get the first field.
     if (matchMedia("(hover: hover)").matches) card.querySelector("input:not([hidden]):not(.hp)")?.focus();
@@ -447,7 +534,8 @@
     const el = form.querySelector(".err");
     el.textContent = T[lang][`e_${code}`] ? t(`e_${code}`) : t("e_other");
     const bad = { name: "name", username: "username", taken: "username", "password-short": "password", "password-long": "password", mismatch: "again" }[code];
-    for (const i of form.querySelectorAll("input")) i.removeAttribute("aria-invalid");
+    for (const i of form.querySelectorAll("input, fieldset")) i.removeAttribute("aria-invalid");
+    if (code === "pages") form.querySelector("[data-pages]")?.setAttribute("aria-invalid", "true");
     const target = bad && form.querySelector(`[name="${bad}"]`);
     if (target) {
       target.setAttribute("aria-invalid", "true");
@@ -464,6 +552,7 @@
     if (kind === "register") {
       if (String(v.name || "").trim().length < 2) return showError(form, "name");
       if (!/^[a-z0-9][a-z0-9._-]{1,30}[a-z0-9]$/.test(username)) return showError(form, "username");
+      if (!invite?.ok && !pickedPages(form).length) return showError(form, "pages");
     }
     if (kind === "login" && (!username || !v.password)) return showError(form, "wrong");
     if (kind !== "login" && String(v.password || "").length < 8) return showError(form, "password-short");
@@ -475,7 +564,7 @@
     btn.disabled = true;
     btn.textContent = t("working");
     const body = kind === "login" ? { username, password: v.password }
-      : kind === "register" ? { name: v.name, username, password: v.password, note: v.note || "", website: v.website || "", invite: invite?.ok ? inviteCode : "" }
+      : kind === "register" ? { name: v.name, username, password: v.password, note: v.note || "", website: v.website || "", invite: invite?.ok ? inviteCode : "", pages: pickedPages(form) }
       : { code: resetCode, password: v.password };
     const res = await call(kind, body);
     busy = false;
@@ -483,8 +572,10 @@
     btn.textContent = label;
     if (!res.ok) return showError(form, res.data.code || (res.status === 429 ? "rate" : "other"));
     if (kind === "reset") history.replaceState(null, "", location.pathname);
-    me = { status: res.data.status, user: res.data.user, tailnet: me?.tailnet };
+    me = { status: res.data.status, user: res.data.user, tailnet: me?.tailnet, open: me?.open,
+      pages: res.data.user?.pages || [], requestedPages: res.data.user?.requestedPages || [] };
     for (const k of Object.keys(kept)) delete kept[k];
+    picked = null;
     if (kind === "reset") location.replace(APP);
     else { drawn = ""; draw(); schedule(); }
   }
@@ -510,10 +601,26 @@
       return;
     }
     const act = e.target.closest("[data-act]");
+    if (act?.dataset.act === "ask") {
+      act.disabled = true;
+      const res = await call("request", { pages: [wanted] });
+      if (!res.ok) {
+        act.disabled = false;
+        const el = card.querySelector(".err");
+        const code = res.data.code;
+        if (el) el.textContent = T[lang][`e_${code}`] ? t(`e_${code}`) : t(res.status === 429 ? "e_rate" : "e_other");
+        return;
+      }
+      me = { ...me, status: res.data.status, user: res.data.user, pages: res.data.pages || [], requestedPages: res.data.requestedPages || [] };
+      drawn = "";
+      draw();
+      schedule();
+      return;
+    }
     if (act?.dataset.act === "logout") {
       act.disabled = true;
       await call("logout", {});
-      me = { status: "none", user: null, tailnet: me?.tailnet };
+      me = { status: "none", user: null, tailnet: me?.tailnet, open: me?.open };
       view = "login";
       drawn = "";
       draw();
@@ -522,6 +629,12 @@
   card.addEventListener("submit", (e) => {
     e.preventDefault();
     submit(e.target);
+  });
+  card.addEventListener("change", (e) => {
+    if (e.target.name === "page") {
+      picked = pickedPages(e.target.form);
+      e.target.closest("fieldset")?.removeAttribute("aria-invalid");
+    }
   });
   card.addEventListener("input", (e) => {
     if (e.target.name === "username") {

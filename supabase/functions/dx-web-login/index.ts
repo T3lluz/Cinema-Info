@@ -394,6 +394,24 @@ async function ensureSession(
   return session;
 }
 
+// For the in-process staff calendar only. No HTTP bridge action accepts a path.
+export async function readCulturePage(page: number) {
+  const session = await ensureSession(undefined, []);
+  const params = new URLSearchParams({ cinema: "0", perPage: "100", page: String(page) });
+  for (const relation of ["orders.attachments", "orders.resourceBookings", "resourceBookings"]) {
+    params.append("expand[]", relation);
+  }
+  const res = await session.get(`/api/v1/partners/${PARTNER_ID}/events?${params}`);
+  if (!res.ok) throw new Error(`DX calendar ${res.status}`);
+  return res.json();
+}
+
+export async function readCultureFile(path: string) {
+  if (!/^\/storage\/file\/\d+$/.test(path)) throw new Error("Unknown DX file");
+  const session = await ensureSession(undefined, []);
+  return session.get(path);
+}
+
 /** Wrap a handler so an expired session always reads the same to callers. */
 async function respond(
   session: Session,

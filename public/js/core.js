@@ -71,7 +71,7 @@ export const DX_LOGIN_ANON_KEY =
  * The release, as people read it: bump it with every change that ships
  * (major.minor.patch — a fix is a patch, a new feature a minor).
  */
-export const APP_RELEASE = "2.9.0";
+export const APP_RELEASE = "2.10.0";
 
 /** The build this page runs (the commit), stamped into the script URL on deploy. */
 export const APP_VERSION =
@@ -102,6 +102,8 @@ export function reducedMotion() {
 
 /** Everything the app knows right now. One object, shared by every module. */
 export const S = {
+  /** Which page runs: "kino" (the root) or "kulturhus" (./kulturhus/). */
+  venue: "kino",
   /** @type {{ shows: any[], updatedAt?: string } | null} */
   state: null,
   selectedDay: "",
@@ -150,6 +152,8 @@ export const hooks = {
   applyTheme(_theme) {},
   languageChanged() {},
   applyWakeLock() {},
+  /** Settings flipped seat numbers: redraw the open seat charts. */
+  seatNumbersChanged() {},
   /** Re-measure the pinned bars (after a tab switch). */
   headerChanged() {},
   /** "available" | "ios" | "installed" | "none" */
@@ -190,24 +194,32 @@ export function loadPrefs() {
   }
 }
 
+/**
+ * Both pages keep their preferences under one key. Language, theme and
+ * the device settings are shared; the tab, day and stats period belong to
+ * the page that set them, so the other page's are kept as they were.
+ */
 export function savePrefs() {
+  const shared = {
+    lang: S.lang,
+    theme: S.theme,
+    showSeatNumbers: S.showSeatNumbers,
+    haptics: S.hapticsOn,
+    keepAwake: S.keepAwake,
+    ripple: S.rippleOn,
+  };
+  const own =
+    S.venue === "kulturhus"
+      ? { kulturhusTab: S.activeTab }
+      : {
+          selectedDay: S.selectedDay,
+          selectedDayAt: Date.now(),
+          sessionDay: S.sessionDay,
+          activeTab: S.activeTab,
+          statsPeriod: S.statsPeriod,
+        };
   try {
-    localStorage.setItem(
-      PREFS_KEY,
-      JSON.stringify({
-        selectedDay: S.selectedDay,
-        selectedDayAt: Date.now(),
-        sessionDay: S.sessionDay,
-        activeTab: S.activeTab,
-        lang: S.lang,
-        theme: S.theme,
-        showSeatNumbers: S.showSeatNumbers,
-        haptics: S.hapticsOn,
-        keepAwake: S.keepAwake,
-        statsPeriod: S.statsPeriod,
-        ripple: S.rippleOn,
-      })
-    );
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ ...loadPrefs(), ...shared, ...own }));
   } catch {
     /* private mode or full storage — preferences just won't stick */
   }
@@ -480,6 +492,15 @@ export const ICONS = {
   play: '<path d="M7 4.5v15l12-7.5-12-7.5Z"/>',
   arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
   arrowDown: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  banknote:
+    '<rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M2 10a5 5 0 0 0 5-5m10 14a5 5 0 0 1 5-5M6 14h.01M18 10h.01"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+  timer: '<path d="M10 2h4m-2 0v3m6 2 2-2"/><circle cx="12" cy="13.5" r="8.5"/><path d="m12 13.5 3-4"/>',
+  microphone:
+    '<circle cx="16" cy="8" r="5.5"/><path d="M10.5 8 2 19l3 3 11-8.5M12 4l8 8M5 16l3 3"/>',
+  photo:
+    '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="m3 17 4-3 3 2 5-5 6 6"/>',
+  clip: '<path d="m20 11-9 9a5.7 5.7 0 0 1-8-8l9-9a4 4 0 0 1 5.7 5.7l-9 9a2.2 2.2 0 0 1-3.1-3.1L14 6"/>',
   calendarRange:
     '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7 14h4M13 17h4"/>',
 };

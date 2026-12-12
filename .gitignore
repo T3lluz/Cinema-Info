@@ -8,3 +8,6 @@ node_modules/
 
 # Local poster copies for testing the ripple (made on deploy).
 public/posters/
+
+# Isolated tailnet preview build and runtime state
+.preview/

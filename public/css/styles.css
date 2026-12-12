@@ -1,4 +1,4 @@
-/* Cinema Info — Buen kino
+/* Buen Info
  *
  * Mobile first. Tokens on :root, redefined for dark. Cards on a warm
  * paper background in light, near-black in dark; Buen red is the accent
@@ -771,7 +771,213 @@ p {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  box-shadow: 0 3px 10px rgba(208, 32, 46, 0.3);
+}
+.venue-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 44px;
+  gap: 8px;
+}
+.venue-switch .icon {
+  width: 16px;
+  color: var(--ink-2);
+  transition: transform 0.24s var(--ease);
+}
+.venue-switch[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+/* The page picker under #pages (js/page-access.js): Buen Kino and Buen
+   Kulturhus, the one you're on ticked, a locked one asks Fredde. */
+.page-menu {
+  position: fixed;
+  top: calc(var(--safe-top, 0px) + 60px);
+  left: 8px;
+  z-index: 65;
+  width: min(320px, calc(100vw - 16px));
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  transform-origin: var(--pm-origin, 24px) top;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition:
+    opacity 0.16s var(--ease),
+    transform 0.22s var(--ease-swift);
+}
+.page-menu.is-open {
+  opacity: 1;
+  transform: none;
+}
+.page-menu.is-leaving {
+  transition-duration: 0.12s;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+.pm-list {
+  display: grid;
+  gap: 2px;
+}
+.pm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px 8px 8px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    background-color 0.15s var(--ease),
+    opacity 0.2s var(--ease),
+    transform 0.26s var(--ease-swift);
+}
+.page-menu.is-open .pm-item {
+  opacity: 1;
+  transform: none;
+}
+.page-menu.is-open .pm-item + .pm-item {
+  transition-delay: 0s, 0.04s, 0.04s;
+}
+.pm-item:focus-visible {
+  outline-offset: -2px;
+}
+.pm-item:active {
+  background: var(--bg-sunk);
+}
+@media (hover: hover) {
+  .pm-item:hover {
+    background: var(--bg-hover);
+  }
+}
+.pm-item[aria-current="page"] {
+  background: var(--accent-soft);
+}
+.pm-item[aria-disabled="true"] {
+  cursor: default;
+}
+.pm-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-sunk);
+  color: var(--ink-2);
+}
+.pm-mark svg {
+  width: 20px;
+  height: 20px;
+}
+.pm-item[aria-current="page"] .pm-mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.pm-item[data-state="ask"] .pm-mark,
+.pm-item[data-state="asked"] .pm-mark {
+  color: var(--ink-3);
+}
+.pm-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+.pm-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-item[data-state="ask"] .pm-title,
+.pm-item[data-state="asked"] .pm-title {
+  color: var(--ink-2);
+}
+.pm-sub {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-end {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.pm-end svg {
+  width: 18px;
+  height: 18px;
+}
+.pm-here {
+  color: var(--accent-text);
+}
+.pm-go {
+  color: var(--ink-3);
+  transition: transform 0.2s var(--ease);
+}
+@media (hover: hover) {
+  .pm-item:hover .pm-go {
+    transform: translateX(2px);
+  }
+}
+.pm-pill {
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.pm-pill svg {
+  width: 14px;
+  height: 14px;
+}
+.pm-ask {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.pm-item[aria-disabled="true"] .pm-ask {
+  opacity: 0.6;
+}
+.pm-msg {
+  margin: 4px 8px 4px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+/* Small phones: the lock alone asks; its words stay for screen readers. */
+@media (max-width: 360px) {
+  .pm-ask {
+    padding: 0 7px;
+  }
+  .pm-ask span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 .brand-name {
   font-family: var(--font-display);

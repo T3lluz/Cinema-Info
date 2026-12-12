@@ -55,17 +55,27 @@ jobs:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY || vars.OMDB_API_KEY }}
         run: node scripts/fetch-data.mjs
 
+      # Buen kulturhus (stage programme for Buen Info). Its own step that
+      # may fail: a kulturhus outage or a site redesign must not hold back
+      # the cinema snapshot. On failure the old kulturhus.json stays.
+      - name: Fetch Buen kulturhus programme
+        continue-on-error: true
+        run: |
+          node --test scripts/fetch-kulturhus.test.mjs
+          node scripts/fetch-kulturhus.mjs
+
       - name: Commit when the snapshot changed
         id: commit
         run: |
-          if git diff --quiet -- public/data/program.json; then
+          # --porcelain also sees kulturhus.json before it is first tracked.
+          if [ -z "$(git status --porcelain -- public/data/program.json public/data/kulturhus.json)" ]; then
             echo "No program changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/program.json
+          git add public/data/program.json public/data/kulturhus.json
           git commit -m "Refresh program snapshot"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -29,7 +29,9 @@ const ASSET_RE = /(\.(?:js|css))\?v=[A-Za-z0-9._-]+/g;
 const jsDir = join(dir, "js");
 const files = [
   "index.html",
+  "kulturhus/index.html",
   "sw.js",
+  "manifest.webmanifest",
   ...readdirSync(jsDir)
     .filter((f) => f.endsWith(".js"))
     .map((f) => join("js", f)),
@@ -50,6 +52,9 @@ for (const file of files) {
   }
 
   let next = text.replace(ASSET_RE, `$1?v=${version}`);
+  if (file.endsWith(".html") || file === "manifest.webmanifest" || file === "sw.js") {
+    next = next.replace(/(assets\/(?:favicon\.svg|apple-touch-icon\.png|icons\/[a-z0-9-]+\.png))(?=")/g, `$1?v=${version}`);
+  }
   if (file === "sw.js") {
     const named = next.replace(/const CACHE = "cinema-info-v[^"]*";/, `const CACHE = "cinema-info-v${version}";`);
     if (named === next && !next.includes(`cinema-info-v${version}`)) {

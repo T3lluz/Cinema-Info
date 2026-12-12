@@ -31,6 +31,7 @@ const MAX_NAME = 80;
 const CONTEXT_KEYS = [
   "version",
   "site",
+  "page",
   "tab",
   "day",
   "lang",

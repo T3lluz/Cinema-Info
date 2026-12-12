@@ -1,20 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cinema Info">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buen Info">
+  <defs><clipPath id="tile"><rect width="512" height="512" rx="115"/></clipPath></defs>
+  <g clip-path="url(#tile)">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e02b3c"/>
-      <stop offset="1" stop-color="#9c0f1b"/>
-    </linearGradient>
+    <filter id="haze" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="fold" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
-
-  <g transform="rotate(-10 256 256) translate(256 256) scale(1) translate(-256 -256)">
-    <path d="M 112 152 H 400 A 30 30 0 0 1 430 182 V 229 A 27 27 0 0 0 430 283 V 330 A 30 30 0 0 1 400 360 H 112 A 30 30 0 0 1 82 330 V 283 A 27 27 0 0 1 82 229 V 182 A 30 30 0 0 1 112 152 Z" transform="translate(0 12)" fill="rgba(60,0,6,0.28)"/>
-    <path d="M 112 152 H 400 A 30 30 0 0 1 430 182 V 229 A 27 27 0 0 0 430 283 V 330 A 30 30 0 0 1 400 360 H 112 A 30 30 0 0 1 82 330 V 283 A 27 27 0 0 1 82 229 V 182 A 30 30 0 0 1 112 152 Z" fill="#ffffff"/>
-    <line x1="334" y1="182" x2="334" y2="330"
-      stroke="#c41e2a" stroke-width="11" stroke-linecap="round"
-      stroke-dasharray="0.1 26" opacity="0.9"/>
-    <path d="M 264 256 L 180 207.50257738807144 L 180 304.4974226119286 Z" fill="#c41e2a" stroke="#c41e2a"
-      stroke-width="30" stroke-linejoin="round"/>
+  <rect width="512" height="512" fill="#277b92"/>
+  <g filter="url(#haze)">
+    <path fill="#2b805f" d="M-96 -96H610V-34C264 -28 140 252-96 81Z"/>
+    <path fill="#99a74a" d="M-96 -96H358C266 6 95 103-96 48Z"/>
+    <ellipse fill="#ba903f" cx="14" cy="1" rx="118" ry="85"/>
+    <path fill="#32447c" d="M-96 80C114 309 408 40 608 20V608H-96Z"/>
+    <path fill="#9d406c" d="M-96 291C111 134 279 307 608 15V608H-96Z"/>
+  </g>
+  <path fill="#493773" filter="url(#fold)" d="M-78 279C163 214 294 551 588 134V600H-78Z"/>
+  <g filter="url(#haze)">
+    <path fill="#92334f" d="M-96 524C146 237 365 559 608 279V608H-96Z"/>
+    <path fill="#a75f3e" d="M-96 619C192 366 379 568 608 209V608H-96Z"/>
+    <ellipse fill="#b2843e" cx="520" cy="508" rx="112" ry="100"/>
+  </g>
+    <g transform="translate(256 256) scale(1) translate(-256 -256)">
+  <path fill="#fff" d="M42 202Q42 184 60 176C123 150 195 120 235 118C277 115 389 133 457 145Q473 148 473 165V170Q473 186 456 187L384 190C341 192 294 232 231 271L73 371Q42 391 42 355Z"/></g>
   </g>
 </svg>

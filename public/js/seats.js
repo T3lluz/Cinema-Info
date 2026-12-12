@@ -145,6 +145,8 @@ export async function loadSeatChart(show, { force = false, retry = true, quiet =
     if (dxToken()) payload.token = dxToken();
     const { status, ok, data } = await callDxProxy(payload);
 
+    // Not this account's page: a plain failure, not an expired DX session.
+    if (status === 403 && data.code === "page") throw bridgeFailure(status, data);
     if (status === 401 || status === 403) {
       if (retry) {
         clearDxToken();
@@ -199,7 +201,7 @@ export async function loadSeatChart(show, { force = false, retry = true, quiet =
 function applySeatAnswer(show, data, previous) {
   const key = String(show.eventId);
   if (data.locationId != null) seatHalls.set(show.screen, data.locationId);
-  if (data.layout) rememberSeatLayout(partnerOf(show), data.locationId, data.layout);
+  if (data.layout) rememberSeatLayout(partnerOf(show), data.locationId, data.layout, { persist: !show.kulturhus });
 
   const layout = seatLayoutOf(show, data.locationId);
   const empty = Boolean(data.freeSeating) || !layout;
@@ -244,7 +246,7 @@ function applySeatAnswer(show, data, previous) {
     show.reserved = data.reserved;
     card = true;
   }
-  if (card) persistHistory([show]);
+  if (card && !show.kulturhus) persistHistory([show]);
   return { card, chart: !same };
 }
 
@@ -568,7 +570,7 @@ function seatChartSvg(layout, seats, show) {
       <text class="seat-screen-label" x="${screenMid.toFixed(1)}" y="${labelY.toFixed(
         1
       )}" font-size="${labelSize.toFixed(1)}" letter-spacing="${(pitch.y * 0.12).toFixed(2)}">${escapeHtml(
-        t("seatScreen")
+        t(show.kulturhus ? "seatStage" : "seatScreen")
       ).toUpperCase()}</text>
       ${rows}
     </svg>`;

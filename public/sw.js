@@ -1,4 +1,4 @@
-/* Cinema Info service worker.
+/* Buen Info service worker.
  *
  * App files: network first, falling back to the cache, so a deploy is
  * picked up on the next launch and the app still opens offline with the
@@ -19,8 +19,6 @@ const CACHE = "cinema-info-vdev";
 /** The build this worker serves: the token the page reads off its own script URL. */
 const BUILD = CACHE.slice("cinema-info-v".length);
 const PRECACHE = [
-  "./",
-  "./index.html",
   "./css/styles.css?v=dev",
   "./js/app.js?v=dev",
   "./js/core.js?v=dev",
@@ -29,6 +27,8 @@ const PRECACHE = [
   "./js/ui.js?v=dev",
   "./js/seats.js?v=dev",
   "./js/day.js?v=dev",
+  "./js/day-strip.js?v=dev",
+  "./js/shell.js?v=dev",
   "./js/movies.js?v=dev",
   "./js/stats.js?v=dev",
   "./js/settings.js?v=dev",
@@ -37,7 +37,7 @@ const PRECACHE = [
   "./js/live.js?v=dev",
   "./js/feedback.js?v=dev",
   "./js/account.js?v=dev",
-  "./data/program.json",
+  "./js/page-access.js?v=dev",
   "./assets/favicon.svg",
   "./assets/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
@@ -59,7 +59,14 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
+      .then(async (cache) => {
+        // The installed app may belong to a Kulturhus-only account.
+        // Never prefetch a gated navigation, or a different venue's data.
+        await Promise.all(PRECACHE.map(async (path) => {
+          const res = await fetch(path);
+          if (res.ok && !res.headers.has("X-Cinema-Gate")) await cache.put(path, res);
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -97,6 +104,8 @@ self.addEventListener("fetch", (event) => {
   // The server's own API (live feed, bridge, feedback, sign-in) is never
   // cached, whether it is same-origin (t3lluz.com) or not (the dev server).
   if (url.pathname.includes("/api/")) return;
+  // A Kulturhus navigation must never replace the offline Kino shell.
+  if (/\/kulturhus(?:\/|$)|\/data\/kulturhus\.json$/i.test(url.pathname)) return;
 
   // The sign-in page and the admin page (which has its own worker) are
   // never the app: straight to the network.
@@ -143,7 +152,7 @@ self.addEventListener("fetch", (event) => {
       fetch(req)
         .then(async (res) => {
           // The gate answered instead of the app: show it, keep nothing.
-          if (res.headers.get("X-Cinema-Gate") || res.status === 401) return res;
+          if (res.headers.get("X-Cinema-Gate") || res.status === 401 || res.status === 403 || res.redirected) return res;
           // Never let an error page overwrite the last good copy.
           if (res.ok) {
             const copy = res.clone();
