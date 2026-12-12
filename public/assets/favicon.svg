@@ -9,19 +9,19 @@
       <feGaussianBlur stdDeviation="18"/>
     </filter>
   </defs>
-  <rect width="512" height="512" fill="#277b92"/>
+  <rect width="512" height="512" fill="#00a7d5"/>
   <g filter="url(#haze)">
-    <path fill="#2b805f" d="M-96 -96H610V-34C264 -28 140 252-96 81Z"/>
-    <path fill="#99a74a" d="M-96 -96H358C266 6 95 103-96 48Z"/>
-    <ellipse fill="#ba903f" cx="14" cy="1" rx="118" ry="85"/>
-    <path fill="#32447c" d="M-96 80C114 309 408 40 608 20V608H-96Z"/>
-    <path fill="#9d406c" d="M-96 291C111 134 279 307 608 15V608H-96Z"/>
+    <path fill="#00b670" d="M-96 -96H610V-34C264 -28 140 252-96 81Z"/>
+    <path fill="#d6ed18" d="M-96 -96H358C266 6 95 103-96 48Z"/>
+    <ellipse fill="#ffbf11" cx="14" cy="1" rx="118" ry="85"/>
+    <path fill="#2542bc" d="M-96 80C114 309 408 40 608 20V608H-96Z"/>
+    <path fill="#fb2999" d="M-96 291C111 134 279 307 608 15V608H-96Z"/>
   </g>
-  <path fill="#493773" filter="url(#fold)" d="M-78 279C163 214 294 551 588 134V600H-78Z"/>
+  <path fill="#5225ad" filter="url(#fold)" d="M-78 279C163 214 294 551 588 134V600H-78Z"/>
   <g filter="url(#haze)">
-    <path fill="#92334f" d="M-96 524C146 237 365 559 608 279V608H-96Z"/>
-    <path fill="#a75f3e" d="M-96 619C192 366 379 568 608 209V608H-96Z"/>
-    <ellipse fill="#b2843e" cx="520" cy="508" rx="112" ry="100"/>
+    <path fill="#ea164f" d="M-96 524C146 237 365 559 608 279V608H-96Z"/>
+    <path fill="#ff7925" d="M-96 619C192 366 379 568 608 209V608H-96Z"/>
+    <ellipse fill="#ffb61e" cx="520" cy="508" rx="112" ry="100"/>
   </g>
     <g transform="translate(256 256) scale(1) translate(-256 -256)">
   <path fill="#fff" d="M42 202Q42 184 60 176C123 150 195 120 235 118C277 115 389 133 457 145Q473 148 473 165V170Q473 186 456 187L384 190C341 192 294 232 231 271L73 371Q42 391 42 355Z"/></g>

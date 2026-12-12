@@ -158,7 +158,7 @@ function pagesGroup() {
                 pageAccessText(pageAskBusy() ? "asking" : "ask")
               )}</button>`;
     const hint = state === "asked" ? pageAccessText("askedHint") : pageAccessText(`${page}Hint`);
-    return row(page === "kino" ? "movie" : "ticket", PAGE_NAMES[page], hint, control);
+    return row(page === "kino" ? "film" : "stage", PAGE_NAMES[page], hint, control);
   });
   return `<section class="group">
           <h2 class="group-label">${escapeHtml(pageAccessText("title"))}</h2>

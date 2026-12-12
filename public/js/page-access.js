@@ -196,9 +196,9 @@ export function pageState(access, page, current = currentPage()) {
 /* —— The page picker ————————————————————————————————————————————— */
 
 const ICON = {
-  kino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',
+  kino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>',
   kulturhus:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9.5 19v-5h5v5M3 19.5h18"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h18M4.5 4.5v15M19.5 4.5v15M4.5 13.5c3-1 5-4 5.5-9M19.5 13.5c-3-1-5-4-5.5-9M3 19.5h18M12 11.5v4M10 13.5h4"/></svg>',
   check:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
@@ -429,4 +429,58 @@ export async function askForPage(page, then) {
 
 export function pageAskBusy() {
   return askBusy;
+}
+
+/**
+ * Hydrate the 1-click venue switcher in #pages. Pages this account opens
+ * stay direct links; a locked page shows a lock/clock badge and opens the
+ * access popover so the user can ask Fredde for it.
+ */
+function paintSwitch(access) {
+  const nav = trigger();
+  if (!nav) return;
+  for (const btn of nav.querySelectorAll(".vs-btn[data-page]")) {
+    const page = btn.dataset.page;
+    const state = pageState(access, page);
+    btn.dataset.state = state;
+    if (state === "here") btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+    btn.href = pageHref(page);
+    btn.querySelector(".vs-badge")?.remove();
+    if (state === "ask" || state === "asked") {
+      const badge = document.createElement("span");
+      badge.className = `vs-badge vs-badge-${state}`;
+      badge.innerHTML = state === "asked" ? ICON.wait : ICON.lock;
+      badge.title = pageAccessText(state === "asked" ? "asked" : "noAccess");
+      btn.append(badge);
+      btn.setAttribute("aria-haspopup", "menu");
+    } else {
+      btn.removeAttribute("aria-haspopup");
+    }
+  }
+}
+
+export function initPageSwitch() {
+  const nav = trigger();
+  if (!nav || nav.dataset.switchReady) return;
+  nav.dataset.switchReady = "1";
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest(".vs-btn[data-page]");
+    if (!btn) return;
+    const state = btn.dataset.state;
+    if (state === "here") {
+      e.preventDefault();
+      if (scrollY > 12) scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      return;
+    }
+    if (state === "ask" || state === "asked") {
+      e.preventDefault();
+      openPageAccess(e);
+    }
+    // state === "open": let the <a> navigate in one click.
+  });
+  document.addEventListener("page-access-changed", (e) => {
+    if (e.detail) paintSwitch(e.detail);
+  });
+  getPageAccess().then(paintSwitch);
 }

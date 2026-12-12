@@ -764,28 +764,121 @@ p {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 .brand-mark {
   width: 30px;
   height: 30px;
   border-radius: 8px;
+  flex: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 .venue-switch {
-  padding: 0;
-  border: 0;
-  background: none;
-  min-height: 44px;
-  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--line);
+  min-width: 0;
 }
-.venue-switch .icon {
-  width: 16px;
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
   color: var(--ink-2);
-  transition: transform 0.24s var(--ease);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    transform 0.14s var(--ease);
 }
-.venue-switch[aria-expanded="true"] .icon {
-  transform: rotate(180deg);
+.vs-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .vs-btn:not([aria-current="page"]):hover {
+    color: var(--ink);
+    background: var(--bg-hover);
+  }
+}
+.vs-btn[aria-current="page"] {
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.vs-btn[data-state="ask"],
+.vs-btn[data-state="asked"] {
+  color: var(--ink-3);
+}
+.vs-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.vs-btn[aria-current="page"] .vs-ico {
+  color: var(--accent);
+}
+.vs-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-3);
+  margin-left: -1px;
+}
+.vs-badge svg {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 390px) {
+  .appbar-row {
+    gap: 6px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  .vs-btn {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+  .vs-ico {
+    width: 15px;
+    height: 15px;
+  }
+  .status-btn {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 355px) {
+  .status-text {
+    display: none;
+  }
+}
+@media (max-width: 325px) {
+  .brand-mark {
+    display: none;
+  }
 }
 
 /* The page picker under #pages (js/page-access.js): Buen Kino and Buen
@@ -4637,11 +4730,13 @@ button.col:disabled {
     height: 46px;
   }
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
-  .brand-name {
-    font-size: 17px;
+  .vs-btn {
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 12.5px;
   }
   .day-track {
     padding-top: 4px;

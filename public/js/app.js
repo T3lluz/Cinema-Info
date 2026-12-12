@@ -48,7 +48,7 @@ import {
   activateTab, workerBuild, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
   setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
 } from "./shell.js?v=dev";
-import { openPageAccess, pageAccessIsOpen } from "./page-access.js?v=dev";
+import { initPageSwitch, pageAccessIsOpen } from "./page-access.js?v=dev";
 import { setupSeatCharts, refreshOpenSeatCharts } from "./seats.js?v=dev";
 import { pullServerLive } from "./live.js?v=dev";
 import {
@@ -155,7 +155,7 @@ function boot() {
   setupMovies();
   setupStats();
   setupSettings();
-  document.getElementById("pages").addEventListener("click", openPageAccess);
+  initPageSwitch();
   setupSheet();
   setupTabs(reloadAll);
   setupStatus(refreshAll);

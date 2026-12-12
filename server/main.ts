@@ -527,7 +527,8 @@ async function api(req: Request, route: string, ip: string, account: string, pag
     if (!pages.includes("kulturhus")) return notYours("kulturhus");
     if (req.method !== "GET") return ownJson({ error: "Method not allowed" }, 405);
     if (limited(`culture:${ip}`, 180, 60_000)) return ownJson({ error: "slow down" }, 429);
-    return await cultureRoute(route);
+    const inline = new URL(req.url).searchParams.get("inline") === "1";
+    return await cultureRoute(route, { inline });
   }
   // Which programme an event is in; re-read at most every 20 s.
   await refreshEvents();

@@ -20,8 +20,10 @@ import {
   reducedMotion,
 } from "./core.js?v=dev";
 import { paint, forgetPaint } from "./ui.js?v=dev";
-import { osloDay } from "./culture-program.js?v=dev";
+import { osloDay, extractSchedule } from "./culture-program.js?v=dev";
 import { renderSeatChart, loadSeatChart } from "./seats.js?v=dev";
+import { openFilePreview, fileUrls } from "./file-preview.js?v=dev";
+import { fileExt, isBrowserThumbImage, formatBytes } from "./file-formats.js?v=dev";
 
 const OPEN_MS = 480;
 const HERO_WAIT_MS = 160;
@@ -186,6 +188,7 @@ function productionFacts(s) {
     fact("seats", say("Saloppsett", "Room layout"), esc(layout || "")) +
     fact("users", say("Forventet publikum", "Expected audience"), s.expected > 0 ? num(s.expected) : "") +
     fact("microphone", say("Utøvere", "Performers"), s.performers > 0 ? num(s.performers) : "") +
+    fact("user", say("Vår kontakt", "Our contact"), esc(s.ourContact || "")) +
     fact("user", say("Arrangør", "Organiser"), esc(s.organizer || ""), {wide:true});
   return html ? `<dl class="cs-facts cs-production">${html}</dl>` : "";
 }
@@ -193,10 +196,12 @@ function productionFacts(s) {
 function shortcuts(s) {
   const jump = (key, symbol, label, count = "") =>
     `<button type="button" data-cs-jump="${key}">${icon(symbol, "icon icon-sm")}${label}${count ? `<b>${count}</b>` : ""}</button>`;
+  const rows = timeline(s);
+  const planCount = rows.filter(r => r.fromPlan).length;
   const actions = [
     hasSeatMap(s) && !s.freeSeating && jump("chart", "seats", say("Salkart", "Seats")),
+    rows.length && jump("timeline", "timeline", planCount ? say("Kjøreplan", "Schedule") : say("Ressurser", "Resources"), planCount || s.bookings?.length || ""),
     (s.note?.trim() || s.orderNote?.trim()) && jump("notes", "chat", say("Notater", "Notes")),
-    s.bookings?.length && jump("timeline", "timeline", say("Ressurser", "Resources"), s.bookings.length),
     s.files?.length && jump("files", "clip", say("Filer", "Files"), s.files.length),
   ].filter(Boolean);
   return actions.length ? `<nav class="cs-shortcuts" aria-label="${say("Gå til", "Jump to")}">${actions.join("")}</nav>` : "";
@@ -208,57 +213,97 @@ function at(value, s) {
   return (day && day !== s.date ? dateText(day) + " " : "") + clock(value);
 }
 
-/** Room booking, show and resources in time order. */
+/** Room booking, extracted kjøreplan, show times and resources in time order. */
 export function timeline(s) {
   const ms = v => (v instanceof Date ? +v : Date.parse(v || ""));
+  const tz = typeof s.begin === "string" && /[+-]\d{2}:\d{2}|Z$/.test(s.begin) ? s.begin.slice(19) : "";
+  const planMs = time => (s.date && time ? Date.parse(`${s.date}T${time}:00${tz}`) : NaN);
+
+  const plan = s.schedule ?? extractSchedule(s);
   const slot = s.locationBegin && s.locationEnd &&
     (ms(s.begin) !== ms(s.locationBegin) || ms(s.end) !== ms(s.locationEnd));
-  const rows = (s.bookings || []).map(b => ({
-    t: ms(b.begin),
-    when: [at(b.begin, s), at(b.end, s)].filter(Boolean).join(" – "),
-    text: [b.amount > 1 ? b.amount + " ×" : "", b.text].filter(Boolean).join(" "),
-    note: b.note,
-    kind: "res",
-  }));
+  const rows = [
+    ...plan.map(item => ({
+      t: planMs(item.time),
+      when: item.when,
+      text: item.label,
+      note: item.note,
+      kind: item.kind,
+      fromPlan: true,
+    })),
+    ...(s.bookings || []).map(b => ({
+      t: ms(b.begin),
+      when: [at(b.begin, s), at(b.end, s)].filter(Boolean).join(" – "),
+      text: [b.amount > 1 ? b.amount + " ×" : "", b.text].filter(Boolean).join(" "),
+      note: b.note,
+      kind: "res",
+    })),
+  ];
   if (!rows.length && !slot) return [];
   if (slot) {
     rows.push({ t: ms(s.locationBegin), when: at(s.locationBegin, s), text: say("Salen booket", "Room booked"), kind: "room" });
     rows.push({ t: ms(s.locationEnd), when: at(s.locationEnd, s), text: say("Salen ledig", "Room free"), kind: "room" });
   }
-  if (s.begin && s.time) rows.push({ t: ms(s.begin), when: s.time, text: say("Start", "Start"), kind: "show" });
-  if (s.end && s.endTime) {
-    const endDay = endDayOf(s);
-    rows.push({ t: ms(s.end), when: (endDay && endDay !== s.date ? dateText(endDay) + " " : "") + s.endTime,
-      text: say("Slutt", "End"), kind: "show" });
+  const hasShowStart = plan.some(i => i.time === s.time && (i.kind === "show" || i.kind === "plan"));
+  const hasShowEnd = plan.some(i => (i.time === s.endTime || i.endTime === s.endTime) && (i.kind === "show" || i.kind === "out"));
+  if (s.begin && s.time && !hasShowStart) {
+    rows.push({ t: ms(s.begin), when: s.time, text: say("Showstart", "Show starts"), kind: "show" });
   }
+  if (s.end && s.endTime && !hasShowEnd) {
+    const endDay = endDayOf(s);
+    rows.push({
+      t: ms(s.end),
+      when: (endDay && endDay !== s.date ? dateText(endDay) + " " : "") + s.endTime,
+      text: say("Slutt", "End"),
+      kind: "show",
+    });
+  }
+  const order = { room: 0, tech: 1, doors: 2, show: 3, plan: 4, out: 5, res: 6 };
   const key = r => (Number.isFinite(r.t) ? r.t : Infinity);
-  return rows.sort((a, b) => key(a) - key(b));
+  return rows.sort((a, b) => key(a) - key(b) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 }
 
 function staff(s) {
   const out = [];
+  const rows = timeline(s);
+  if (rows.length) {
+    const planCount = rows.filter(r => r.fromPlan).length;
+    const resCount = rows.filter(r => r.kind === "res").length;
+    const title = planCount
+      ? (resCount ? say("Kjøreplan og ressurser", "Schedule & resources") : say("Kjøreplan", "Schedule"))
+      : say("Booking og ressurser", "Booking and resources");
+    const meta = String(planCount || resCount || "");
+    out.push(fold("timeline", title,
+      `<ol class="cs-timeline">${rows.map(r => `<li class="is-${r.kind}">
+        <time>${esc(r.when)}</time><span>${esc(r.text)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span>
+      </li>`).join("")}</ol>`, { iconName: "timeline", meta }));
+  }
+
   const note = (title, text) => (text?.trim() ? `<div class="cs-memo"><h4>${title}</h4><p>${esc(text)}</p></div>` : "");
   const notes = note(say("Arrangementsnotat", "Event notes"), s.note) +
     (s.orderNote !== s.note ? note(say("Ordrenotat", "Order notes"), s.orderNote) : "");
   if (notes) out.push(fold("notes", say("Notater", "Notes"), notes, { iconName: "chat" }));
 
-  const files = (s.files || []).map(f => {
-    const path = f.key ? "../api/kulturhus/files/" + esc(f.key) : safe(f.url);
-    if (!path) return "";
-    return `<a class="cs-file" href="${path}" ${f.key ? "download" : 'target="_blank" rel="noopener noreferrer"'}>
-      <span class="cs-file-icon">${icon("download", "icon icon-sm")}</span>
-      <span class="cs-file-copy"><b>${esc(f.name)}</b>${f.description ? `<small>${esc(f.description)}</small>` : ""}</span>
-    </a>`;
+  const files = (s.files || []).map((f, i) => {
+    const urls = fileUrls(f);
+    if (!urls.download) return "";
+    const ext = (fileExt(f.name) || say("Fil", "File")).toUpperCase();
+    const meta = [f.description, formatBytes(f.size)].filter(Boolean).join(" · ");
+    const thumb = !urls.external && urls.inline && isBrowserThumbImage(f.name, f.mime)
+      ? `<span class="ku-type cs-file-badge ku-has-thumb" data-ext="${esc(ext)}"><img class="ku-thumb" src="${esc(urls.inline)}" alt="" loading="lazy" decoding="async"><span class="ku-ext-fallback">${esc(ext)}</span></span>`
+      : `<span class="ku-type cs-file-badge" data-ext="${esc(ext)}">${esc(ext)}</span>`;
+    const dlLabel = say("Last ned", "Download") + " " + f.name;
+    return `<div class="cs-file-row">
+      <button type="button" class="cs-file-main" data-cs-file="${i}">
+        ${thumb}
+        <span class="cs-file-copy"><b>${esc(f.name)}</b>${meta ? `<small>${esc(meta)}</small>` : ""}</span>
+      </button>
+      <a class="cs-file-dl" href="${esc(urls.download)}" ${urls.external ? 'target="_blank" rel="noopener noreferrer"' : "download"} title="${esc(dlLabel)}" aria-label="${esc(dlLabel)}">
+        ${icon("download", "icon icon-sm")}
+      </a>
+    </div>`;
   }).join("");
 
-
-  const rows = timeline(s);
-  if (rows.length) {
-    out.push(fold("timeline", say("Booking og ressurser", "Booking and resources"),
-      `<ol class="cs-timeline">${rows.map(r => `<li class="is-${r.kind}">
-        <time>${esc(r.when)}</time><span>${esc(r.text)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span>
-      </li>`).join("")}</ol>`, { iconName: "timeline", meta: String(rows.filter(r => r.kind === "res").length || "") }));
-  }
   if (files) out.push(fold("files", say("Vedlegg", "Files"), `<div class="cs-files">${files}</div>`, { meta: String(s.files.length), iconName: "clip" }));
   const facts = productionFacts(s);
   return out.length || facts ? `<section class="cs-section cs-staff">
@@ -280,7 +325,7 @@ function gallery(s) {
   const photos = (s.images || []).filter(safe);
   if (!photos.length) return "";
   return `<section class="cs-section"><h3 class="cs-eyebrow">${icon("photo", "icon icon-sm")}${say("Bilder", "Photos")}</h3>
-    <div class="cs-gallery">${photos.map((url, i) => `<a href="${safe(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(say("Bilde", "Photo") + " " + (i + 1))}">
+    <div class="cs-gallery">${photos.map((url, i) => `<a href="${safe(url)}" data-cs-photo="${i}" target="_blank" rel="noopener noreferrer" aria-label="${esc(say("Bilde", "Photo") + " " + (i + 1))}">
       <img src="${safe(url)}" alt="" loading="lazy" decoding="async"></a>`).join("")}</div></section>`;
 }
 
@@ -505,6 +550,28 @@ export function setupCultureSheet(onBack) {
 
   root.addEventListener("click", e => {
     if (e.target.closest("[data-cs-close]") && isCultureSheetOpen()) onBackCb();
+    const fileBtn = e.target.closest("[data-cs-file]");
+    if (fileBtn && current?.files) {
+      const idx = Number(fileBtn.dataset.csFile);
+      const file = current.files[idx];
+      if (file) openFilePreview(file, { list: current.files, index: idx });
+      return;
+    }
+    const photoLink = e.target.closest("[data-cs-photo]");
+    if (photoLink && current?.images && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      const photos = current.images.filter(u => /^https:\/\//i.test(u || ""));
+      const idx = Number(photoLink.dataset.csPhoto);
+      if (photos[idx]) {
+        e.preventDefault();
+        const list = photos.map((url, i) => ({
+          name: `${current.title} (${i + 1}).jpg`,
+          url,
+          mime: "image/jpeg",
+        }));
+        openFilePreview(list[idx], { list, index: idx });
+        return;
+      }
+    }
     const jump = e.target.closest("[data-cs-jump]")?.dataset.csJump;
     if (!jump) return;
     const section = jump === "chart" ? body.querySelector(".cs-chart") : body.querySelector(`[data-fold="${jump}"]`);
@@ -523,6 +590,11 @@ export function setupCultureSheet(onBack) {
   }, true);
   body.addEventListener("error", e => {
     if (e.target instanceof HTMLImageElement) {
+      if (e.target.classList.contains("ku-thumb")) {
+        e.target.closest(".ku-type")?.classList.remove("ku-has-thumb");
+        e.target.remove();
+        return;
+      }
       const link = e.target.closest(".cs-gallery a");
       if (link) link.remove();
       else if (e.target.classList.contains("cs-hero-img")) {

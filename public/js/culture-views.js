@@ -4,7 +4,9 @@ import {
   locale, capitalize, weekdayShort, reducedMotion, dayKeyDate,
 } from "./core.js?v=dev";
 import { paint, patchList, emptyState, viewHead, SEG_IND, syncSegs } from "./ui.js?v=dev";
-import { daySpans, osloDay } from "./culture-program.js?v=dev";
+import { daySpans, osloDay, extractSchedule } from "./culture-program.js?v=dev";
+import { openFilePreview, fileUrls } from "./file-preview.js?v=dev";
+import { fileExt, isBrowserThumbImage, formatBytes } from "./file-formats.js?v=dev";
 
 const $ = id => document.getElementById(id);
 export const say = (nb, en) => S.lang === "en" ? en : nb;
@@ -38,6 +40,45 @@ function nowLabel(s) {
   return "";
 }
 
+function osloNowMin() {
+  const time = new Date().toLocaleTimeString("nb-NO", {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"});
+  return parseInt(time, 10) * 60 + Number(time.slice(-2));
+}
+
+function scheduleBreakdown(spans, day, nowMin) {
+  const withPlan = spans.filter(sp => sp.schedule?.length);
+  if (!withPlan.length) return "";
+  const isToday = day === osloDay();
+  const multi = spans.length > 1;
+  const groups = withPlan.map(({show: s, schedule}) => {
+    const nextIdx = isToday ? schedule.findIndex(item => (item.end ?? item.start) >= nowMin) : -1;
+    const rows = schedule.map((item, idx) => {
+      const isNow = isToday && item.end != null && nowMin >= item.start && nowMin < item.end;
+      const isNext = isToday && !isNow && idx === nextIdx;
+      const isPast = isToday && nextIdx >= 0 && idx < nextIdx;
+      const cls = [
+        `is-${item.kind}`,
+        isNow ? "is-now" : "",
+        isNext ? "is-next" : "",
+        isPast ? "is-past" : "",
+      ].filter(Boolean).join(" ");
+      return `<li class="${cls}">
+        <time>${esc(item.when)}</time>
+        <span class="ku-plan-dot" aria-hidden="true"></span>
+        <span class="ku-plan-text">${esc(item.label)}${item.note ? `<small>${esc(item.note)}</small>` : ""}</span>
+      </li>`;
+    }).join("");
+    return `<button type="button" class="ku-plan-group" data-event="${esc(s.key)}" aria-haspopup="dialog">
+      ${multi ? `<span class="ku-plan-head"><b>${esc(s.title)}</b>${room(s) ? `<span>${esc(room(s))}</span>` : ""}</span>` : ""}
+      <ol class="ku-plan-list">${rows}</ol>
+    </button>`;
+  }).join("");
+  return `<div class="ku-plan">
+    <p class="ku-plan-title">${icon("clock", "icon icon-xs")}${say("Kjøreplan", "Schedule")}</p>
+    ${groups}
+  </div>`;
+}
+
 function timeline(shows, day) {
   const spans = daySpans(shows, day);
   if (!spans.length) return "";
@@ -52,22 +93,34 @@ function timeline(shows, day) {
     if (h > lo && hi - h < step * .7) continue;
     axis += `<i style="left:${pct(h * 60)}%">${label(h)}</i>`;
   }
-  const lines = spans.map(({show:s, from, to, start, end}) => {
+  const lines = spans.map(({show:s, from, to, start, end, schedule}) => {
     const title = [room(s), s.title, timeRange(s)].filter(Boolean).join(" · ");
+    const dots = (schedule || [])
+      .filter(item => item.start >= lo * 60 && item.start <= hi * 60)
+      .map(item => `<span class="ku-tick is-${item.kind}" style="left:${pct(item.start)}%" title="${esc(item.when + " " + item.label)}"></span>`)
+      .join("");
+    const spanLabel = from < start || to > (end ?? start)
+      ? `${String(Math.floor(from / 60)).padStart(2, "0")}:${String(from % 60).padStart(2, "0")}–${String(Math.floor(to / 60)).padStart(2, "0")}:${String(to % 60).padStart(2, "0")}`
+      : s.time;
     return `<button class="ku-lane" data-event="${esc(s.key)}" data-kind="${s.mode}" title="${esc(title)}" aria-label="${esc(title)}">
-      <span class="ku-lane-label"><b>${esc(room(s) || s.title)}</b>${esc(s.time)}</span>
+      <span class="ku-lane-label"><b>${esc(room(s) || s.title)}</b>${esc(spanLabel)}</span>
       <span class="ku-track" aria-hidden="true"><i style="${block(from, to)}"></i>
-        <b style="${block(start, end ?? start)}"></b></span>
+        <b style="${block(start, end ?? start)}"></b>${dots}</span>
     </button>`;
   }).join("");
-  const time = new Date().toLocaleTimeString("nb-NO", {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"});
-  const now = pct(parseInt(time,10) * 60 + Number(time.slice(-2)));
+  const nowMin = osloNowMin();
+  const now = pct(nowMin);
   const marker = day === osloDay() && now >= 0 && now <= 100 ?
     `<span class="ku-now" aria-hidden="true"><i style="left:${now}%"></i></span>` : "";
   const booked = spans.some(s => s.from < s.start || s.to > (s.end ?? s.start));
+  const hasDoors = spans.some(s => s.schedule?.some(i => i.kind === "doors"));
+  const legendItems = [];
+  if (booked) legendItems.push(`<span class="ku-leg-room">${say("Sal / rigg", "Room / prep")}</span>`);
+  if (hasDoors) legendItems.push(`<span class="ku-leg-doors">${say("Innslipp", "Doors")}</span>`);
   return `<div class="ku-timeline"><div class="ku-lanes">${lines}${marker}</div>
     <div class="ku-axis" aria-hidden="true">${axis}<i style="left:100%">${label(hi)}</i></div>
-    ${booked ? `<p class="ku-legend">${say("Sal reservert", "Room reserved")}</p>` : ""}
+    ${legendItems.length ? `<p class="ku-legend">${legendItems.join("")}</p>` : ""}
+    ${scheduleBreakdown(spans, day, nowMin)}
   </div>`;
 }
 
@@ -88,14 +141,18 @@ function ticketSales(s) {
 function eventCard(s, dayView = false) {
   const img = /^https:\/\//i.test(s.image) ? s.image : "";
   const flag = s.mode === "draft" ? say("Utkast", "Draft") : nowLabel(s);
+  const schedule = s.schedule ?? extractSchedule(s);
+  const doors = schedule.find(i => i.kind === "doors");
   const markers = [];
+  if (schedule.length) markers.push(`${icon("clock")}${schedule.length} ${schedule.length === 1 ? say("tid","time") : say("tider","times")}`);
   if (s.files.length) markers.push(`${icon("download")}${s.files.length} ${s.files.length === 1 ? say("fil","file") : say("filer","files")}`);
   if (s.note || s.orderNote) markers.push(`${icon("info")}${say("Notat","Note")}`);
-  if (s.bookings.length) markers.push(`${icon("clock")}${s.bookings.length} ${say("ressurser","resources")}`);
+  if (s.bookings.length) markers.push(`${icon("users")}${s.bookings.length} ${say("ressurser","resources")}`);
   const booked = s.locationBegin && s.locationEnd && (clock(s.locationBegin) !== s.time || clock(s.locationEnd) !== s.endTime);
   const title = `<span class="ku-title">${esc(s.title)}</span>`;
   const day = dayView && s.date === S.selectedDay ? "" : `<span class="ku-date">${s.date ? esc(weekdayShort(s.date) + " " + Number(s.date.slice(-2))) : "?"}</span>`;
   const time = `<span class="ku-when">${day}<b>${esc(timeRange(s))}</b>
+    ${doors ? `<span class="ku-doors-pill">${say("Innslipp","Doors")} ${esc(doors.time)}</span>` : ""}
     ${flag ? `<span class="pill ${s.mode === "draft" ? "pill-warn" : s.end > Date.now() ? "pill-ok" : ""}">${flag}</span>` : ""}
   </span>`;
   return `<button class="ku-event card${img ? " has-art" : ""}" data-event="${esc(s.key)}" data-kind="${s.mode}" aria-haspopup="dialog">
@@ -186,13 +243,34 @@ function renderProgram(shows) {
   syncSegs($("view-program"));
 }
 
-function fileRow(f) {
-  const href = f.key ? "../api/kulturhus/files/" + f.key : /^https:\/\//i.test(f.url) ? f.url : "";
-  if (!href) return "";
-  const ext = f.name?.match(/\.([a-z0-9]{2,5})$/i)?.[1].toUpperCase() || say("Fil","File");
-  return `<a class="ku-file" href="${esc(href)}" ${f.key ? "download" : 'target="_blank" rel="noopener noreferrer"'}>
-    <span class="ku-type" data-ext="${esc(ext)}">${esc(ext)}</span>
-    <span>${esc(f.name)}${f.description ? `<small>${esc(f.description)}</small>` : ""}</span>${icon("download")}</a>`;
+function fileBadge(f, urls) {
+  const ext = (fileExt(f.name) || say("Fil", "File")).toUpperCase();
+  if (!urls.external && urls.inline && isBrowserThumbImage(f.name, f.mime)) {
+    return `<span class="ku-type ku-has-thumb" data-ext="${esc(ext)}">
+      <img class="ku-thumb" src="${esc(urls.inline)}" alt="" loading="lazy" decoding="async">
+      <span class="ku-ext-fallback">${esc(ext)}</span>
+    </span>`;
+  }
+  return `<span class="ku-type" data-ext="${esc(ext)}">${esc(ext)}</span>`;
+}
+
+function fileRow(f, showKey, fileIdx) {
+  const urls = fileUrls(f);
+  if (!urls.download) return "";
+  const meta = [f.description, formatBytes(f.size)].filter(Boolean).join(" · ");
+  const dlLabel = say("Last ned", "Download") + " " + f.name;
+  return `<div class="ku-file-row">
+    <button type="button" class="ku-file-main" data-preview-event="${esc(showKey)}" data-preview-idx="${fileIdx}">
+      ${fileBadge(f, urls)}
+      <span class="ku-file-copy">
+        <span class="ku-file-name">${esc(f.name)}</span>
+        ${meta ? `<small>${esc(meta)}</small>` : ""}
+      </span>
+    </button>
+    <a class="ku-file-dl" href="${esc(urls.download)}" ${urls.external ? 'target="_blank" rel="noopener noreferrer"' : "download"} title="${esc(dlLabel)}" aria-label="${esc(dlLabel)}">
+      ${icon("download", "icon icon-sm")}
+    </a>
+  </div>`;
 }
 
 function renderFiles(shows) {
@@ -202,13 +280,15 @@ function renderFiles(shows) {
   for (const s of shows) {
     if (!s.files.length) continue;
     const whole = [s.title,s.date,s.hall].join(" ").toLocaleLowerCase().includes(q);
-    const files = s.files.filter(f => whole || [f.name,f.description].join(" ").toLocaleLowerCase().includes(q));
-    if (!files.length) continue;
-    count += files.length;
+    const matches = s.files
+      .map((f, i) => ({ f, i }))
+      .filter(({ f }) => whole || [f.name,f.description].join(" ").toLocaleLowerCase().includes(q));
+    if (!matches.length) continue;
+    count += matches.length;
     groups.push({key:String(s.key), html:`<section class="ku-files card">
       <button class="ku-origin" data-event="${esc(s.key)}" aria-haspopup="dialog">
         <span><small>${esc(dateLabel(s.date))} · ${esc(s.time || "")}</small>${esc(s.title)}</span>${icon("chevronRight")}
-      </button>${files.map(fileRow).join("")}</section>`});
+      </button>${matches.map(({ f, i }) => fileRow(f, s.key, i)).join("")}</section>`});
   }
   paint($("filesHead"),viewHead(say("Filer","Files"), `${count} ${count === 1 ? say("fil","file") : say("filer","files")}`));
   if (!count) groups.push({key:"empty",html:emptyState("download",q ? say("Ingen treff","No matches") : say("Ingen vedlegg i programmet","No attachments in the programme"))});
@@ -261,6 +341,20 @@ export function setupCollections() {
     mode = "all";
     renderCollection();
   };
+  $("fileList").onclick = e => {
+    const btn = e.target.closest("[data-preview-event]");
+    if (!btn || !S.state) return;
+    const show = S.state.shows.find(s => String(s.key) === btn.dataset.previewEvent);
+    const fileIdx = Number(btn.dataset.previewIdx);
+    const file = show?.files?.[fileIdx];
+    if (file) openFilePreview(file, { list: show.files, index: fileIdx });
+  };
+  $("fileList").addEventListener("error", e => {
+    if (e.target instanceof HTMLImageElement && e.target.classList.contains("ku-thumb")) {
+      e.target.closest(".ku-type")?.classList.remove("ku-has-thumb");
+      e.target.remove();
+    }
+  }, true);
   $("period").onchange = $("hall").onchange = renderCollection;
   for (const [id,clear] of [["query","searchClear"],["fileQuery","fileClear"]]) {
     $(id).oninput = renderCollection;

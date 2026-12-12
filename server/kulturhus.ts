@@ -15,11 +15,18 @@ type Booking = {
   begin?: string;
   end?: string;
 };
+type AttachmentRevision = {
+  mime?: string;
+  size?: number;
+};
 type Attachment = {
   id: number;
   url: string;
   name: string;
   description?: string;
+  mime?: string;
+  size?: number;
+  revisions?: List<AttachmentRevision>;
 };
 type List<T> = T[] | Record<string, T>;
 type Event = {
@@ -50,13 +57,87 @@ type Event = {
   resourceBookings?: List<Booking>;
   order?: {
     note?: string;
+    ourContactName?: string;
     attachments?: List<Attachment>;
     resourceBookings?: List<Booking>;
   };
 };
 
+const INLINE_MIME: Record<string, string> = {
+  pdf: "application/pdf",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  avif: "image/avif",
+  bmp: "image/bmp",
+  ico: "image/x-icon",
+  heic: "image/heic",
+  heif: "image/heif",
+  svg: "image/svg+xml",
+  txt: "text/plain; charset=utf-8",
+  log: "text/plain; charset=utf-8",
+  md: "text/plain; charset=utf-8",
+  markdown: "text/plain; charset=utf-8",
+  csv: "text/csv; charset=utf-8",
+  tsv: "text/tab-separated-values; charset=utf-8",
+  json: "application/json; charset=utf-8",
+  xml: "text/plain; charset=utf-8",
+  rtf: "application/rtf",
+  ics: "text/calendar; charset=utf-8",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  ogg: "audio/ogg",
+  m4a: "audio/mp4",
+  aac: "audio/aac",
+  flac: "audio/flac",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mov: "video/quicktime",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  odt: "application/vnd.oasis.opendocument.text",
+  ods: "application/vnd.oasis.opendocument.spreadsheet",
+  odp: "application/vnd.oasis.opendocument.presentation",
+};
+
+/** Safe MIME type for inline previews. Never serves HTML or scripts inline. */
+export function safePreviewMime(name: string, upstream?: string | null): string | null {
+  const ext = name.match(/\.([a-z0-9]{1,8})$/i)?.[1]?.toLowerCase() || "";
+  if (ext && INLINE_MIME[ext]) return INLINE_MIME[ext];
+  const clean = (upstream || "").split(";")[0].trim().toLowerCase();
+  if (!clean) return null;
+  if (clean === "application/pdf" || clean === "application/rtf" || clean === "application/json") {
+    return clean;
+  }
+  if (/^(image|audio|video)\/[a-z0-9.+-]+$/.test(clean)) return clean;
+  if (clean === "text/plain" || clean === "text/csv" || clean === "text/tab-separated-values") {
+    return `${clean}; charset=utf-8`;
+  }
+  return null;
+}
+
+function fileMeta(file: Attachment) {
+  const revs = Object.values(file.revisions || {});
+  const latest = revs[revs.length - 1];
+  const mime = file.mime || latest?.mime || undefined;
+  const size = Number.isFinite(file.size) ? file.size : Number.isFinite(latest?.size) ? latest?.size : undefined;
+  return { mime, size };
+}
+
+function bookingTouchesEvent(b: Booking, eventStartDay: string, eventEndDay: string) {
+  if (!b.begin) return true;
+  const bStart = b.begin.slice(0, 10);
+  const bEnd = (b.end || b.begin).slice(0, 10);
+  return bStart <= eventEndDay && bEnd >= eventStartDay;
+}
+
 function staffShow(event: Event, downloads: Map<string, Attachment>) {
   const id = String(event.id);
+  const eventStartDay = (event.locationBegin || event.begin).slice(0, 10);
+  const eventEndDay = (event.locationEnd || event.end || event.begin).slice(0, 10);
   // DX sends sparse collections as objects, contiguous ones as arrays.
   const sales = Object.values(event.ticketSales || {});
   const total = (key: "sold" | "reserved" | "capacity") =>
@@ -70,14 +151,23 @@ function staffShow(event: Event, downloads: Map<string, Attachment>) {
       ...Object.values(event.resourceBookings || {}),
     ]
   ) {
-    if (!b.eventId || b.eventId === event.id) bookings.set(b.id, b);
+    if (b.eventId === event.id || (!b.eventId && bookingTouchesEvent(b, eventStartDay, eventEndDay))) {
+      bookings.set(b.id, b);
+    }
   }
   const files = [];
   for (const file of Object.values(event.order?.attachments || {})) {
     if (!/^\/storage\/file\/\d+$/.test(file.url)) continue;
     const key = id + "/" + file.id;
     downloads.set(key, file);
-    files.push({ name: file.name, description: file.description, key });
+    const { mime, size } = fileMeta(file);
+    files.push({
+      name: file.name,
+      description: file.description,
+      key,
+      ...(mime ? { mime } : {}),
+      ...(size ? { size } : {}),
+    });
   }
   return {
     id,
@@ -97,6 +187,7 @@ function staffShow(event: Event, downloads: Map<string, Attachment>) {
     freeSeating: sales.length > 0 && sales.every((s) => s.freeSeating),
     note: event.note,
     orderNote: event.order?.note,
+    ourContact: event.order?.ourContactName || undefined,
     files,
     performers: event.numPerformers,
     expected: event.numUsers,
@@ -149,7 +240,79 @@ export function isCultureEvent(id: string) {
   return calendar?.shows.some((s) => s.id === id) || false;
 }
 
-export async function cultureRoute(route: string) {
+type CachedFile = {
+  bytes: Uint8Array;
+  upstreamType: string | null;
+  at: number;
+};
+const FILE_CACHE_MAX_ITEM = 8 * 1024 * 1024;
+const FILE_CACHE_MAX_TOTAL = 24 * 1024 * 1024;
+const FILE_CACHE_TTL_MS = 300_000;
+const fileCache = new Map<string, CachedFile>();
+let fileCacheBytes = 0;
+
+function readCachedFile(url: string): CachedFile | null {
+  const entry = fileCache.get(url);
+  if (!entry) return null;
+  if (Date.now() - entry.at > FILE_CACHE_TTL_MS) {
+    fileCache.delete(url);
+    fileCacheBytes -= entry.bytes.byteLength;
+    return null;
+  }
+  // Refresh LRU order.
+  fileCache.delete(url);
+  fileCache.set(url, entry);
+  return entry;
+}
+
+function storeCachedFile(url: string, bytes: Uint8Array, upstreamType: string | null) {
+  if (bytes.byteLength > FILE_CACHE_MAX_ITEM) return;
+  const prev = fileCache.get(url);
+  if (prev) {
+    fileCache.delete(url);
+    fileCacheBytes -= prev.bytes.byteLength;
+  }
+  while (fileCacheBytes + bytes.byteLength > FILE_CACHE_MAX_TOTAL && fileCache.size > 0) {
+    const oldest = fileCache.keys().next().value;
+    if (!oldest) break;
+    const dropped = fileCache.get(oldest)!;
+    fileCache.delete(oldest);
+    fileCacheBytes -= dropped.bytes.byteLength;
+  }
+  fileCache.set(url, { bytes, upstreamType, at: Date.now() });
+  fileCacheBytes += bytes.byteLength;
+}
+
+function fileResponse(
+  body: BodyInit | null,
+  file: Attachment,
+  upstreamType: string | null,
+  inline: boolean,
+  baseHeaders: Record<string, string>,
+  length?: number,
+) {
+  const name = encodeURIComponent(file.name).replaceAll("'", "%27");
+  const previewMime = inline ? safePreviewMime(file.name, upstreamType) : null;
+  const outHeaders: Record<string, string> = {
+    ...baseHeaders,
+    "Content-Type": previewMime || "application/octet-stream",
+    "Content-Disposition": `${previewMime ? "inline" : "attachment"}; filename*=UTF-8''${name}`,
+  };
+  if (previewMime) {
+    outHeaders["Cache-Control"] = "private, max-age=300";
+    outHeaders["X-Frame-Options"] = "SAMEORIGIN";
+    if (previewMime === "image/svg+xml") {
+      outHeaders["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+    }
+  }
+  if (length != null && Number.isFinite(length) && length >= 0) {
+    outHeaders["Content-Length"] = String(length);
+  }
+  return new Response(body, { headers: outHeaders });
+}
+
+export async function cultureRoute(route: string, opts: { inline?: boolean } = {}) {
+  const inline = Boolean(opts.inline);
   const headers = {
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
@@ -191,17 +354,22 @@ export async function cultureRoute(route: string) {
   if (!file || Date.now() - calendar.updatedAt > 300_000) {
     return new Response(null, { status: 404, headers });
   }
+  const cached = readCachedFile(file.url);
+  if (cached) {
+    return fileResponse(cached.bytes as unknown as BodyInit, file, cached.upstreamType, inline, headers, cached.bytes.byteLength);
+  }
   const result = await readCultureFile(file.url);
-  if (!result.ok || result.headers.get("content-type")?.includes("text/html")) {
+  const upstreamType = result.headers.get("content-type");
+  if (!result.ok || upstreamType?.includes("text/html")) {
     await result.body?.cancel();
     return new Response("DX file unavailable", { status: 502, headers });
   }
-  const name = encodeURIComponent(file.name).replaceAll("'", "%27");
-  return new Response(result.body, {
-    headers: {
-      ...headers,
-      "Content-Type": "application/octet-stream",
-      "Content-Disposition": `attachment; filename*=UTF-8''${name}`,
-    },
-  });
+  const contentLength = Number(result.headers.get("content-length") || "0");
+  // Stream large files directly; buffer small/medium files into the bounded cache.
+  if (contentLength > 0 && contentLength <= FILE_CACHE_MAX_ITEM) {
+    const bytes = new Uint8Array(await result.arrayBuffer());
+    storeCachedFile(file.url, bytes, upstreamType);
+    return fileResponse(bytes as unknown as BodyInit, file, upstreamType, inline, headers, bytes.byteLength);
+  }
+  return fileResponse(result.body, file, upstreamType, inline, headers, contentLength > 0 ? contentLength : undefined);
 }

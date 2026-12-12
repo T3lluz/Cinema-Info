@@ -11,7 +11,7 @@ import {
 import { buildDayStrip, setSelectedDay, moveDayIndicator, centerSelectedChip } from "./day-strip.js?v=dev";
 import { armRipple, playRipple } from "./ripple.js?v=dev";
 import { setupSeatCharts } from "./seats.js?v=dev";
-import { openPageAccess, pageAccessIsOpen } from "./page-access.js?v=dev";
+import { initPageSwitch, pageAccessIsOpen } from "./page-access.js?v=dev";
 import { renderSettings, setupSettings } from "./settings.js?v=dev";
 import { program, calendarDays, osloDay } from "./culture-program.js?v=dev";
 import { say, renderDay, localizeViews, renderCollection, setupCollections, updateFilters } from "./culture-views.js?v=dev";
@@ -289,7 +289,7 @@ function boot() {
   setupPullToRefresh(refresh, isCultureSheetOpen);
   setupInstall();
   setupUpdates();
-  $("pages").addEventListener("click", openPageAccess);
+  initPageSwitch();
   setupAppbarShadow();
   setTab(S.activeTab, {initial:true});
   applyWakeLock();
