@@ -1,240 +1,7 @@
 {
-  "updatedAt": "2026-12-12T12:18:14.645Z",
+  "updatedAt": "2026-12-13T02:47:30.868Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251106-2026-08-14T16:50:00-Storsal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Storsal",
-      "start": "2026-08-14T16:50:00",
-      "end": "2026-08-14T18:24:00",
-      "dayKey": "2026-08-14",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92687/purchase?kanal=dxf",
-      "eventId": "92687",
-      "promoterId": "202",
-      "sold": 10,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 286,
-      "available": 276
-    },
-    {
-      "id": "WAB20240233-2026-08-14T18:15:00-Kinosal",
-      "title": "The End of Oak Street",
-      "screen": "Kinosal",
-      "start": "2026-08-14T18:15:00",
-      "end": "2026-08-14T20:05:00",
-      "dayKey": "2026-08-14",
-      "runningMinutes": 100,
-      "runningLabel": "1 t. 40 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Mystery"
-      ],
-      "director": "David Robert Mitchell",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/06a5c5a12f39cac43d7d9abd76ae107e162c3e3b-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92688/purchase?kanal=dxf",
-      "eventId": "92688",
-      "promoterId": "202",
-      "sold": 5,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt27165187",
-          "url": "https://www.imdb.com/title/tt27165187/"
-        },
-        "letterboxd": {
-          "value": 3.09,
-          "url": "https://letterboxd.com/film/the-end-of-oak-street/"
-        },
-        "tomatoes": {
-          "value": 77,
-          "url": "https://www.rottentomatoes.com/m/the_end_of_oak_street"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 105
-    },
-    {
-      "id": "EDI20260623-2026-08-14T19:00:00-Storsal",
-      "title": "The Invite",
-      "screen": "Storsal",
-      "start": "2026-08-14T19:00:00",
-      "end": "2026-08-14T20:57:00",
-      "dayKey": "2026-08-14",
-      "runningMinutes": 106,
-      "runningLabel": "1 t. 46 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": true,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "director": "Olivia Wilde",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/59ddb42978a630c065866367e38b465118602c08-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92689/purchase?kanal=dxf",
-      "eventId": "92689",
-      "promoterId": "202",
-      "sold": 1,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 7.8,
-          "id": "tt14173636",
-          "url": "https://www.imdb.com/title/tt14173636/"
-        },
-        "letterboxd": {
-          "value": 3.99,
-          "url": "https://letterboxd.com/film/the-invite-2026/"
-        },
-        "tomatoes": {
-          "value": 89,
-          "url": "https://www.rottentomatoes.com/m/the_invite"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 245
-    },
-    {
-      "id": "EDI20240688-2026-08-14T20:45:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-14T20:45:00",
-      "end": "2026-08-14T23:20:00",
-      "dayKey": "2026-08-14",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92722/purchase?kanal=dxf",
-      "eventId": "92722",
-      "promoterId": "202",
-      "sold": 38,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 72
-    },
-    {
-      "id": "EDI20260626-2026-08-14T21:30:00-Storsal",
-      "title": "Evil Dead Burn",
-      "screen": "Storsal",
-      "start": "2026-08-14T21:30:00",
-      "end": "2026-08-14T23:30:22",
-      "dayKey": "2026-08-14",
-      "runningMinutes": 110,
-      "runningLabel": "1 t. 50 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Horror"
-      ],
-      "director": "Sébastien Vanicek",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/e55446677a8ed02cd0cfa40238c2230e94ba00df-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92797/purchase?kanal=dxf",
-      "eventId": "92797",
-      "promoterId": "202",
-      "sold": 2,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.4,
-          "id": "tt31170389",
-          "url": "https://www.imdb.com/title/tt31170389/"
-        },
-        "letterboxd": {
-          "value": 3.1,
-          "url": "https://letterboxd.com/film/evil-dead-burn/"
-        },
-        "tomatoes": {
-          "value": 74,
-          "url": "https://www.rottentomatoes.com/m/evil_dead_burn"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 244
-    },
     {
       "id": "EDI20251106-2026-08-15T14:50:00-Kinosal",
       "title": "Paw Patrol: Dinofilmen",
@@ -18556,7 +18323,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18826,7 +18593,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19144,7 +18911,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19680,7 +19447,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19930,7 +19697,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93884/purchase?kanal=dxf",
       "eventId": "93884",
       "promoterId": "202",
-      "sold": 24,
+      "sold": 33,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19941,7 +19708,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 86
+      "available": 77
     },
     {
       "id": "EDI20260849-2026-12-12T15:45:00-Kinosal",
@@ -19970,7 +19737,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93890/purchase?kanal=dxf",
       "eventId": "93890",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 15,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19979,13 +19746,13 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 104
+      "available": 95
     },
     {
       "id": "EDI20251703-2026-12-12T18:00:00-Kinosal",
@@ -20011,7 +19778,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93888/purchase?kanal=dxf",
       "eventId": "93888",
       "promoterId": "202",
-      "sold": 9,
+      "sold": 19,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20022,7 +19789,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 101
+      "available": 91
     },
     {
       "id": "EDI20261399-2026-12-12T20:30:00-Kinosal",
@@ -20264,7 +20031,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20274,7 +20041,7 @@
         }
       },
       "reserved": 0,
-      "capacity": 256,
+      "capacity": 258,
       "available": 245
     },
     {
@@ -20353,7 +20120,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20462,12 +20229,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 28,
+      "sold": 34,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 3,
       "capacity": 110,
-      "available": 79
+      "available": 73
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -20616,12 +20383,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 43,
+      "sold": 49,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 109,
-      "available": 66
+      "capacity": 110,
+      "available": 61
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -20649,7 +20416,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93228/purchase?kanal=dxf",
       "eventId": "93228",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
@@ -20658,8 +20425,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 242
+      "capacity": 243,
+      "available": 236
     },
     {
       "id": "BVI20200545-2026-12-18T17:00:00-Kinosal",
@@ -20881,7 +20648,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21167,7 +20934,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.19,
+          "value": 3.18,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -21316,12 +21083,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 13,
+      "sold": 22,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 105,
-      "available": 92
+      "capacity": 106,
+      "available": 84
     }
   ]
 }
