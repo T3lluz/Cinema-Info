@@ -15,11 +15,16 @@
  * plain static copy) and on the tailnet, every page is open.
  */
 
+import { slideTo, hapticTick } from "./ui.js?v=dev";
+
 export const PAGES = ["kino", "kulturhus"];
 export const PAGE_NAMES = { kino: "Buen Kino", kulturhus: "Buen Kulturhus" };
 
 const ALL = { pages: [...PAGES], requestedPages: [] };
 const STORE_KEY = "buenInfoPageAccess";
+const VENUE_NAV_KEY = "buenVenueNav";
+const KULTURHUS_VISITED_KEY = "buenKulturhusVisited";
+const VENUE_NAV_TTL_MS = 3500;
 
 function accessUrl() {
   const bridge = globalThis.CINEMA_INFO_BRIDGE?.access;
@@ -431,10 +436,47 @@ export function pageAskBusy() {
   return askBusy;
 }
 
+let venueArrivedFrom = "";
+
+/** True when this page load just arrived via the liquid venue switcher. */
+export function arrivedFromVenueSwitch() {
+  return Boolean(venueArrivedFrom);
+}
+
+/** Place the liquid pill indicator under the active venue button. */
+function placeVenueIndicator({ instant = false, targetBtn = null } = {}) {
+  const nav = trigger();
+  const ind = nav?.querySelector(":scope > .vs-ind");
+  const btn = targetBtn || nav?.querySelector('.vs-btn[aria-current="page"]');
+  if (!ind || !btn || !btn.offsetWidth) return;
+  slideTo(ind, { x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight }, { axis: "x", instant });
+  ind.classList.add("is-placed");
+}
+
+function showKulturhusNewDot(nav, access) {
+  const btn = nav?.querySelector('.vs-btn[data-page="kulturhus"]');
+  if (!btn) return;
+  btn.querySelector(".vs-new")?.remove();
+  if (currentPage() === "kulturhus") {
+    try { localStorage.setItem(KULTURHUS_VISITED_KEY, "1"); } catch { /* ignore */ }
+    return;
+  }
+  const state = pageState(access, "kulturhus");
+  if (state !== "open") return;
+  let visited = false;
+  try { visited = localStorage.getItem(KULTURHUS_VISITED_KEY) === "1"; } catch { /* ignore */ }
+  if (visited) return;
+  const tag = document.createElement("span");
+  tag.className = "vs-new";
+  tag.textContent = lang() === "en" ? "NEW" : "NY";
+  tag.setAttribute("aria-hidden", "true");
+  btn.append(tag);
+}
+
 /**
  * Hydrate the 1-click venue switcher in #pages. Pages this account opens
- * stay direct links; a locked page shows a lock/clock badge and opens the
- * access popover so the user can ask Fredde for it.
+ * stay direct links with a liquid slide transition; a locked page shows a
+ * lock/clock badge and opens the access popover so the user can ask Fredde.
  */
 function paintSwitch(access) {
   const nav = trigger();
@@ -458,12 +500,94 @@ function paintSwitch(access) {
       btn.removeAttribute("aria-haspopup");
     }
   }
+  showKulturhusNewDot(nav, access);
+  requestAnimationFrame(() => placeVenueIndicator({ instant: true }));
+}
+
+function consumeArrival(nav) {
+  const cur = currentPage();
+  if (cur === "kulturhus") {
+    try { localStorage.setItem(KULTURHUS_VISITED_KEY, "1"); } catch { /* ignore */ }
+  }
+  let navState = null;
+  try {
+    navState = JSON.parse(sessionStorage.getItem(VENUE_NAV_KEY) || "null");
+    sessionStorage.removeItem(VENUE_NAV_KEY);
+  } catch { /* ignore */ }
+  const fresh = navState && navState.to === cur && navState.from !== cur && Date.now() - navState.at < VENUE_NAV_TTL_MS;
+  const fromBtn = fresh ? nav.querySelector(`.vs-btn[data-page="${navState.from}"]`) : null;
+  const toBtn = nav.querySelector(`.vs-btn[data-page="${cur}"]`);
+
+  if (fresh && fromBtn && toBtn && !reducedMotion()) {
+    venueArrivedFrom = navState.from;
+    const dir = PAGES.indexOf(cur) > PAGES.indexOf(navState.from) ? "forward" : "back";
+    document.documentElement.dataset.venueEnter = dir;
+    // Start pill on the previous icon and spring-slide onto the active icon.
+    placeVenueIndicator({ instant: true, targetBtn: fromBtn });
+    requestAnimationFrame(() => {
+      placeVenueIndicator({ instant: false, targetBtn: toBtn });
+      toBtn.classList.add("is-pop");
+      setTimeout(() => toBtn.classList.remove("is-pop"), 560);
+    });
+    setTimeout(() => {
+      delete document.documentElement.dataset.venueEnter;
+    }, 460);
+  } else {
+    delete document.documentElement.dataset.venueEnter;
+    placeVenueIndicator({ instant: true });
+  }
+}
+
+let navigating = false;
+
+function navigateWithSlide(nav, btn) {
+  if (navigating) return;
+  const cur = currentPage();
+  const target = btn.dataset.page;
+  const href = btn.href;
+  const dir = PAGES.indexOf(target) > PAGES.indexOf(cur) ? "forward" : "back";
+  try {
+    sessionStorage.setItem(VENUE_NAV_KEY, JSON.stringify({ from: cur, to: target, at: Date.now() }));
+    if (target === "kulturhus") localStorage.setItem(KULTURHUS_VISITED_KEY, "1");
+  } catch { /* ignore */ }
+
+  if (reducedMotion()) {
+    location.href = href;
+    return;
+  }
+
+  navigating = true;
+  hapticTick("medium");
+  for (const b of nav.querySelectorAll(".vs-btn[data-page]")) {
+    const active = b === btn;
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  }
+  btn.classList.add("is-pop");
+  placeVenueIndicator({ instant: false, targetBtn: btn });
+  document.documentElement.dataset.venueLeave = dir;
+
+  // Give the liquid pill & directional exit a crisp beat to launch before navigation.
+  setTimeout(() => {
+    location.href = href;
+  }, 165);
 }
 
 export function initPageSwitch() {
   const nav = trigger();
   if (!nav || nav.dataset.switchReady) return;
   nav.dataset.switchReady = "1";
+
+  if (!nav.querySelector(":scope > .vs-ind")) {
+    const ind = document.createElement("span");
+    ind.className = "vs-ind";
+    ind.setAttribute("data-js-style", "");
+    ind.setAttribute("aria-hidden", "true");
+    nav.prepend(ind);
+  }
+
+  consumeArrival(nav);
+
   nav.addEventListener("click", (e) => {
     const btn = e.target.closest(".vs-btn[data-page]");
     if (!btn) return;
@@ -476,9 +600,21 @@ export function initPageSwitch() {
     if (state === "ask" || state === "asked") {
       e.preventDefault();
       openPageAccess(e);
+      return;
     }
-    // state === "open": let the <a> navigate in one click.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateWithSlide(nav, btn);
   });
+
+  // Restore clean state if the user comes back via bfcache.
+  addEventListener("pageshow", () => {
+    navigating = false;
+    delete document.documentElement.dataset.venueLeave;
+    placeVenueIndicator({ instant: true });
+  });
+  addEventListener("resize", () => placeVenueIndicator({ instant: true }));
+  document.fonts?.ready?.then(() => placeVenueIndicator({ instant: true }));
   document.addEventListener("page-access-changed", (e) => {
     if (e.detail) paintSwitch(e.detail);
   });

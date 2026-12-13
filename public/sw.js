@@ -46,6 +46,7 @@ const PRECACHE = [
   "./js/feedback.js?v=dev",
   "./js/account.js?v=dev",
   "./js/page-access.js?v=dev",
+  "./js/releases.js?v=dev",
   "./assets/favicon.svg",
   "./assets/apple-touch-icon.png",
   "./assets/icons/icon-192.png",

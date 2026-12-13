@@ -468,7 +468,10 @@ export function viewHead(title, sub = "", aside = "") {
  * A short message near the bottom of the screen. `action` adds a button;
  * `sticky` keeps it until tapped. Same `id` replaces an earlier toast.
  */
-export function toast(text, { action = "", onAction = null, timeout = 2800, sticky = false, id = "", kind = "" } = {}) {
+export function toast(
+  text,
+  { action = "", onAction = null, timeout = 2800, sticky = false, id = "", kind = "", dismissible = false } = {}
+) {
   const host = els.toasts;
   if (!host) return;
   if (id) host.querySelector(`[data-toast="${CSS.escape(id)}"]`)?.remove();
@@ -479,7 +482,12 @@ export function toast(text, { action = "", onAction = null, timeout = 2800, stic
   const label = document.createElement("span");
   label.textContent = text;
   el.append(label);
+  let closed = false;
+  let timer = 0;
   const close = () => {
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
     el.classList.add("is-leaving");
     setTimeout(() => el.remove(), 260);
   };
@@ -494,8 +502,17 @@ export function toast(text, { action = "", onAction = null, timeout = 2800, stic
     });
     el.append(btn);
   }
+  if (dismissible) {
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "toast-close";
+    x.setAttribute("aria-label", t("sheetClose"));
+    x.innerHTML = icon("close", "icon icon-xs");
+    x.addEventListener("click", close);
+    el.append(x);
+  }
   host.append(el);
-  if (!sticky) setTimeout(close, timeout);
+  if (!sticky) timer = setTimeout(close, timeout);
   return close;
 }
 
@@ -553,7 +570,10 @@ const HAPTICS = [
       ".pm-item",
       ".ku-file-main",
       ".ku-plan-group",
+      ".ku-slot",
+      ".ku-card-head",
       ".cs-file-main",
+      ".cs-date-chip",
       ".fp-btn",
       ".rank-row",
       ".record",

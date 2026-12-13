@@ -16,11 +16,13 @@ import {
   t,
   icon,
   locale,
+  formatPct,
+  weekdayShort,
   escapeHtml as esc,
   reducedMotion,
 } from "./core.js?v=dev";
-import { paint, forgetPaint } from "./ui.js?v=dev";
-import { osloDay, extractSchedule } from "./culture-program.js?v=dev";
+import { paint, forgetPaint, SEG_IND, syncSegs, hapticTick } from "./ui.js?v=dev";
+import { osloDay, extractSchedule, siblingShowsOnDay, otherShowDates } from "./culture-program.js?v=dev";
 import { renderSeatChart, loadSeatChart } from "./seats.js?v=dev";
 import { openFilePreview, fileUrls } from "./file-preview.js?v=dev";
 import { fileExt, isBrowserThumbImage, formatBytes } from "./file-formats.js?v=dev";
@@ -35,6 +37,7 @@ let root = null;
 let panel = null;
 let body = null;
 let onBackCb = () => {};
+let onSelectShowCb = null;
 let current = null;
 let currentMode = "";
 let opener = null;
@@ -54,15 +57,23 @@ const cap = str => (str ? str[0].toUpperCase() + str.slice(1) : "");
 const num = n => (n == null ? "" : new Intl.NumberFormat(locale()).format(n));
 
 function dateText(date) {
-  if (!date) return say("Dato kommer", "Date to come");
+  if (!date) return say("Dato kommer", "Date TBA");
   const label = cap(
     new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long" }).format(
       new Date(date + "T12:00")
     )
   );
   const today = osloDay();
-  if (date === today) return say("I dag, ", "Today, ") + label.toLowerCase();
+  if (date === today) {
+    return S.lang === "en" ? `Today, ${label}` : `I dag, ${label.toLowerCase()}`;
+  }
   return date.slice(0, 4) === today.slice(0, 4) ? label : label + " " + date.slice(0, 4);
+}
+
+function shortDateChip(date) {
+  if (!date) return "?";
+  const [, m, d] = date.split("-").map(Number);
+  return `${weekdayShort(date)} ${d}.${m}`;
 }
 
 function endDayOf(s) {
@@ -73,13 +84,18 @@ function endDayOf(s) {
 function times(s) {
   const endDay = endDayOf(s);
   const end = s.endTime && ((endDay && endDay !== s.date ? dateText(endDay) + " " : "") + s.endTime);
-  return [s.time || say("Tid kommer", "Time to come"), end].filter(Boolean).join(" – ");
+  return [s.time || say("Tid kommer", "Time TBA"), end].filter(Boolean).join("–");
 }
 
 function onNow(s, now = Date.now()) {
   const start = s.start instanceof Date ? +s.start : Date.parse(s.start);
   const end = s.end instanceof Date ? +s.end : Date.parse(s.end);
   return Boolean(s.time) && start <= now && end > now;
+}
+
+function isFinished(s, now = Date.now()) {
+  const end = s.end instanceof Date ? +s.end : s.end ? Date.parse(s.end) : NaN;
+  return Boolean(s.time) && Number.isFinite(end) && end <= now;
 }
 
 export function hasSeatMap(s) {
@@ -93,6 +109,7 @@ function hero(s) {
   const chips = [
     s.draft ? `<span class="cs-chip is-draft">${say("Utkast", "Draft")}</span>` : "",
     onNow(s) ? `<span class="cs-chip is-live"><i aria-hidden="true"></i>${say("Pågår", "Live")}</span>` : "",
+    !onNow(s) && isFinished(s) ? `<span class="cs-chip is-done">${say("Ferdig", "Done")}</span>` : "",
   ].join("");
   const place = [s.hall, s.categories?.join(", ") || s.kind].filter(Boolean).join(" · ");
   return `<header class="cs-hero${image ? "" : " no-image"}">
@@ -101,10 +118,47 @@ function hero(s) {
       ${chips ? `<div class="cs-chips">${chips}</div>` : ""}
       <p class="cs-when">${icon("clock", "icon icon-sm")}<span>${esc(dateText(s.date))} · ${esc(times(s))}</span></p>
       <h2 class="cs-title" id="cultureSheetTitle">${esc(s.title)}</h2>
-      ${place ? `<p class="cs-place">${icon("pin","icon icon-sm")}<span>${esc(place)}</span></p>` : ""}
+      ${place ? `<p class="cs-place">${icon("pin", "icon icon-sm")}<span>${esc(place)}</span></p>` : ""}
     </div>
   </header>
   ${s.draft ? `<p class="cs-draft">${say("Utkast i DX. Ikke bekreftet.", "Draft in DX. Unconfirmed.")}</p>` : ""}`;
+}
+
+/** Switch between multiple performances of the same production on the same day. */
+function showtimeSwitcher(s) {
+  const siblings = siblingShowsOnDay(s, S.state?.shows);
+  if (siblings.length < 2) return "";
+  const buttons = siblings.map(sh => {
+    const active = String(sh.key) === String(s.key);
+    const live = onNow(sh);
+    const sub = sh.sold != null
+      ? `${num(sh.sold)}${sh.capacity ? `/${num(sh.capacity)}` : ""}`
+      : sh.free ? say("Gratis", "Free") : "";
+    return `<button type="button" class="seg-btn cs-sw-btn${live ? " is-live" : ""}" role="tab" aria-selected="${active}" data-cs-pick="${esc(sh.key)}">
+      <span class="cs-sw-time">${live ? `<i class="cs-sw-dot" aria-hidden="true"></i>` : ""}${esc(sh.time || say("Tid kommer", "TBA"))}</span>
+      ${sub ? `<span class="cs-sw-sub">${esc(sub)}</span>` : ""}
+    </button>`;
+  }).join("");
+  return `<div class="cs-switch-bar">
+    <span class="cs-switch-label">${say("Forestillinger denne dagen", "Showings this day")}</span>
+    <div class="seg cs-show-switch" role="tablist" aria-label="${esc(say("Velg forestilling", "Choose showing"))}">${SEG_IND}${buttons}</div>
+  </div>`;
+}
+
+/** Jump to other dates where the same production plays. */
+function otherDatesBar(s) {
+  const others = otherShowDates(s, S.state?.shows);
+  if (!others.length) return "";
+  const chips = others.map(({ date, shows, primary }) => {
+    const count = shows.length > 1 ? ` · ${shows.length}×` : shows[0]?.time ? ` · ${shows[0].time}` : "";
+    return `<button type="button" class="cs-date-chip" data-cs-pick="${esc(primary.key)}">
+      <span>${esc(shortDateChip(date))}</span><small>${esc(count)}</small>
+    </button>`;
+  }).join("");
+  return `<section class="cs-section cs-other-dates">
+    <h3 class="cs-eyebrow">${icon("calendarRange", "icon icon-sm")}${say("Flere datoer", "Other dates")}</h3>
+    <div class="cs-date-list">${chips}</div>
+  </section>`;
 }
 
 /** Sold, held, free and inside, with a bar that splits sold into inside. */
@@ -123,7 +177,7 @@ export function salesHtml(s) {
   return `<div class="cs-sold">
       <strong class="cs-sold-n">${num(s.sold)}</strong>
       <span class="cs-sold-of">${capacity ? say("av ", "of ") + num(capacity) + " " : ""}${say("solgt", "sold")}</span>
-      ${capacity ? `<span class="cs-sold-pct">${Math.round(pct(s.sold))} %</span>` : ""}
+      ${capacity ? `<span class="cs-sold-pct">${formatPct(pct(s.sold))}</span>` : ""}
     </div>
     ${capacity ? `<div class="cs-bar" role="img" aria-label="${esc(say(`${s.sold} av ${capacity} solgt`, `${s.sold} of ${capacity} sold`))}">
       <i class="is-in" style="width:${pct(inside)}%"></i><i class="is-sold" style="width:${pct(s.sold - inside)}%"></i><i class="is-held" style="width:${pct(s.reserved)}%"></i>
@@ -358,13 +412,13 @@ export function cultureSheetHtml(s) {
   const facts = visitorFacts(s);
   const tickets = sales || hasSeatMap(s);
   const heading = tickets ? say("Billetter og innslipp", "Tickets and admission") : say("Praktisk info", "Visitor information");
-  return `${hero(s)}${shortcuts(s)}
+  return `${hero(s)}${showtimeSwitcher(s)}${shortcuts(s)}
     ${facts || tickets ? `<section class="cs-section cs-tickets">
       <h3 class="cs-eyebrow">${icon(tickets ? "ticket" : "info", "icon icon-sm")}${heading}</h3>
       <div class="cs-card">${facts}
         ${sales ? `<div id="cultureSheetSales">${sales}</div>` : ""}
       </div>${seatFold(s)}</section>` : ""}
-    ${staff(s)}${about(s)}${gallery(s)}${links(s)}`;
+    ${staff(s)}${about(s)}${otherDatesBar(s)}${gallery(s)}${links(s)}`;
 }
 
 /* —— Seat chart ———————————————————————————————————————————————————— */
@@ -424,25 +478,37 @@ export function showCultureSheet(show, { preserve = false, mode = currentMode } 
   // Chosen again while sliding out: stop the slide from emptying it.
   if (!wasOpen) clearTimeout(closeTimer);
   const same = wasOpen && current?.key === show.key;
-  const scroll = same && preserve ? body.scrollTop : 0;
+  const sameDaySibling =
+    wasOpen &&
+    !same &&
+    current &&
+    siblingShowsOnDay(current, S.state?.shows).some(sh => String(sh.key) === String(show.key));
+  const scroll = (same || sameDaySibling) && preserve ? body.scrollTop : sameDaySibling ? body.scrollTop : 0;
   current = show;
   currentMode = mode || "";
   if (hasSeatMap(show)) seatState.open.add(show.id);
   labels();
-  if (!same) {
+  if (!same && !sameDaySibling) {
     forgetPaint(body);
     body.replaceChildren();
   }
-  paint(body, cultureSheetHtml(show), {animate:false});
+  paint(body, cultureSheetHtml(show), { animate: false });
   body.scrollTop = scroll;
+  requestAnimationFrame(() => syncSegs(body));
   if (!wasOpen) {
     if (!(opener && root.classList.contains("is-leaving"))) {
       opener = document.activeElement instanceof HTMLElement && !root.contains(document.activeElement)
         ? document.activeElement : null;
     }
     const token = show;
-    heroReady().then(() => { if (current === token) { reveal(); updateChart(); } });
-  } else if (!same) {
+    heroReady().then(() => {
+      if (current === token) {
+        reveal();
+        requestAnimationFrame(() => syncSegs(body));
+        updateChart();
+      }
+    });
+  } else if (!same && !sameDaySibling) {
     panel.focus({ preventScroll: true });
   }
   if (wasOpen) updateChart();
@@ -530,9 +596,10 @@ function focusables() {
     .filter(el => !el.closest("[hidden]") && !el.closest("details:not([open]) > .cs-fold-body") && el.getClientRects().length);
 }
 
-export function setupCultureSheet(onBack) {
+export function setupCultureSheet(onBack, onSelectShow) {
   if (root) return;
   onBackCb = typeof onBack === "function" ? onBack : () => {};
+  onSelectShowCb = typeof onSelectShow === "function" ? onSelectShow : null;
   root = document.createElement("div");
   root.id = "cultureSheet";
   root.className = "sheet culture-sheet";
@@ -550,6 +617,17 @@ export function setupCultureSheet(onBack) {
 
   root.addEventListener("click", e => {
     if (e.target.closest("[data-cs-close]") && isCultureSheetOpen()) onBackCb();
+    const pick = e.target.closest("[data-cs-pick]");
+    if (pick && S.state?.shows) {
+      const targetKey = pick.dataset.csPick;
+      const next = S.state.shows.find(s => String(s.key) === String(targetKey));
+      if (next && String(next.key) !== String(current?.key)) {
+        hapticTick("light");
+        if (onSelectShowCb) onSelectShowCb(next);
+        else showCultureSheet(next, { preserve: false, mode: currentMode });
+      }
+      return;
+    }
     const fileBtn = e.target.closest("[data-cs-file]");
     if (fileBtn && current?.files) {
       const idx = Number(fileBtn.dataset.csFile);

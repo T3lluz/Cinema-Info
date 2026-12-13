@@ -468,3 +468,259 @@ export function daySpans(shows, day) {
     return [{show, from, to, start, end, schedule}];
   });
 }
+
+/* —— Combining same-day performances of the same production ———————— */
+
+export function normRoomName(show) {
+  return (show?.hall || show?.layout || "")
+    .replace(/^Storsal\b.*/i, "Storsalen")
+    .replace(/^Klubbscene.*/i, "Klubbscenen")
+    .trim();
+}
+
+function normTitle(title) {
+  return String(title || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("nb");
+}
+
+/** Stable identity for a production across multiple performances. */
+export function productionKey(show) {
+  if (!show) return "";
+  if (show.slug) return "slug:" + String(show.slug).trim().toLowerCase();
+  const title = normTitle(show.title);
+  if (show.orderId) return `order:${show.orderId}:${title}`;
+  return `title:${title}|${normRoomName(show).toLocaleLowerCase("nb")}`;
+}
+
+/** Deduplicate attachments across multiple showings of one production. */
+export function dedupeFiles(shows) {
+  const out = [];
+  const seen = new Set();
+  for (const show of shows) {
+    for (let i = 0; i < (show.files || []).length; i++) {
+      const file = show.files[i];
+      if (!file) continue;
+      // DX order attachments share the same trailing file id across events (e.g. "92880/42" vs "92881/42").
+      const fileId = typeof file.key === "string" ? file.key.split("/").pop() : "";
+      const sig = fileId
+        ? `dx:${fileId}`
+        : file.url
+          ? `url:${file.url}`
+          : `name:${String(file.name || "").trim().toLocaleLowerCase("nb")}|${file.size ?? ""}`;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      out.push({ file, show, showKey: String(show.key), fileIdx: i });
+    }
+  }
+  return out;
+}
+
+/** Merge and deduplicate extracted kjøreplan rows across sibling showings. */
+export function mergeSchedules(shows, day = null) {
+  const out = [];
+  const seen = new Set();
+  for (const show of shows) {
+    if (day && show.date !== day) continue;
+    const list = show.schedule ?? extractSchedule(show);
+    for (const item of list) {
+      const sig = `${item.start}|${item.end ?? ""}|${item.label.toLocaleLowerCase("nb")}`;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      out.push(item);
+    }
+  }
+  return out.sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+}
+
+function dedupeBookings(shows) {
+  const out = [];
+  const seen = new Set();
+  for (const show of shows) {
+    for (const b of show.bookings || []) {
+      const sig = `${b.begin || ""}|${b.end || ""}|${b.text || ""}|${b.amount || 1}`;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      out.push(b);
+    }
+  }
+  return out;
+}
+
+function pickPrimary(shows, now) {
+  const live = shows.find(s => s.time && s.start <= now && s.end && s.end > now);
+  if (live) return live;
+  const upcoming = shows.find(s => !s.end || s.end > now);
+  return upcoming || shows[0];
+}
+
+function sumField(shows, field) {
+  const vals = shows.map(s => s[field]).filter(Number.isFinite);
+  return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+}
+
+/**
+ * Group multiple performances of the same production on the same day into
+ * a single balanced entry so cards, timelines and lists never repeat artwork,
+ * room details, schedules, notes or files twice.
+ */
+export function groupDayShows(shows, now = Date.now()) {
+  const buckets = new Map();
+  for (const show of shows) {
+    const groupId = `${show.date || ""}|${show.mode || ""}|${productionKey(show)}`;
+    let list = buckets.get(groupId);
+    if (!list) {
+      list = [];
+      buckets.set(groupId, list);
+    }
+    list.push(show);
+  }
+  const groups = [];
+  for (const [groupId, list] of buckets) {
+    const sorted = [...list].sort(byTime);
+    const primary = pickPrimary(sorted, now);
+    const sold = sumField(sorted, "sold");
+    const capacity = sumField(sorted, "capacity");
+    const reserved = sumField(sorted, "reserved");
+    const available = sorted.some(s => Number.isFinite(s.available) || (Number.isFinite(s.capacity) && Number.isFinite(s.sold)))
+      ? sorted.reduce((sum, s) => {
+          if (Number.isFinite(s.capacity) && Number.isFinite(s.sold)) {
+            return sum + Math.max(0, s.capacity - s.sold - (Number.isFinite(s.reserved) ? s.reserved : 0));
+          }
+          return sum + (Number.isFinite(s.available) ? s.available : 0);
+        }, 0)
+      : null;
+    const locBegins = sorted.map(s => s.locationBegin).filter(Boolean).sort();
+    const locEnds = sorted.map(s => s.locationEnd).filter(Boolean).sort();
+    groups.push({
+      key: sorted.length === 1 ? String(sorted[0].key) : `grp:${groupId}`,
+      date: primary.date,
+      mode: primary.mode,
+      title: primary.title,
+      primary,
+      shows: sorted,
+      isMulti: sorted.length > 1,
+      sold,
+      capacity,
+      reserved,
+      available,
+      schedule: mergeSchedules(sorted),
+      files: dedupeFiles(sorted),
+      bookings: dedupeBookings(sorted),
+      locationBegin: locBegins[0] || null,
+      locationEnd: locEnds[locEnds.length - 1] || null,
+      hasNote: sorted.some(s => Boolean(s.note || s.orderNote)),
+    });
+  }
+  return groups;
+}
+
+/**
+ * Combined timeline lanes for a day: multiple performances of the same
+ * production sit as separate clickable blocks on one room lane, with one
+ * merged room reservation span and one deduplicated kjøreplan.
+ */
+export function dayTimelineLanes(shows, day, now = Date.now()) {
+  const minute = (date, time) => {
+    if (!date || !time) return null;
+    if (date !== day) return date < day ? 0 : 1440;
+    return +time.slice(0, 2) * 60 + +time.slice(3, 5);
+  };
+  const roomTime = iso => minute(iso?.slice(0, 10), iso?.slice(11, 16));
+  const groups = groupDayShows(shows, now);
+  const lanes = [];
+  for (const group of groups) {
+    const blocks = [];
+    for (const show of group.shows) {
+      const start = minute(show.date, show.time);
+      if (start == null) continue;
+      const end = minute(show.endDate || show.date, show.endTime);
+      blocks.push({ show, start, end: end ?? start });
+    }
+    if (!blocks.length) continue;
+    const schedule = mergeSchedules(group.shows, day);
+    const planStart = schedule.length ? Math.min(...schedule.map(i => i.start)) : null;
+    const planEnd = schedule.length ? Math.max(...schedule.map(i => i.end ?? i.start)) : null;
+    const blockStart = Math.min(...blocks.map(b => b.start));
+    const blockEnd = Math.max(...blocks.map(b => b.end));
+    const roomFrom = roomTime(group.locationBegin);
+    const roomTo = roomTime(group.locationEnd);
+    const from = Math.min(roomFrom ?? blockStart, planStart ?? blockStart, blockStart);
+    const to = Math.max(roomTo ?? 0, planEnd ?? 0, blockEnd);
+    lanes.push({
+      group,
+      show: group.primary,
+      blocks,
+      from,
+      to,
+      start: blockStart,
+      end: blockEnd,
+      schedule,
+    });
+  }
+  return lanes;
+}
+
+/** All performances of the same production on the same day as `show`. */
+export function siblingShowsOnDay(show, allShows) {
+  if (!show || !Array.isArray(allShows)) return show ? [show] : [];
+  const pk = productionKey(show);
+  const list = allShows.filter(
+    s => s.date === show.date && s.mode === show.mode && productionKey(s) === pk
+  );
+  return list.length ? list.sort(byTime) : [show];
+}
+
+/** Other dates (one representative showing per date) for the same production. */
+export function otherShowDates(show, allShows) {
+  if (!show || !Array.isArray(allShows)) return [];
+  const pk = productionKey(show);
+  const byDate = new Map();
+  for (const s of allShows) {
+    if (!s.date || s.date === show.date || s.mode !== show.mode) continue;
+    if (productionKey(s) !== pk) continue;
+    let bucket = byDate.get(s.date);
+    if (!bucket) {
+      bucket = [];
+      byDate.set(s.date, bucket);
+    }
+    bucket.push(s);
+  }
+  return [...byDate.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, list]) => {
+      const sorted = list.sort(byTime);
+      return { date, shows: sorted, primary: sorted[0] };
+    });
+}
+
+/**
+ * Group shows with files by production (preferring orderId, then slug/title)
+ * so order-level attachments shared by multiple performances appear once.
+ */
+export function groupFileShows(shows) {
+  const buckets = new Map();
+  for (const show of shows) {
+    if (!show.files?.length) continue;
+    const key = show.orderId
+      ? `order:${show.orderId}`
+      : productionKey(show);
+    let list = buckets.get(key);
+    if (!list) {
+      list = [];
+      buckets.set(key, list);
+    }
+    list.push(show);
+  }
+  const groups = [];
+  for (const [key, list] of buckets) {
+    const sorted = [...list].sort(byTime);
+    const files = dedupeFiles(sorted);
+    if (!files.length) continue;
+    groups.push({
+      key,
+      primary: sorted[0],
+      shows: sorted,
+      files,
+    });
+  }
+  return groups;
+}

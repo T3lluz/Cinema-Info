@@ -36,6 +36,12 @@ import {
   pageHref,
   pageState,
 } from "./page-access.js?v=dev";
+import {
+  openReleaseNotes,
+  openReinstallGuide,
+  hasUnreadRelease,
+  needsShortcutReinstall,
+} from "./releases.js?v=dev";
 
 /** The site root (where Kino lives), from js/settings.js. */
 const SITE_ROOT = new URL("../", import.meta.url);
@@ -53,11 +59,11 @@ let updateBusy = false;
 /** What getPageAccess() last said: the pages this account opens and has asked for. */
 let pageAccess = null;
 
-function row(iconName, title, hint, control, { stack = false, attrs = "" } = {}) {
+function row(iconName, title, hint, control, { stack = false, attrs = "", badge = "" } = {}) {
   return `<div class="row${stack ? " is-stack" : ""}" ${attrs}>
     <span class="row-icon">${icon(iconName)}</span>
     <span class="row-text">
-      <span class="row-title">${escapeHtml(title)}</span>
+      <span class="row-title">${escapeHtml(title)}${badge ? `<span class="row-new">${escapeHtml(badge)}</span>` : ""}</span>
       ${hint ? `<span class="row-hint">${escapeHtml(hint)}</span>` : ""}
     </span>
     ${control ? `<span class="row-control">${control}</span>` : ""}
@@ -319,6 +325,20 @@ export function renderSettings() {
           <div class="card list">
             ${installRow}
             ${row(
+              "sparkle",
+              t("whatsNewRow"),
+              t("whatsNewHint"),
+              `<button type="button" class="btn btn-sm" data-action="whats-new">${escapeHtml(t("whatsNewOpen"))}</button>`,
+              { attrs: 'data-row-action="whats-new"', badge: hasUnreadRelease() ? t("newBadge") : "" }
+            )}
+            ${row(
+              "download",
+              t("reinstallRow"),
+              t(needsShortcutReinstall() ? "reinstallHintNeeded" : "reinstallHint"),
+              `<button type="button" class="btn btn-sm${needsShortcutReinstall() ? " btn-primary" : ""}" data-action="reinstall-guide">${escapeHtml(t("reinstallOpen"))}</button>`,
+              { attrs: 'data-row-action="reinstall-guide"', badge: needsShortcutReinstall() ? t("newBadge") : "" }
+            )}
+            ${row(
               "info",
               t("version"),
               APP_VERSION_LABEL,
@@ -328,7 +348,7 @@ export function renderSettings() {
             )}
             ${row("day", t("programUpdated"), programFetched())}
           </div>
-          ${kino ? `<p class="group-foot hide-touch">${escapeHtml(t("shortcutsHint"))}</p>` : ""}
+          <p class="group-foot hide-touch">${escapeHtml(t("shortcutsHint"))}</p>
         </section>
       </div>
     </div>`
@@ -430,6 +450,12 @@ export function setupSettings() {
     } else if (action === "feedback") {
       hapticTick("medium");
       openFeedback();
+    } else if (action === "whats-new") {
+      hapticTick("medium");
+      openReleaseNotes();
+    } else if (action === "reinstall-guide") {
+      hapticTick("medium");
+      openReinstallGuide();
     } else if (action === "dx-test" && !isKulturhus()) runDxTest();
     else if (action === "dx-refresh" && !isKulturhus()) {
       dxBusy = "refresh";

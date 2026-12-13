@@ -11,10 +11,13 @@ import {
 import { buildDayStrip, setSelectedDay, moveDayIndicator, centerSelectedChip } from "./day-strip.js?v=dev";
 import { armRipple, playRipple } from "./ripple.js?v=dev";
 import { setupSeatCharts } from "./seats.js?v=dev";
-import { initPageSwitch, pageAccessIsOpen } from "./page-access.js?v=dev";
+import { initPageSwitch, pageAccessIsOpen, arrivedFromVenueSwitch } from "./page-access.js?v=dev";
+import { captureBootNoticeState, initReleases } from "./releases.js?v=dev";
 import { renderSettings, setupSettings } from "./settings.js?v=dev";
 import { program, calendarDays, osloDay } from "./culture-program.js?v=dev";
-import { say, renderDay, localizeViews, renderCollection, setupCollections, updateFilters } from "./culture-views.js?v=dev";
+import {
+  say, renderDay, dayIsDone, localizeViews, renderCollection, setupCollections, updateFilters,
+} from "./culture-views.js?v=dev";
 import {
   setupCultureSheet, showCultureSheet, closeCultureSheet, isCultureSheetOpen, refreshCultureSheetSeats,
 } from "./culture-sheet.js?v=dev";
@@ -36,13 +39,22 @@ function setTab(tab, options) {
   activateTab(tab, options, () => selectDay(osloDay()));
 }
 
+function markDoneDays() {
+  if (!days || !els.dayTabs) return;
+  const now = Date.now();
+  for (const chip of els.dayTabs.querySelectorAll(".day-chip")) {
+    chip.classList.toggle("is-done", dayIsDone(days.get(chip.dataset.day), now));
+  }
+}
+
 function updateStrip() {
-  const counts = new Map([...days].map(([date,shows]) => [date,shows.length]));
+  const counts = new Map([...days].map(([date, shows]) => [date, shows.length]));
   const signature = S.lang + JSON.stringify([...counts]);
   if (signature !== lastStrip) {
     lastStrip = signature;
     buildDayStrip([...days.keys()], counts, osloDay());
   }
+  markDoneDays();
 }
 
 function selectDay(day) {
@@ -75,7 +87,11 @@ function setupDays() {
   }, {passive:false});
   let start;
   els.pager.addEventListener("touchstart", e => {
-    start = e.touches.length === 1 ? e.touches[0] : null;
+    if (e.touches.length !== 1 || e.target.closest?.(".ku-track, .day-strip, .sheet, input, select")) {
+      start = null;
+      return;
+    }
+    start = e.touches[0];
   }, {passive:true});
   els.pager.addEventListener("touchend", e => {
     if (!start || e.touches.length) return;
@@ -88,7 +104,13 @@ function setupDays() {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isCultureSheetOpen() ||
         pageAccessIsOpen() || document.querySelector("dialog[open]") || e.target.closest("input,select,textarea")) return;
     if (/^[1-4]$/.test(e.key)) setTab(tabs[+e.key - 1]);
-    else if (e.key === "/") {
+    else if (e.key === "t" || e.key === "T") {
+      if (S.activeTab !== "day") setTab("day");
+      selectDay(osloDay());
+    } else if (e.key === "r" || e.key === "R") {
+      playRipple();
+      refresh();
+    } else if (e.key === "/") {
       e.preventDefault();
       if (!["program","files"].includes(S.activeTab)) setTab("program");
       $(S.activeTab === "program" ? "query" : "fileQuery").focus();
@@ -114,13 +136,19 @@ function syncSheet(preserve = false) {
 }
 
 function setupDetails() {
-  setupCultureSheet(() => {
-    if (history.state?.event) history.back();
-    else {
-      history.replaceState(null, "", location.pathname + location.search);
-      closeCultureSheet();
+  setupCultureSheet(
+    () => {
+      if (history.state?.event) history.back();
+      else {
+        history.replaceState(null, "", location.pathname + location.search);
+        closeCultureSheet();
+      }
+    },
+    (next) => {
+      history.replaceState({ event: next.key }, "", "#" + encodeURIComponent(next.key));
+      showCultureSheet(next, { preserve: false, mode: S.activeTab });
     }
-  });
+  );
   window.addEventListener("popstate", () => syncSheet());
   els.app.addEventListener("click", e => {
     const button = e.target.closest("[data-event]");
@@ -132,7 +160,11 @@ function setupDetails() {
     if (next) selectDay(next.dataset.next);
   });
   els.app.addEventListener("error", e => {
-    if (e.target instanceof HTMLImageElement && e.target.closest(".ku-art")) e.target.parentElement.hidden = true;
+    if (e.target instanceof HTMLImageElement && e.target.closest(".ku-art")) {
+      const art = e.target.closest(".ku-art");
+      art.hidden = true;
+      art.closest(".ku-event")?.classList.remove("has-art");
+    }
   }, true);
 }
 
@@ -252,6 +284,7 @@ function setupUpdates() {
 }
 
 function boot() {
+  captureBootNoticeState();
   for (const id of ["app","appbar","statusBtn","statusText","dayDock","dayBar","dayTabs","jumpTodayBtn",
     "pager","dayPage","tabbar","settingsContent","toasts"]) els[id] = $(id);
   els.tabIndicator = document.querySelector(".tab-indicator");
@@ -293,7 +326,14 @@ function boot() {
   setupAppbarShadow();
   setTab(S.activeTab, {initial:true});
   applyWakeLock();
-  armRipple(refresh(), {intro:!location.hash});
+  armRipple(refresh(), {intro:!location.hash && !arrivedFromVenueSwitch()});
+  initReleases();
+  // Lightweight 15s clock tick keeps the now-line, live badges and schedule highlight current.
+  setInterval(() => {
+    if (document.hidden || !S.state) return;
+    markDoneDays();
+    if (S.activeTab === "day") renderDay(days);
+  }, 15000);
   setInterval(() => { if (!document.hidden) refresh(); }, 100000);
   window.addEventListener("offline", () => {
     S.status.kind = "offline";

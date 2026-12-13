@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { program, osloDay, calendarDays, daySpans, extractSchedule } from "../public/js/culture-program.js";
+import {
+  program, osloDay, calendarDays, daySpans, extractSchedule,
+  groupDayShows, dayTimelineLanes, groupFileShows, siblingShowsOnDay, otherShowDates,
+} from "../public/js/culture-program.js";
 
 const listing = {id: "1", title: "Concert", image: "poster.jpg", sold: 20, date: "2026-12-30", time: "16:00"};
 const event = {id: "1", title: "DX", begin: "2026-12-30T16:30:00+01:00", note:"<p>Check lights</p>", sold: 0, capacity: 110, reserved: 6};
@@ -191,4 +194,66 @@ test("extractSchedule filters weekday-scoped multi-day lines and ignores non-tim
     ["20:30", "Rydd"],
     ["21:00", "Ut"],
   ]);
+});
+
+test("groupDayShows combines multiple same-day performances and deduplicates schedule and files", () => {
+  const sharedNote = "14:00 Lydprøve\n15:30 Innslipp\n16:00 Show 1\n18:00 Show 2";
+  const a = {
+    id: "92880", slug: "danseglede", orderId: "6148", title: "Danseglede: La vie en rose",
+    hall: "Storsalen", date: "2026-12-13", time: "16:00", endTime: "17:00",
+    sold: 347, reserved: 0, capacity: 356,
+  };
+  const b = {
+    ...a, id: "92881", time: "18:00", endTime: "19:00", sold: 337, reserved: 6, capacity: 356,
+  };
+  const dxA = {
+    id: "92880", orderId: 6148, title: "Danseglede", begin: "2026-12-13T16:00:00+01:00", end: "2026-12-13T17:00:00+01:00",
+    locationBegin: "2026-12-13T11:00:00+01:00", locationEnd: "2026-12-13T21:00:00+01:00",
+    sold: 347, reserved: 0, capacity: 356, note: sharedNote,
+    files: [{ name: "Rider.pdf", key: "92880/77", size: 12000 }],
+  };
+  const dxB = {
+    ...dxA, id: "92881", begin: "2026-12-13T18:00:00+01:00", end: "2026-12-13T19:00:00+01:00",
+    sold: 337, reserved: 6,
+    files: [{ name: "Rider.pdf", key: "92881/77", size: 12000 }],
+  };
+  const other = {
+    id: "93000", slug: "other-show", title: "Jazzkveld", hall: "Klubbscene",
+    date: "2026-12-13", time: "20:00", endTime: "21:30", sold: 40, capacity: 120,
+  };
+  const shows = program([a, b, other], [dxA, dxB], "2026-12-13");
+  const groups = groupDayShows(shows, Date.parse("2026-12-13T17:15:00+01:00"));
+  assert.equal(groups.length, 2);
+  const dance = groups[0];
+  assert.equal(dance.isMulti, true);
+  assert.equal(dance.shows.length, 2);
+  // At 17:15, 16:00 has finished so primary picks the upcoming 18:00 showing.
+  assert.equal(dance.primary.id, "92881");
+  assert.equal(dance.sold, 684);
+  assert.equal(dance.reserved, 6);
+  assert.equal(dance.capacity, 712);
+  assert.equal(dance.available, 22);
+  assert.equal(dance.files.length, 1);
+  assert.equal(dance.schedule.length, 4);
+
+  // Timeline puts both blocks on ONE lane.
+  const lanes = dayTimelineLanes(shows, "2026-12-13", Date.parse("2026-12-13T17:15:00+01:00"));
+  assert.equal(lanes.length, 2);
+  assert.equal(lanes[0].blocks.length, 2);
+  assert.deepEqual(lanes[0].blocks.map(bl => [bl.start, bl.end]), [[960, 1020], [1080, 1140]]);
+  assert.equal(lanes[0].from, 660);
+  assert.equal(lanes[0].to, 1260);
+  assert.equal(lanes[0].schedule.length, 4);
+
+  // File groups deduplicate order attachments across performances.
+  const fileGroups = groupFileShows(shows);
+  assert.equal(fileGroups.length, 1);
+  assert.equal(fileGroups[0].files.length, 1);
+  assert.equal(fileGroups[0].shows.length, 2);
+
+  // Siblings & other dates.
+  const nextDay = { ...a, id: "92882", date: "2026-12-14", time: "17:00", endTime: "18:00" };
+  const all = program([a, b, nextDay, other], [dxA, dxB], "2026-12-13");
+  assert.equal(siblingShowsOnDay(all[0], all).length, 2);
+  assert.deepEqual(otherShowDates(all[0], all).map(d => d.date), ["2026-12-14"]);
 });

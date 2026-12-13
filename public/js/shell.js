@@ -175,6 +175,9 @@ export function applyLanguage() {
   for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
     el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
   }
+  for (const el of document.querySelectorAll(".vs-new")) {
+    el.textContent = S.lang === "en" ? "NEW" : "NY";
+  }
   renderStatus();
   requestAnimationFrame(() => moveTabIndicator({ instant: true }));
 }

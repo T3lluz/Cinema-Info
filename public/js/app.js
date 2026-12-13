@@ -48,7 +48,8 @@ import {
   activateTab, workerBuild, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
   setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
 } from "./shell.js?v=dev";
-import { initPageSwitch, pageAccessIsOpen } from "./page-access.js?v=dev";
+import { initPageSwitch, pageAccessIsOpen, arrivedFromVenueSwitch } from "./page-access.js?v=dev";
+import { captureBootNoticeState, initReleases } from "./releases.js?v=dev";
 import { setupSeatCharts, refreshOpenSeatCharts } from "./seats.js?v=dev";
 import { pullServerLive } from "./live.js?v=dev";
 import {
@@ -109,6 +110,7 @@ function restoreView() {
 }
 
 function boot() {
+  captureBootNoticeState();
   collectElements();
   const prefs = loadPrefs();
   const fresh = Date.now() - (Number(prefs.selectedDayAt) || 0) < RESUME_MS;
@@ -190,8 +192,8 @@ const firstPainted = new Promise((resolve) => (firstPaint = resolve));
 
 async function start() {
   // The opening ripple, once the first real page is on screen. Not after
-  // an update's reload: that one should not be noticed at all.
-  armRipple(firstPainted, { intro: !resume });
+  // an update's reload or a liquid venue switch.
+  armRipple(firstPainted, { intro: !resume && !arrivedFromVenueSwitch() });
   if (resume) firstPainted.then(() => requestAnimationFrame(restoreView));
   // The Movies tab, built ahead while the app is idle, posters and all.
   firstPainted.then(() => {
@@ -199,6 +201,7 @@ async function start() {
     idle(() => S.activeTab !== "movies" && renderMovies({ background: true }), { timeout: 4000 });
     // And the ripple's WebGL, so the first pull does not stutter making it.
     idle(warmRipple, { timeout: 6000 });
+    initReleases();
   });
   await load({ forceLive: true });
   applyWakeLock();

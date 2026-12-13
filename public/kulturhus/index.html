@@ -9,10 +9,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Buen Info">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Buen Kulturhus. Program, kjøreplan, salkart, notater og filer">
   <meta name="referrer" content="no-referrer">
   <title>Buen Kulturhus | Buen Info</title>
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/styles.css?v=dev">
   <link rel="stylesheet" href="../css/kulturhus.css?v=dev">
@@ -27,6 +30,7 @@
   <link rel="modulepreload" href="../js/culture-sheet.js?v=dev">
   <link rel="modulepreload" href="../js/file-preview.js?v=dev">
   <link rel="modulepreload" href="../js/file-formats.js?v=dev">
+  <link rel="modulepreload" href="../js/releases.js?v=dev">
   <script>
     try {
       const p = JSON.parse(localStorage.getItem("cinemaInfoPrefs") || "{}");
@@ -34,6 +38,10 @@
       if (p.theme === "dark" || (p.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.documentElement.dataset.theme = "dark";
         document.querySelector('meta[name="theme-color"]').content = "#0c0c0e";
+      }
+      const vn = JSON.parse(sessionStorage.getItem("buenVenueNav") || "null");
+      if (vn && vn.to === "kulturhus" && vn.from === "kino" && Date.now() - vn.at < 3500) {
+        document.documentElement.dataset.venueEnter = "forward";
       }
     } catch {}
     if (location.pathname.startsWith("/CinemaInfo/")) {
@@ -52,6 +60,7 @@
           <div class="brand">
             <img class="brand-mark" src="../assets/favicon.svg" alt="Buen Info" width="30" height="30" />
             <nav id="pages" class="venue-switch" aria-label="Buen Kino · Buen Kulturhus">
+              <span class="vs-ind" data-js-style aria-hidden="true"></span>
               <a class="vs-btn" data-page="kino" data-state="open" href="../" title="Buen Kino">
                 <svg class="vs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>
                 <span class="vs-label">Kino</span>
