@@ -21,14 +21,13 @@ import {
   escapeHtml as esc,
   reducedMotion,
 } from "./core.js?v=dev";
-import { paint, forgetPaint, SEG_IND, syncSegs, hapticTick } from "./ui.js?v=dev";
+import { paint, forgetPaint, SEG_IND, syncSegs, hapticTick, imageAvailable } from "./ui.js?v=dev";
 import { osloDay, extractSchedule, siblingShowsOnDay, otherShowDates } from "./culture-program.js?v=dev";
 import { renderSeatChart, loadSeatChart } from "./seats.js?v=dev";
 import { openFilePreview, fileUrls } from "./file-preview.js?v=dev";
 import { fileExt, isBrowserThumbImage, formatBytes } from "./file-formats.js?v=dev";
 
 const OPEN_MS = 480;
-const HERO_WAIT_MS = 160;
 const SEAT_REFRESH_MS = 12000;
 const FLICK = 0.5;
 const COMMIT_FRAC = 0.22;
@@ -49,7 +48,6 @@ let inerted = [];
 const folds = new Map();
 
 const say = (nb, en) => (S.lang === "en" ? en : nb);
-const wait = ms => new Promise(r => setTimeout(r, ms));
 const hosted = () => Boolean(globalThis.window?.CINEMA_INFO_BRIDGE?.access);
 const clock = value => (typeof value === "string" ? value.slice(11, 16) : "");
 const safe = url => (/^https:\/\//i.test(url || "") ? esc(url) : "");
@@ -105,7 +103,7 @@ export function hasSeatMap(s) {
 /* —— Content ——————————————————————————————————————————————————————— */
 
 function hero(s) {
-  const image = safe(s.image) || safe(s.thumbnail);
+  const image = [s.image, s.thumbnail].filter(url => imageAvailable(url)).map(safe).find(Boolean) || "";
   const chips = [
     s.draft ? `<span class="cs-chip is-draft">${say("Utkast", "Draft")}</span>` : "",
     onNow(s) ? `<span class="cs-chip is-live"><i aria-hidden="true"></i>${say("Pågår", "Live")}</span>` : "",
@@ -458,11 +456,6 @@ export function isCultureSheetOpen() {
   return Boolean(current) && root && !root.hidden && !root.classList.contains("is-leaving");
 }
 
-function heroReady() {
-  const imgs = [...body.querySelectorAll(".cs-hero img")];
-  return Promise.race([Promise.allSettled(imgs.map(img => img.decode?.())), wait(HERO_WAIT_MS)]);
-}
-
 /**
  * Open the sheet for `show`, or redraw it. `preserve` keeps the scroll
  * position when it is the same show (a data refresh). `mode` is the
@@ -500,18 +493,11 @@ export function showCultureSheet(show, { preserve = false, mode = currentMode } 
       opener = document.activeElement instanceof HTMLElement && !root.contains(document.activeElement)
         ? document.activeElement : null;
     }
-    const token = show;
-    heroReady().then(() => {
-      if (current === token) {
-        reveal();
-        requestAnimationFrame(() => syncSegs(body));
-        updateChart();
-      }
-    });
+    reveal();
   } else if (!same && !sameDaySibling) {
     panel.focus({ preventScroll: true });
   }
-  if (wasOpen) updateChart();
+  updateChart();
 }
 
 function reveal() {
@@ -527,7 +513,7 @@ function reveal() {
   if (reducedMotion()) root.classList.add("is-open");
   else {
     void root.offsetWidth;
-    requestAnimationFrame(() => root.classList.add("is-open"));
+    requestAnimationFrame(() => { if (!root.hidden) root.classList.add("is-open"); });
   }
   requestAnimationFrame(() => root.querySelector(".sheet-close")?.focus({ preventScroll: true }));
 }

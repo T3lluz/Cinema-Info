@@ -37,6 +37,7 @@ import {
   paint,
   forgetPaint,
   posterHtml,
+  imageAvailable,
   ratingBadges,
   specialBadges,
   genreLine,
@@ -59,16 +60,7 @@ let inertTimer = 0;
 
 /** How long the sheet takes to slide in (the CSS transition, plus a frame). */
 const OPEN_MS = 480;
-/** The longest the slide waits for the poster to be decoded first. */
-const POSTER_WAIT_MS = 160;
-
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-/** The hero's poster decoded, so it does not paint in mid-slide. */
-function heroReady() {
-  const imgs = [...els.sheetBody.querySelectorAll(".sh-hero img")];
-  return Promise.race([Promise.allSettled(imgs.map((img) => img.decode())), wait(POSTER_WAIT_MS)]);
-}
 
 export function isSheetOpen() {
   return Boolean(current) && !els.sheet?.hidden;
@@ -120,20 +112,13 @@ export function openMovie({ title = "", imdbID = "", showId = "", row = null } =
     token.omdbStatus = movie ? "ok" : "error";
     render();
   };
-  details?.then(
-    (movie) => (token.opened ? token.opened.then(() => apply(movie)) : apply(movie)),
-    () => (token.opened ? token.opened.then(() => apply(null)) : apply(null))
-  );
-
-  const open = () => {
-    if (current !== token) return;
-    // From here, details that arrive wait for the slide to finish and
-    // then fade in, instead of landing under it half way up.
-    token.opened = wasOpen || reducedMotion() ? Promise.resolve() : wait(OPEN_MS);
-    reveal();
-  };
-  if (wasOpen) open();
-  else heroReady().then(open);
+  // Poster dimensions are reserved. Start the slide on tap even when
+  // image decoding is slow, then fill in the extra details after landing.
+  reveal();
+  if (details) {
+    const opened = wasOpen || reducedMotion() ? Promise.resolve() : wait(OPEN_MS);
+    Promise.all([details.catch(() => null), opened]).then(([movie]) => apply(movie));
+  }
 }
 
 /** Close from the UI: go back in history if the sheet pushed an entry. */
@@ -194,7 +179,7 @@ function reveal() {
     sheet.classList.add("is-open");
   } else {
     void sheet.offsetWidth;
-    requestAnimationFrame(() => sheet.classList.add("is-open"));
+    requestAnimationFrame(() => { if (!sheet.hidden) sheet.classList.add("is-open"); });
   }
   requestAnimationFrame(() => els.sheet.querySelector(".sheet-close")?.focus({ preventScroll: true }));
 }
@@ -395,8 +380,8 @@ function detailsHtml(local, omdb) {
             .map(
               (p, i) => `<li class="person${i >= CAST_PREVIEW ? " is-more" : ""}">
                 ${
-                  p.photo
-                    ? `<img src="${escapeHtml(p.photo)}" alt="" width="72" height="72" loading="lazy" decoding="async">`
+                  imageAvailable(p.photo)
+                    ? `<img src="${escapeHtml(p.photo)}" data-initials="${escapeHtml(initials(p.name))}" alt="" width="72" height="72" loading="lazy" decoding="async">`
                     : `<span class="person-fallback">${escapeHtml(initials(p.name))}</span>`
                 }
                 <span class="person-name">${escapeHtml(p.name)}</span>

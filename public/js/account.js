@@ -9,7 +9,7 @@
  * The password form is its own <dialog>, like Feedback, so a Settings
  * redraw never wipes what someone is typing.
  */
-import { ACCESS_URL, t, icon, escapeHtml } from "./core.js?v=dev";
+import { reducedMotion, ACCESS_URL, t, icon, escapeHtml } from "./core.js?v=dev";
 import { toast, hapticTick } from "./ui.js?v=dev";
 
 /** { status: "approved" | "none" | …, user: { name, username } | null, tailnet } */
@@ -20,20 +20,6 @@ let busy = false;
 
 export function accountAvailable() {
   return Boolean(ACCESS_URL);
-}
-
-/** Ask the server who this is; `then` redraws Settings once it knows. */
-export async function loadAccount(then) {
-  if (!ACCESS_URL) return;
-  try {
-    const res = await fetch(`${ACCESS_URL}/me`, { cache: "no-store", credentials: "same-origin" });
-    if (!res.ok) return;
-    const me = await res.json();
-    Object.assign(account, { known: true, status: me.status, user: me.user, tailnet: me.tailnet });
-    then?.();
-  } catch {
-    // Offline: Settings shows the account section once it is back.
-  }
 }
 
 async function post(route, body) {
@@ -107,6 +93,8 @@ function say(text, kind = "") {
 
 function close() {
   if (!dialog?.open) return;
+  if (reducedMotion()) return dialog.close();
+  if (dialog.classList.contains("is-leaving")) return;
   dialog.classList.add("is-leaving");
   setTimeout(() => {
     dialog.classList.remove("is-leaving");

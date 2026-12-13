@@ -71,7 +71,7 @@ export const DX_LOGIN_ANON_KEY =
  * The release, as people read it: bump it with every change that ships
  * (major.minor.patch — a fix is a patch, a new feature a minor).
  */
-export const APP_RELEASE = "2.12.0";
+export const APP_RELEASE = "2.12.1";
 
 /** The build this page runs (the commit), stamped into the script URL on deploy. */
 export const APP_VERSION =
@@ -210,7 +210,7 @@ export function savePrefs() {
   };
   const own =
     S.venue === "kulturhus"
-      ? { kulturhusTab: S.activeTab }
+      ? { kulturhusTab: S.activeTab, kulturhusDay: S.selectedDay, kulturhusDayAt: Date.now() }
       : {
           selectedDay: S.selectedDay,
           selectedDayAt: Date.now(),
@@ -353,12 +353,16 @@ export function weekStartKey(dayKey) {
 
 /* —— Formatting ——————————————————————————————————————————————— */
 
+const clocks = new Map();
+
 export function formatClock(date) {
-  return date.toLocaleTimeString(locale(), {
+  const lang = locale();
+  if (!clocks.has(lang)) clocks.set(lang, new Intl.DateTimeFormat(lang, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
-  });
+  }));
+  return Number.isFinite(+date) ? clocks.get(lang).format(date) : "";
 }
 
 /**
@@ -475,6 +479,9 @@ export const ICONS = {
   haptics:
     '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="m3 9 1.5 1.5L3 12l1.5 1.5L3 15M21 9l-1.5 1.5L21 12l-1.5 1.5L21 15"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  share: '<path d="M12 15V2m-4 4 4-4 4 4M8 10H4v11h16V10h-4"/>',
+  more: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+  addHome: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
   offline:

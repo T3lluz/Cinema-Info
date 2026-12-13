@@ -1,12 +1,12 @@
 import {
-  S, els, hooks, DARK_MQ, APP_VERSION, loadPrefs, reducedMotion, t,
+  S, els, hooks, DARK_MQ, loadPrefs, reducedMotion, t, escapeHtml,
 } from "./core.js?v=dev";
 import {
-  activateTab, workerBuild, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
+  activateTab, setupUpdates, lastInput, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
   setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
 } from "./shell.js?v=dev";
 import {
-  setupHaptics, setupMotion, setupTapRescue, setupHScroll, syncSegs, hapticTick, toast,
+  setupHaptics, setupMotion, setupTapRescue, setupHScroll, syncSegs, hapticTick, toast, patchList, setupImageFallbacks,
 } from "./ui.js?v=dev";
 import { buildDayStrip, setSelectedDay, moveDayIndicator, centerSelectedChip } from "./day-strip.js?v=dev";
 import { armRipple, playRipple } from "./ripple.js?v=dev";
@@ -16,7 +16,7 @@ import { captureBootNoticeState, initReleases } from "./releases.js?v=dev";
 import { renderSettings, setupSettings } from "./settings.js?v=dev";
 import { program, calendarDays, osloDay } from "./culture-program.js?v=dev";
 import {
-  say, renderDay, dayIsDone, localizeViews, renderCollection, setupCollections, updateFilters,
+  say, renderDay, dayIsDone, localizeViews, renderCollection, setupCollections, updateFilters, restoreMode,
 } from "./culture-views.js?v=dev";
 import {
   setupCultureSheet, showCultureSheet, closeCultureSheet, isCultureSheetOpen, refreshCultureSheetSeats,
@@ -25,13 +25,22 @@ import {
 const $ = id => document.getElementById(id);
 const hosted = Boolean(window.CINEMA_INFO_BRIDGE?.access);
 const tabs = ["day", "program", "files", "settings"];
-let listings, calendar, days, loading, lastStrip, retryTimer;
+let listings, calendar, days, loading, lastStrip, stripDay, retryTimer;
 let notices = [];
 let revoked = false;
 
 function draw() {
   if (S.activeTab === "settings") renderSettings();
-  else if (S.state && S.activeTab === "day") renderDay(days);
+  else if (!S.state) {
+    const host = { day: els.dayPage, program: $("list"), files: $("fileList") }[S.activeTab];
+    if (S.status.kind === "error") {
+      patchList(host, [{ key:"retry", html:`<div class="empty is-error">
+        <button type="button" class="btn btn-primary" data-action="retry">${escapeHtml(t("retry"))}</button></div>` }]);
+    } else if (S.activeTab !== "day") {
+      patchList(host, [{ key:"loading", html:'<div class="card skeleton-card is-short" aria-hidden="true"><i></i><i></i></div>' }]);
+    }
+  }
+  else if (S.activeTab === "day") renderDay(days);
   else renderCollection();
 }
 
@@ -49,9 +58,10 @@ function markDoneDays() {
 
 function updateStrip() {
   const counts = new Map([...days].map(([date, shows]) => [date, shows.length]));
-  const signature = S.lang + JSON.stringify([...counts]);
+  const signature = S.lang + osloDay() + JSON.stringify([...counts]);
   if (signature !== lastStrip) {
     lastStrip = signature;
+    stripDay = osloDay();
     buildDayStrip([...days.keys()], counts, osloDay());
   }
   markDoneDays();
@@ -64,9 +74,10 @@ function selectDay(day) {
   draw();
   window.scrollTo(0, 0);
   if (!reducedMotion()) {
+    els.dayPage.getAnimations?.().forEach(a => a.cancel());
     els.dayPage.animate?.([
-      {opacity:.25, transform:`translateX(${direction * 48}px)`}, {opacity:1, transform:"none"},
-    ], {duration:300, easing:"cubic-bezier(.22,1,.36,1)"});
+      {opacity:.65, transform:`translateX(${direction * 20}px)`}, {opacity:1, transform:"none"},
+    ], {duration:220, easing:"cubic-bezier(.22,1,.36,1)"});
   }
   return true;
 }
@@ -93,12 +104,13 @@ function setupDays() {
     }
     start = e.touches[0];
   }, {passive:true});
+  els.pager.addEventListener("touchcancel", () => { start = null; }, {passive:true});
   els.pager.addEventListener("touchend", e => {
     if (!start || e.touches.length) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.6) && stepDay(dx < 0 ? 1 : -1)) hapticTick();
+    if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.6) && stepDay(dx < 0 ? 1 : -1)) hapticTick("medium");
   }, {passive:true});
   document.addEventListener("keydown", e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isCultureSheetOpen() ||
@@ -168,11 +180,15 @@ function setupDetails() {
   }, true);
 }
 
-function merge() {
+function merge(partial = false) {
   if (revoked) return;
   const shows = program(listings?.shows || [], calendar?.shows || []);
-  S.state = {shows, updatedAt:calendar?.updatedAt || listings?.updatedAt};
-  days = calendarDays(shows);
+  const nextDays = calendarDays(shows);
+  // A saved booking may exist only in the staff calendar. Don't reset
+  // its day or show an empty list of files while that request is pending.
+  if (partial && (S.activeTab === "files" || (S.selectedDay && !nextDays.has(S.selectedDay)))) return;
+  S.state = {shows, partial, updatedAt:calendar?.updatedAt || listings?.updatedAt};
+  days = nextDays;
   updateStrip();
   updateFilters(shows);
   draw();
@@ -180,8 +196,10 @@ function merge() {
 }
 
 async function read(path) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const res = await fetch(path, {cache:"no-store",signal:AbortSignal.timeout(20000)});
+    const res = await fetch(path, {signal:controller.signal, cache:path.includes("/api/") ? "no-store" : "default"});
     if (res.status === 401 || res.status === 403) {
       revoked = true;
       document.body.replaceChildren();
@@ -192,6 +210,8 @@ async function read(path) {
     return Array.isArray(data.shows) ? data : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -208,7 +228,7 @@ async function fetchProgramme() {
     const snapshot = await read("../data/kulturhus.json");
     if (snapshot) {
       listings = snapshot;
-      if (!S.state && hosted && !location.hash) merge();
+      if (!S.state && hosted && !location.hash) merge(true);
     }
     const live = await dx;
     if (live) calendar = live;
@@ -229,7 +249,8 @@ async function fetchProgramme() {
       kind: live && !live.stale ? "live" : listings || calendar ? "snapshot" : "error",
       at: calendar?.updatedAt || listings?.updatedAt,
     };
-    merge();
+    if (listings || calendar) merge();
+    else draw();
   } finally {
     S.busy--;
     if (!revoked) renderStatus();
@@ -245,42 +266,30 @@ function languageChanged() {
   applyLanguage();
   localizeViews();
   renderNotice();
-  if (S.state) {
-    updateStrip();
-    updateFilters(S.state.shows);
+  if (!S.state) {
     draw();
-    syncSheet(true);
+    return;
   }
+  updateStrip();
+  updateFilters(S.state.shows);
+  draw();
+  syncSheet(true);
 }
 
-function setupUpdates() {
-  if (!hosted || !navigator.serviceWorker) return;
-  const worker = navigator.serviceWorker;
-  const registration = worker.register("../sw.js").catch(() => null);
-  let outdated = false;
-  const check = async (manual = false) => {
-    const reg = await registration;
-    if (!reg || navigator.onLine === false) return "unavailable";
-    try {
-      await reg.update();
-      if (reg.installing || reg.waiting) return "pending";
-      if (!reg.active) return "unavailable";
-      const version = await workerBuild(reg.active);
-      if (!version) return "unavailable";
-      outdated = version !== APP_VERSION;
-      if (outdated && (manual || document.hidden) && !isCultureSheetOpen() && !document.querySelector("dialog[open]")) {
-        location.reload();
-        return "updating";
-      }
-      return outdated ? "pending" : "current";
-    } catch {
-      return "unavailable";
-    }
-  };
-  hooks.checkUpdate = () => check(true);
-  worker.addEventListener("controllerchange", () => check());
-  document.addEventListener("visibilitychange", () => { if (document.hidden && outdated) check(); });
-  setInterval(() => { if (!document.hidden) check(); }, 600000);
+// Keep the current search and scroll in this history entry across a quiet update.
+function saveView() {
+  const view = { y: window.scrollY, tab: S.activeTab, at: Date.now(), day: S.selectedDay,
+    mode: $("modes").querySelector('[aria-checked="true"]')?.dataset.mode };
+  for (const id of ["query", "fileQuery", "period", "hall"]) view[id] = $(id).value;
+  try { history.replaceState({ ...history.state, view }, ""); } catch { /* embedded browser */ }
+}
+
+function restoreView(view, started) {
+  if (!view || lastInput > started || S.activeTab !== view.tab || !S.state) return;
+  for (const id of ["query", "fileQuery", "period", "hall"]) $(id).value = view[id] || "";
+  restoreMode(view.mode);
+  draw();
+  window.scrollTo(0, view.y);
 }
 
 function boot() {
@@ -290,8 +299,12 @@ function boot() {
   els.tabIndicator = document.querySelector(".tab-indicator");
   els.views = Object.fromEntries(tabs.map(tab => [tab,$("view-" + tab)]));
   const prefs = loadPrefs();
+  const recent = at => Date.now() - Number(at) < 30 * 60_000;
+  const resume = recent(history.state?.view?.at) ? history.state.view : null;
+  if (history.state?.view) history.replaceState({ ...history.state, view: null }, "");
   Object.assign(S, {
-    venue:"kulturhus", activeTab:tabs.includes(prefs.kulturhusTab) ? prefs.kulturhusTab : "day",
+    venue:"kulturhus", activeTab:resume?.tab || (tabs.includes(prefs.kulturhusTab) ? prefs.kulturhusTab : "day"),
+    selectedDay:resume?.day || (recent(prefs.kulturhusDayAt) ? prefs.kulturhusDay : ""),
     lang:prefs.lang === "en" ? "en" : "nb",
     theme:["dark","light"].includes(prefs.theme) ? prefs.theme : "system",
     showSeatNumbers:prefs.showSeatNumbers !== false, hapticsOn:prefs.haptics !== false,
@@ -305,6 +318,7 @@ function boot() {
   DARK_MQ.addEventListener?.("change", () => { if (S.theme === "system") applyTheme("system"); });
   languageChanged();
   setupHaptics();
+  setupImageFallbacks();
   setupTapRescue();
   setupMotion();
   setupHScroll();
@@ -321,18 +335,26 @@ function boot() {
   });
   setupPullToRefresh(refresh, isCultureSheetOpen);
   setupInstall();
-  setupUpdates();
+  if (hosted) setupUpdates("../sw.js", isCultureSheetOpen, saveView);
   initPageSwitch();
   setupAppbarShadow();
   setTab(S.activeTab, {initial:true});
   applyWakeLock();
-  armRipple(refresh(), {intro:!location.hash && !arrivedFromVenueSwitch()});
+  const started = Date.now();
+  const ready = refresh();
+  if (resume) ready.then(() => restoreView(resume, started));
+  armRipple(ready, {intro:!resume && !location.hash && !arrivedFromVenueSwitch()});
   initReleases();
   // Lightweight 15s clock tick keeps the now-line, live badges and schedule highlight current.
   setInterval(() => {
     if (document.hidden || !S.state) return;
-    markDoneDays();
-    if (S.activeTab === "day") renderDay(days);
+    // The strip's today mark is empty on a day without events, so compare
+    // the day it was built for, not the mark, or this rebuilds every tick.
+    if (stripDay !== osloDay()) return merge();
+    if (S.activeTab === "day") {
+      markDoneDays();
+      renderDay(days);
+    }
   }, 15000);
   setInterval(() => { if (!document.hidden) refresh(); }, 100000);
   window.addEventListener("offline", () => {

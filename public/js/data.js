@@ -283,7 +283,9 @@ export function cleanTags(tags) {
 /* —— Loading the programme ——————————————————————————————————————— */
 
 async function loadProgramSnapshot() {
-  const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+  // Reuse the HTML preload. The server checks access and revalidates
+  // the snapshot by ETag, including on manual refresh.
+  const res = await fetch(DATA_URL);
   checkGate(res);
   // Signed in, but Kino was taken off this account: go to the page it has.
   if (res.status === 403 && res.headers.get("X-Cinema-Page") === "kino") {

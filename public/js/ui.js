@@ -36,7 +36,7 @@ const template = document.createElement("template");
 
 /** Classes JavaScript adds (for a moment, or as live state such as a
  * scroller's arrows); a redraw must not strip them. */
-const TRANSIENT = ["is-flash", "is-picked", "is-set", "is-new", "is-entering", "can-prev", "can-next", "is-docked"];
+const TRANSIENT = ["is-placed", "is-flash", "is-picked", "is-set", "is-new", "is-entering", "can-prev", "can-next", "is-docked"];
 
 function parse(html) {
   template.innerHTML = html.trim();
@@ -147,7 +147,7 @@ function snapshotCounts(root) {
 
 /** Counters whose value moved count from the old figure to the new one. */
 function animateCounts(prev) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (reducedMotion()) return;
   for (const [el, from] of prev) {
     if (!el.isConnected) continue;
     const to = Number(el.dataset.count);
@@ -238,16 +238,51 @@ export function patchList(host, items, { animate = true } = {}) {
 
 /* —— Posters ——————————————————————————————————————————————————————— */
 
+// Reuse the same fallback on subsequent live redraws instead of
+// requesting a missing image again every time a ticket count changes.
+const failedImages = new Set();
+export function imageAvailable(url) {
+  return url && url !== "N/A" && !failedImages.has(url);
+}
+
+export function setupImageFallbacks() {
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    // Kulturhus art has no letter to fall back to: drop the frame so the
+    // card or sheet lays out as one without an image.
+    const art = img.closest(".ku-art, .cs-hero");
+    if (art && !img.hasAttribute("data-initials")) {
+      failedImages.add(img.getAttribute("src"));
+      if (art.classList.contains("cs-hero")) {
+        art.classList.add("no-image");
+        img.remove();
+      } else {
+        art.closest(".has-art")?.classList.remove("has-art");
+        art.remove();
+      }
+      return;
+    }
+    if (!img.hasAttribute("data-initials")) return;
+    failedImages.add(img.getAttribute("src"));
+    const fallback = document.createElement("span");
+    fallback.className = img.closest(".person") ? "person-fallback" : `${img.className} poster-fallback`;
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = img.dataset.initials;
+    img.replaceWith(fallback);
+  }, true);
+  window.addEventListener("online", () => failedImages.clear());
+}
+
 export function posterHtml(item, { w = 60, h = 90, cls = "poster", eager = false } = {}) {
   const url = item?.posterUrl || item?.poster || "";
-  if (url) {
-    return `<img class="${cls}" src="${escapeHtml(url)}" alt="" width="${w}" height="${h}" ${
+  const initial = escapeHtml(Array.from(item?.title || "?")[0]);
+  if (imageAvailable(url)) {
+    return `<img class="${cls}" data-initials="${initial}" src="${escapeHtml(url)}" alt="" width="${w}" height="${h}" ${
       eager ? "" : 'loading="lazy"'
     } decoding="async" />`;
   }
-  return `<div class="${cls} poster-fallback" aria-hidden="true"><span>${escapeHtml(
-    (item?.title || "?").slice(0, 1)
-  )}</span></div>`;
+  return `<span class="${cls} poster-fallback" aria-hidden="true">${initial}</span>`;
 }
 
 /* —— Badges ———————————————————————————————————————————————————————— */
@@ -531,7 +566,7 @@ const HAPTIC_MS = { light: 1, medium: 6, strong: 14 };
 const HAPTIC_LOCK_MS = 70;
 let hapticLockUntil = 0;
 
-function canHaptic() {
+export function canHaptic() {
   if (typeof navigator.vibrate !== "function") return false;
   const platform = navigator.userAgentData?.platform;
   if (platform) return platform === "Android";
@@ -565,7 +600,8 @@ const HAPTICS = [
       ".up-card",
       ".show-main",
       "[data-event]",
-      ".venue-switch",
+      "[data-row-action]",
+      ".fb-close",
       ".vs-btn",
       ".pm-item",
       ".ku-file-main",
@@ -591,6 +627,7 @@ const HAPTICS = [
     [
       ".day-chip",
       ".seg-btn",
+      ".fb-kind",
       "[data-period]",
       "[data-period-jump]",
       ".hs-btn",
@@ -622,7 +659,7 @@ export function setupHaptics() {
   let downX = 0;
   let downY = 0;
   let down = null;
-  let ticked = false;
+  let ticked = null;
 
   document.addEventListener(
     "pointerdown",
@@ -632,7 +669,7 @@ export function setupHaptics() {
       downX = e.clientX;
       downY = e.clientY;
       down = hapticTarget(e.target);
-      ticked = false;
+      ticked = null;
     },
     true
   );
@@ -642,7 +679,7 @@ export function setupHaptics() {
       if (!e.isPrimary || pointerType === "mouse" || !down) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 12) return;
       if (hapticTarget(e.target)?.hit !== down.hit) return;
-      ticked = true;
+      ticked = down.hit;
       hapticTick(down.level);
     },
     true
@@ -650,7 +687,7 @@ export function setupHaptics() {
   document.addEventListener(
     "click",
     (e) => {
-      if (ticked) return;
+      if (ticked?.contains(e.target) && e.detail !== 0) return;
       if (pointerType === "mouse" && e.detail !== 0) return;
       const target = hapticTarget(e.target);
       if (target) hapticTick(target.level);
@@ -868,6 +905,9 @@ export function slideTo(el, rect, { axis = "x", instant = false } = {}) {
   };
   target.b = target.a + target.len;
   const snap = !s.a || instant || s.axis !== axis || reducedMotion();
+  // A redraw or a font-ready notification must not restart a spring.
+  if (!snap && s.target.a === target.a && s.target.b === target.b &&
+      s.target.crossPos === target.crossPos && s.target.crossSize === target.crossSize) return;
   s.target = target;
   s.axis = axis;
   if (snap) {

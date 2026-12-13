@@ -1,6 +1,6 @@
 /** Navigation, appearance and device behaviour shared by both venues. */
 import {
-  S, els, hooks, DARK_MQ, WIDE_MQ, t, formatClock, barHeight, headerHeight, reducedMotion, savePrefs,
+  S, els, hooks, APP_VERSION, DARK_MQ, WIDE_MQ, t, formatClock, barHeight, headerHeight, reducedMotion, savePrefs,
 } from "./core.js?v=dev";
 import { slideTo, syncHScroll, hapticTick } from "./ui.js?v=dev";
 import { playRipple } from "./ripple.js?v=dev";
@@ -123,11 +123,9 @@ export function setupTabs(retry) {
 
 /* —— Status chip ————————————————————————————————————————————————————— */
 
-function statusLabel() {
-  const { kind, at } = S.status;
-  const time = at ? formatClock(new Date(at)) : "";
+function statusLabel(kind, time) {
   if (kind === "live") return t("statusLive", { time });
-  if (kind === "snapshot") return t("statusSnapshot", { time });
+  if (kind === "snapshot" || kind === "stale") return t("statusSnapshot", { time });
   if (kind === "offline") return t("statusOffline");
   if (kind === "error") return t("statusError");
   return t("statusLoading");
@@ -141,7 +139,12 @@ export function renderStatus() {
   if (kind === "live" && Date.now() - S.lastLiveAt > 3 * 60_000) kind = "stale";
   btn.dataset.kind = kind;
   btn.classList.toggle("is-busy", S.busy > 0);
-  const label = statusLabel();
+  btn.setAttribute("aria-busy", String(S.busy > 0));
+  const time = S.status.at ? formatClock(new Date(S.status.at)) : "";
+  if (time && ["snapshot", "stale", "live"].includes(kind)) btn.dataset.time = time;
+  else delete btn.dataset.time;
+  const label = statusLabel(kind, time);
+  btn.title = label;
   if (els.statusText.textContent !== label) els.statusText.textContent = label;
   btn.setAttribute("aria-label", t("statusAria", { status: label }));
 }
@@ -202,6 +205,7 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
   let mode = "idle"; // idle | pending | pull
   let lastTick = 0;
   let armed = false;
+  let settleTimer;
 
   const set = (y) => {
     root.style.setProperty("--pull-y", `${(y * PULL_FOLLOW).toFixed(1)}px`);
@@ -225,8 +229,9 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
   document.addEventListener(
     "touchstart",
     (e) => {
-      if (isSheetOpen() || document.querySelector("dialog[open]") || e.touches.length !== 1) return;
-      if (window.scrollY > 0 || e.target.closest?.(".tl-scroll, .carousel, .day-strip, .cast, .sheet, .tabbar")) return;
+      if (e.touches.length !== 1) return end(false);
+      if (isSheetOpen() || document.querySelector("dialog[open]")) return;
+      if (window.scrollY > 0 || e.target.closest?.(".tl-scroll, .ku-track, .carousel, .day-strip, .cast, .sheet, .tabbar, input, textarea, select")) return;
       startY = e.touches[0].clientY;
       startX = e.touches[0].clientX;
       mode = "pending";
@@ -245,6 +250,7 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
           return;
         }
         if (dy < 8 || window.scrollY > 0) return;
+        clearTimeout(settleTimer);
         mode = "pull";
         lastTick = 0;
         armed = false;
@@ -255,19 +261,19 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
     },
     { passive: true }
   );
-  const end = () => {
+  const end = (commit) => {
     if (mode !== "pull") {
       if (mode === "pending") mode = "idle";
       return;
     }
     mode = "idle";
-    const go = armed;
+    const go = commit && armed;
     armed = false;
     root.classList.remove("is-pulling");
     root.classList.add("is-pull-settling");
     root.style.setProperty("--pull-y", "0px");
     const settle = reducedMotion() ? 0 : 420;
-    setTimeout(() => {
+    settleTimer = setTimeout(() => {
       root.classList.remove("is-pull-settling");
       root.style.removeProperty("--pull-y");
     }, settle);
@@ -275,8 +281,8 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
     hapticTick("strong");
     reloadAll().catch(() => {});
   };
-  document.addEventListener("touchend", end, { passive: true });
-  document.addEventListener("touchcancel", end, { passive: true });
+  document.addEventListener("touchend", () => end(true), { passive: true });
+  document.addEventListener("touchcancel", () => end(false), { passive: true });
 }
 
 /* —— Chrome ————————————————————————————————————————————————————————— */
@@ -373,19 +379,20 @@ function isStandalone() {
 export function installState() {
   if (isStandalone()) return "installed";
   if (installPrompt) return "available";
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) return "ios";
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
   return "none";
 }
 
 export async function promptInstall() {
   if (!installPrompt) return;
-  installPrompt.prompt();
+  const prompt = installPrompt;
+  installPrompt = null;
   try {
-    await installPrompt.userChoice;
+    await prompt.prompt();
+    await prompt.userChoice;
   } catch {
     /* dismissed */
   }
-  installPrompt = null;
   if (S.activeTab === "settings") hooks.render();
 }
 
@@ -402,7 +409,7 @@ export function setupInstall() {
 }
 
 /** Which build a worker serves. "" when it does not say (one from before it could). */
-export function workerBuild(worker) {
+function workerBuild(worker) {
   return new Promise((resolve) => {
     if (!worker) return resolve("");
     const channel = new MessageChannel();
@@ -413,4 +420,88 @@ export function workerBuild(worker) {
     };
     worker.postMessage({ type: "build" }, [channel.port2]);
   });
+}
+
+/* Both venues use the same worker. Check the build that actually took
+ * control, including when a download finishes during a manual check. */
+export let lastInput = Date.now();
+
+export function setupUpdates(path, sheetOpen, saveView) {
+  const touched = () => { lastInput = Date.now(); };
+  for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+    addEventListener(type, touched, { passive: true, capture: true });
+  }
+  addEventListener("pageshow", e => { if (e.persisted) touched(); });
+  const worker = navigator.serviceWorker;
+  if (!worker) return;
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+    worker.getRegistration(path).then(reg => reg?.unregister()).catch(() => {});
+    return;
+  }
+
+  const registration = worker.register(path).catch(() => null);
+  let outdated = false;
+  let reloading = false;
+  const apply = (manual = false) => {
+    if (!outdated || reloading || navigator.onLine === false) return false;
+    if (sheetOpen() || document.querySelector("dialog[open]")) return false;
+    if (!manual && !document.hidden && (Date.now() - lastInput < 45000 ||
+        document.activeElement?.matches("input, textarea, select") ||
+        document.documentElement.classList.contains("is-pulling"))) return false;
+    reloading = true;
+    saveView();
+    location.reload();
+    return true;
+  };
+
+  const inspect = async (active, manual) => {
+    const build = await workerBuild(active).catch(() => "");
+    if (!build) return "unavailable";
+    outdated = build !== APP_VERSION;
+    if (!outdated) return "current";
+    return apply(manual) ? "updating" : "pending";
+  };
+  worker.addEventListener("controllerchange", () => inspect(worker.controller, false));
+  // A phone unlocked after a deploy finds the new worker only now. Count
+  // the return as a touch so it doesn't reload under the reader.
+  let lastCheck = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return apply();
+    touched();
+    if (Date.now() - lastCheck > 600000) check(false);
+  });
+  setInterval(() => { if (!document.hidden) apply(); }, 5000);
+  const check = async (manual) => {
+    lastCheck = Date.now();
+    const reg = await registration;
+    if (!reg || navigator.onLine === false) return "unavailable";
+    if (manual && apply(true)) return "updating";
+    try {
+      await reg.update();
+      const next = reg.installing || reg.waiting;
+      if (!manual) return;
+      if (next) {
+        await new Promise(resolve => {
+          const done = () => {
+            clearTimeout(timer);
+            next.removeEventListener("statechange", changed);
+            resolve();
+          };
+          const changed = () => {
+            if (["activated", "redundant"].includes(next.state)) done();
+          };
+          const timer = setTimeout(done, 20000);
+          next.addEventListener("statechange", changed);
+          changed();
+        });
+        if (next.state === "redundant") return "unavailable";
+        if (next.state !== "activated") return "pending";
+      }
+      return inspect(reg.active, true);
+    } catch {
+      return "unavailable";
+    }
+  };
+  hooks.checkUpdate = () => check(true);
+  setInterval(() => { if (!document.hidden && Date.now() - lastCheck > 600000) check(false); }, 60000);
 }

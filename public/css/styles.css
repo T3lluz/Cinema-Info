@@ -41,7 +41,7 @@
   --bg-hover: rgba(30, 24, 18, 0.045);
   --ink: #1a1612;
   --ink-2: #5d5750;
-  --ink-3: #8e877f;
+  --ink-3: #706961;
   --line: rgba(30, 24, 18, 0.085);
   --line-strong: rgba(30, 24, 18, 0.15);
   --accent: #d0202e;
@@ -84,7 +84,7 @@
   --bg-hover: rgba(255, 255, 255, 0.05);
   --ink: #f4f4f3;
   --ink-2: #aaa59f;
-  --ink-3: #77726c;
+  --ink-3: #98938e;
   --line: rgba(255, 255, 255, 0.075);
   --line-strong: rgba(255, 255, 255, 0.14);
   --accent: #ff4757;
@@ -813,7 +813,7 @@ p {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 32px;
+  min-height: 38px;
   padding: 0 11px;
   border-radius: 999px;
   color: var(--ink-2);
@@ -890,79 +890,23 @@ p {
   height: 12px;
 }
 
-/* Cross-page venue transitions (Kino <-> Buen Kulturhus) */
-@view-transition {
-  navigation: auto;
+/* Keep the header and navigation still across both venues. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-venue-enter] .main {
+    animation: venue-in 190ms var(--ease);
+  }
+  html[data-venue-enter="back"] {
+    --venue-shift: -10px;
+  }
 }
-.header-glass {
-  view-transition-name: header-glass;
-}
-.appbar {
-  view-transition-name: appbar;
-}
-.tabbar {
-  view-transition-name: tabbar;
-}
-.edge-blur {
-  view-transition-name: edge-blur;
-}
-html[data-venue-leave="forward"] .main,
-html[data-venue-leave="forward"] .day-dock {
-  opacity: 0;
-  transform: translateX(-22px);
-  transition: opacity 0.16s var(--ease), transform 0.18s var(--ease);
-}
-html[data-venue-leave="back"] .main,
-html[data-venue-leave="back"] .day-dock {
-  opacity: 0;
-  transform: translateX(22px);
-  transition: opacity 0.16s var(--ease), transform 0.18s var(--ease);
-}
-html[data-venue-enter="forward"] .main,
-html[data-venue-enter="forward"] .day-dock {
-  animation: venue-in-forward 0.34s var(--ease) both;
-}
-html[data-venue-enter="back"] .main,
-html[data-venue-enter="back"] .day-dock {
-  animation: venue-in-back 0.34s var(--ease) both;
-}
-@keyframes venue-in-forward {
+@keyframes venue-in {
   from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    opacity: 0.78;
+    transform: translateX(var(--venue-shift, 10px));
   }
 }
-@keyframes venue-in-back {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-venue-leave] .main,
-  html[data-venue-leave] .day-dock,
-  html[data-venue-enter] .main,
-  html[data-venue-enter] .day-dock,
-  .vs-btn.is-pop .vs-ico {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-@media (max-width: 390px) {
-  .appbar-row {
-    gap: 6px;
-  }
-  .brand {
+@media (max-width: 430px) {
+  .appbar-row, .brand {
     gap: 6px;
   }
   .brand-mark {
@@ -973,23 +917,14 @@ html[data-venue-enter="back"] .day-dock {
   .vs-btn {
     padding: 0 8px;
     gap: 4px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .vs-ico {
     width: 15px;
     height: 15px;
   }
-  .status-btn {
-    gap: 5px;
-    padding-inline: 8px;
-  }
 }
-@media (max-width: 355px) {
-  .status-text {
-    display: none;
-  }
-}
-@media (max-width: 325px) {
+@media (max-width: 370px) {
   .brand-mark {
     display: none;
   }
@@ -1196,9 +1131,12 @@ html[data-venue-enter="back"] .day-dock {
 
 .status-btn {
   display: inline-flex;
+  min-width: 44px;
+  justify-content: center;
+  white-space: nowrap;
   align-items: center;
   gap: 7px;
-  height: 34px;
+  height: 40px;
   padding: 0 10px 0 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -1209,6 +1147,39 @@ html[data-venue-enter="back"] .day-dock {
   font-variant-numeric: tabular-nums;
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s var(--ease);
+}
+.status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-btn > :is(.status-icon, .status-dot) {
+  flex: none;
+}
+@media (max-width: 430px) {
+  .status-btn {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .status-btn[data-time] .status-text,
+  .status-btn[data-time]:not(.is-busy) .status-icon {
+    display: none;
+  }
+  .status-btn[data-time]::after {
+    content: attr(data-time);
+  }
+  .status-btn[data-time].is-busy .status-dot {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .status-btn .status-text,
+  .status-btn[data-time]::after {
+    display: none;
+  }
+  .status-btn[data-time]:not(.is-busy) .status-icon {
+    display: block;
+  }
 }
 .status-btn:active {
   transform: scale(0.96);
@@ -1606,77 +1577,21 @@ html.sheet-open .edge-blur {
   padding: 6px var(--pad) 24px;
 }
 
-/* A tab's content slides in from the side its tab sits on. The page as
- * one piece — never an element that has an entrance of its own, or that
- * entrance would replay the moment this one ends (that was the Movies
- * tab blinking once after it arrived). On Stats the pieces under the
- * pinned period switch move instead, so the switch stays put under the
- * header rather than sliding along. */
+/* Move the content once. The period controls stay docked. */
+.view.is-entering[data-dir="prev"] {
+  --view-shift: -12px;
+}
 .view-day.is-entering > .pager,
 .view-movies.is-entering > .page,
 .view-settings.is-entering > .page,
 .view-stats.is-entering > .page > :not(.period-bar) {
-  animation: view-in 0.36s var(--ease) both;
-}
-.view-day.is-entering[data-dir="next"] > .pager,
-.view-movies.is-entering[data-dir="next"] > .page,
-.view-settings.is-entering[data-dir="next"] > .page,
-.view-stats.is-entering[data-dir="next"] > .page > :not(.period-bar) {
-  animation-name: view-in-next;
-}
-.view-day.is-entering[data-dir="prev"] > .pager,
-.view-movies.is-entering[data-dir="prev"] > .page,
-.view-settings.is-entering[data-dir="prev"] > .page,
-.view-stats.is-entering[data-dir="prev"] > .page > :not(.period-bar) {
-  animation-name: view-in-prev;
+  animation: view-in 220ms var(--ease);
 }
 @keyframes view-in {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.65;
+    transform: translateX(var(--view-shift, 12px));
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes view-in-next {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes view-in-prev {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* Cards inside a tab follow it in, one after another. (Not the poster
- * walls: the Movies tab arrives in one piece, posters already loaded.) */
-.view.is-entering .stats-col > *,
-.view.is-entering .group {
-  animation: rise 0.48s var(--ease) both;
-}
-.view.is-entering :is(.stats-col > *, .group):nth-child(2) {
-  animation-delay: 35ms;
-}
-.view.is-entering :is(.stats-col > *, .group):nth-child(3) {
-  animation-delay: 70ms;
-}
-.view.is-entering :is(.stats-col > *, .group):nth-child(4) {
-  animation-delay: 100ms;
-}
-.view.is-entering :is(.stats-col > *, .group):nth-child(n + 5) {
-  animation-delay: 130ms;
 }
 
 .view-head {
@@ -1768,29 +1683,6 @@ html.sheet-open .edge-blur {
 .is-new {
   animation: rise 0.38s var(--ease) both;
 }
-.page.is-entering > :not(.day-shows),
-.page.is-entering > .day-shows > * {
-  animation: rise 0.42s var(--ease) both;
-}
-.page.is-entering > .tl-card {
-  animation-delay: 35ms;
-}
-.page.is-entering > .day-shows > :nth-child(1) {
-  animation-delay: 50ms;
-}
-.page.is-entering > .day-shows > :nth-child(2) {
-  animation-delay: 90ms;
-}
-.page.is-entering > .day-shows > :nth-child(3) {
-  animation-delay: 125ms;
-}
-.page.is-entering > .day-shows > :nth-child(4) {
-  animation-delay: 155ms;
-}
-.page.is-entering > .day-shows > :nth-child(n + 5) {
-  animation-delay: 180ms;
-}
-
 /* The showings under the summary: one column on phones and tablets,
  * two or three side by side on big screens. */
 .day-shows {
@@ -4259,6 +4151,27 @@ button.col:disabled {
 }
 .row-control {
   margin-left: auto;
+  max-width: 100%;
+}
+@media (max-width: 420px) {
+  .row:has(.seg) .row-control {
+    flex-basis: 100%;
+  }
+  .row-control .seg {
+    display: flex;
+  }
+  .row-control .seg-btn {
+    flex: 1;
+    min-height: 40px;
+    padding-inline: 6px;
+  }
+  .row-title {
+    overflow-wrap: anywhere;
+  }
+  .day-title {
+    font-size: clamp(18px, 5.2vw, 22px);
+    text-wrap: balance;
+  }
 }
 
 .switch {
@@ -4887,7 +4800,7 @@ button.col:disabled {
     height: 24px;
   }
   .vs-btn {
-    min-height: 28px;
+    min-height: 34px;
     padding: 0 9px;
     font-size: 12.5px;
   }
@@ -4935,6 +4848,7 @@ button.col:disabled {
 .fb {
   width: 100%;
   max-width: 560px;
+  max-height: calc(100vh - var(--safe-top) - 20px);
   max-height: calc(100dvh - var(--safe-top) - 20px);
   margin: auto auto 0;
   padding: 0;
@@ -5154,6 +5068,8 @@ button.col:disabled {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -5182,8 +5098,17 @@ button.col:disabled {
 }
 .rn-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 16px;
-  padding: 18px 18px calc(20px + var(--safe-bottom));
+  padding: 18px max(16px, var(--safe-right)) calc(20px + var(--safe-bottom)) max(16px, var(--safe-left));
+}
+.rn-panel .btn {
+  max-width: 100%;
+  min-height: 42px;
+  height: auto;
+  white-space: normal;
+  padding-block: 8px;
 }
 .rn-app-mark {
   width: 40px;
@@ -5336,10 +5261,6 @@ button.col:disabled {
   background: var(--bg);
   border: 1px solid var(--line);
 }
-.rn-auto.is-ready {
-  background: color-mix(in srgb, var(--live) 8%, var(--bg));
-  border-color: color-mix(in srgb, var(--live) 30%, transparent);
-}
 .rn-auto-copy {
   display: grid;
   gap: 4px;
@@ -5364,37 +5285,53 @@ button.col:disabled {
   width: 100%;
 }
 .rn-plats .seg-btn {
-  flex: 1 1 0;
-  height: 36px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px;
+  min-height: 42px;
+  height: auto;
+  white-space: normal;
 }
 .rn-steps {
-  display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .rn-step {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
   gap: 12px;
-  padding: 11px 12px;
-  border-radius: 14px;
-  background: var(--bg);
-  border: 1px solid var(--line);
+  position: relative;
 }
-.rn-step-num {
+.rn-step:not(:last-child) {
+  padding-bottom: 20px;
+}
+.rn-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: 4px;
+  border-left: 2px dotted var(--line-strong);
+}
+.rn-step-icon {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+  height: 36px;
+  border-radius: 11px;
   background: var(--accent-soft);
   color: var(--accent-text);
-  font-family: var(--font-display);
+}
+.rn-step-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+.rn-hint {
   font-size: 13px;
-  font-weight: 800;
-  flex: none;
+  line-height: 1.45;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
 }
 .rn-step-copy {
   display: grid;
@@ -5422,8 +5359,13 @@ button.col:disabled {
   border: 1px solid var(--line);
 }
 .rn-url {
-  font-family: var(--mono);
-  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  user-select: text;
+  -webkit-user-select: text;
   color: var(--ink-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5438,7 +5380,7 @@ button.col:disabled {
 }
 @media (min-width: 700px) {
   .rn-panel {
-    padding: 22px;
+    padding: 22px 22px max(22px, var(--safe-bottom));
   }
 }
 

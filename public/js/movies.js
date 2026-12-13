@@ -128,11 +128,11 @@ function shortReleaseLabel(dayKey) {
   return dayKey === todayKey() ? t("today") : `${d}.${m}`;
 }
 
-function upcomingCard(item) {
+function upcomingCard(item, index) {
   if (item.source === "buen") {
     const movie = item.movie;
     return `<button type="button" class="up-card" data-key="b:${escapeHtml(movie.title)}" data-open-movie="${escapeHtml(movie.title)}">
-      <span class="up-poster">${posterHtml(movie, { w: 120, h: 180, eager: true })}
+      <span class="up-poster">${posterHtml(movie, { w: 120, h: 180, eager: index < 4 && !navigator.connection?.saveData })}
         <span class="up-chip is-buen">${escapeHtml(t("upcomingOnBuen"))}</span>
         ${imdbBadge(movie.ratings?.imdb?.value)}
       </span>
@@ -142,7 +142,7 @@ function upcomingCard(item) {
   }
   const row = item.row;
   return `<button type="button" class="up-card" data-key="i:${escapeHtml(row.imdbID || row.title)}" data-omdb-id="${escapeHtml(row.imdbID || "")}">
-    <span class="up-poster">${posterHtml({ title: row.title, posterUrl: row.poster }, { w: 120, h: 180, eager: true })}
+    <span class="up-poster">${posterHtml({ title: row.title, posterUrl: row.poster }, { w: 120, h: 180, eager: index < 4 && !navigator.connection?.saveData })}
       <span class="up-chip">${escapeHtml(t("upcomingComingSoon"))}</span>
       ${imdbBadge(row.imdbRating)}
     </span>
@@ -153,7 +153,7 @@ function upcomingCard(item) {
 
 /* —— Movie grid —————————————————————————————————————————————————— */
 
-function movieCard(movie, now) {
+function movieCard(movie, now, eager = false) {
   const live = movie.shows.find((s) => statusOf(s, now) === "live");
   // Flag a premiere only while the next showing is that premiere night.
   const premiere = movie.next?.showType && /premiere/i.test(movie.next.showType) ? movie.next.showType : "";
@@ -184,7 +184,7 @@ function movieCard(movie, now) {
     movie.title
   )}" aria-label="${escapeHtml(t("openMovie", { title: movie.title }))}">
     <span class="mc-poster">
-      ${posterHtml(movie, { w: 160, h: 240, eager: true })}
+      ${posterHtml(movie, { w: 160, h: 240, eager })}
       ${imdbBadge(movie.ratings?.imdb?.value)}
       ${premiere ? `<span class="mc-flag">${escapeHtml(t(`showType.${premiere}`))}</span>` : ""}
     </span>
@@ -199,8 +199,8 @@ let prerendered = false;
 
 /**
  * Build the tab. `background` builds it while another tab is showing —
- * done once the app has settled, so the first visit finds every poster
- * already loaded instead of popping them in — without the whole-programme
+ * done once the app has settled, so the first visit finds the first posters
+ * already loaded — without the whole-programme
  * DX read a real visit starts.
  */
 export function renderMovies({ background = false } = {}) {
@@ -239,7 +239,7 @@ export function renderMovies({ background = false } = {}) {
           <div><h2>${escapeHtml(t("onProgram"))}</h2><p>${escapeHtml(t("onProgramSub"))}</p></div>
           <span class="count">${playing.length}</span>
         </div>
-        <div class="movie-grid">${playing.map((m) => movieCard(m, now)).join("")}</div>
+        <div class="movie-grid">${playing.map((m, i) => movieCard(m, now, i < 6 && !navigator.connection?.saveData)).join("")}</div>
       </section>`
     : "";
 

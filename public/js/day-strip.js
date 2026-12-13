@@ -114,10 +114,17 @@ export function setSelectedDay(day, { persist = true } = {}) {
   if (!day || day === S.selectedDay) return false;
   S.selectedDay = day;
   if (persist) savePrefs();
-  els.dayTabs?.querySelectorAll(".day-chip").forEach((chip) => {
-    chip.setAttribute("aria-selected", String(chip.dataset.day === day));
-    chip.tabIndex = chip.dataset.day === day ? 0 : -1;
-  });
+  const prev = selectedChip();
+  const next = els.dayTabs?.querySelector(`.day-chip[data-day="${day}"]`);
+  if (prev) {
+    prev.setAttribute("aria-selected", "false");
+    prev.tabIndex = -1;
+  }
+  if (next) {
+    next.setAttribute("aria-selected", "true");
+    next.tabIndex = 0;
+    if (prev && document.activeElement === prev) next.focus({ preventScroll: true });
+  }
   updateJumpToday();
   moveDayIndicator();
   centerSelectedChip("smooth", { ifNeeded: true });

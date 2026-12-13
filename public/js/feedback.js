@@ -9,6 +9,7 @@
  */
 import {
   S,
+  reducedMotion,
   APP_VERSION_LABEL,
   FEEDBACK_URL,
   checkGate,
@@ -117,6 +118,8 @@ function setSending(on) {
 function closeDialog() {
   if (!dialog?.open) return;
   draft.message = dialog.querySelector(".fb-text")?.value || "";
+  if (reducedMotion()) return dialog.close();
+  if (dialog.classList.contains("is-leaving")) return;
   dialog.classList.add("is-leaving");
   setTimeout(() => {
     dialog.classList.remove("is-leaving");

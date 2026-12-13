@@ -434,7 +434,7 @@ function glKit() {
 
 /** Make the canvas and compile the shader ahead, while the app is idle. */
 export function warmRipple() {
-  if (!reducedMotion()) glKit();
+  if (wanted() && !navigator.connection?.saveData) glKit();
 }
 
 /**

@@ -1,6 +1,7 @@
 /* Buen Info service worker.
  *
- * App files: network first, falling back to the cache, so a deploy is
+ * Stamped code and styles come straight from the installed build.
+ * Pages and schedules go to the network first, so a deploy is
  * picked up on the next launch and the app still opens offline with the
  * last-seen programme. Posters: cache first, they never change for a
  * given URL. Live DX and bridge calls are never cached.
@@ -56,6 +57,10 @@ const PRECACHE = [
   "./manifest.webmanifest",
 ];
 
+const STATIC = new Set(PRECACHE
+  .filter(path => path.startsWith("./js/") || path.startsWith("./css/"))
+  .map(path => new URL(path, self.location.href).href));
+
 /** Hosts whose answers are live and must never come from a cache. */
 const LIVE_HOSTS = ["api.dx.no", "public.dx.no", "login.dx.no", "app.dx.no"];
 
@@ -86,7 +91,7 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k !== CACHE && k !== POSTER_CACHE).map((k) => caches.delete(k))
+          keys.filter((k) => k.startsWith("cinema-info-v") && k !== CACHE).map((k) => caches.delete(k))
         )
       )
       .then(() => self.clients.claim())
@@ -150,10 +155,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    // The app cache-busts the programme snapshot on every read, so it is
-    // stored under its plain path — one copy, not one per request.
-    const isProgram = url.pathname.endsWith("program.json");
-    const key = isProgram ? new Request(url.origin + url.pathname) : req;
+    // Only exact, immutable filenames from this build. A new page can
+    // arrive before its worker, so a different stamp must go to the network.
+    if (BUILD !== "dev" && STATIC.has(url.href)) {
+      event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(req)) || fetch(req)));
+      return;
+    }
+    const isProgram = url.pathname.endsWith("/data/program.json");
+    const key = req;
     // A navigation (launching the installed app) always resolves to the
     // shell, whatever query string a shortcut put on it.
     const isNav = req.mode === "navigate";

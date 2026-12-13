@@ -24,6 +24,7 @@
     <title>Buen Kino | Buen Info</title>
     <link rel="preconnect" href="https://api.dx.no" crossorigin />
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
+    <link rel="preload" as="fetch" crossorigin href="./data/program.json">
     <link rel="stylesheet" href="css/styles.css?v=dev" />
     <script>
       // Paint the saved theme before the first frame, so a dark visitor
@@ -44,6 +45,10 @@
         }
       } catch (e) {}
     </script>
+    <link rel="modulepreload" href="js/app.js?v=dev" />
+    <link rel="modulepreload" href="js/shell.js?v=dev" />
+    <link rel="modulepreload" href="js/day-strip.js?v=dev" />
+    <link rel="modulepreload" href="js/page-access.js?v=dev" />
     <link rel="modulepreload" href="js/i18n.js?v=dev" />
     <link rel="modulepreload" href="js/core.js?v=dev" />
     <link rel="modulepreload" href="js/data.js?v=dev" />

@@ -22,10 +22,10 @@ import {
   savePrefs,
 } from "./core.js?v=dev";
 import { syncScanned, runDxScanDiagnostics, resetScanDone } from "./data.js?v=dev";
-import { paint, viewHead, hapticTick, toast, SEG_IND, syncSegs } from "./ui.js?v=dev";
+import { paint, viewHead, canHaptic, hapticTick, toast, SEG_IND, syncSegs } from "./ui.js?v=dev";
 import { paintSeatChart, seatChartExpanded } from "./seats.js?v=dev";
 import { feedbackAvailable, openFeedback } from "./feedback.js?v=dev";
-import { account, accountAvailable, loadAccount, openPassword, signOut } from "./account.js?v=dev";
+import { account, accountAvailable, openPassword, signOut } from "./account.js?v=dev";
 import {
   PAGES,
   PAGE_NAMES,
@@ -176,14 +176,16 @@ async function askPage(page) {
   hapticTick("medium");
   const out = await askForPage(page, renderSettings);
   if (!out) return;
-  if (out.ok) pageAccess = out.access;
+  if (out.ok) document.dispatchEvent(new CustomEvent("page-access-changed", { detail: out.access }));
   toast(out.ok ? pageAccessText("askedToast") : pageAccessText(out.code === "off" ? "off" : "error"));
   renderSettings();
 }
 
 async function loadPageAccess(fresh = false) {
   pageAccess = await getPageAccess({ fresh });
-  renderSettings();
+  if (pageAccess.known) Object.assign(account, pageAccess);
+  if (fresh) document.dispatchEvent(new CustomEvent("page-access-changed", { detail: pageAccess }));
+  else if (S.activeTab === "settings") renderSettings();
 }
 
 function programFetched() {
@@ -257,12 +259,12 @@ export function renderSettings() {
           </div>
         </section>
 
-        <section class="group">
+        ${canHaptic() || wakeSupported ? `<section class="group">
           <h2 class="group-label">${escapeHtml(t("groupDevice"))}</h2>
           <div class="card list">
-            ${row("haptics", t("haptics"), t("hapticsHint"), toggle("haptics", S.hapticsOn, t("haptics")), {
+            ${canHaptic() ? row("haptics", t("haptics"), t("hapticsHint"), toggle("haptics", S.hapticsOn, t("haptics")), {
               attrs: 'data-row-toggle="haptics"',
-            })}
+            }) : ""}
             ${
               wakeSupported
                 ? row("sun", t("keepAwake"), t("keepAwakeHint"), toggle("keepAwake", S.keepAwake, t("keepAwake")), {
@@ -271,7 +273,7 @@ export function renderSettings() {
                 : ""
             }
           </div>
-        </section>
+        </section>` : ""}
       </div>
 
       <div class="settings-col">
@@ -402,7 +404,6 @@ function setToggle(name) {
 
 export function setupSettings() {
   const host = els.settingsContent;
-  loadAccount(() => renderSettings());
   loadPageAccess();
   document.addEventListener("page-access-changed", e => {
     pageAccess = e.detail;
@@ -441,20 +442,16 @@ export function setupSettings() {
       e.target.closest("[data-action]")?.dataset.action ||
       e.target.closest("[data-row-action]")?.dataset.rowAction;
     if (action === "password") {
-      hapticTick("medium");
       openPassword();
     } else if (action === "signout" || action === "signout-all") {
       signOut(action === "signout-all");
     } else if (action === "page-ask") {
       askPage(e.target.closest("[data-page]")?.dataset.page);
     } else if (action === "feedback") {
-      hapticTick("medium");
       openFeedback();
     } else if (action === "whats-new") {
-      hapticTick("medium");
       openReleaseNotes();
     } else if (action === "reinstall-guide") {
-      hapticTick("medium");
       openReinstallGuide();
     } else if (action === "dx-test" && !isKulturhus()) runDxTest();
     else if (action === "dx-refresh" && !isKulturhus()) {

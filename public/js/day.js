@@ -32,6 +32,7 @@ import {
   showById,
   statusOf,
   doneProgress,
+  isDone,
   showEndOf,
   adsStartOf,
   filmStartOf,
@@ -77,9 +78,12 @@ export function renderDayStrip() {
 export function markDoneDays() {
   if (!S.state?.shows || !els.dayTabs) return;
   const now = new Date();
+  const done = new Map();
+  for (const show of S.state.shows) {
+    if (done.get(show.dayKey) !== false) done.set(show.dayKey, isDone(show, now));
+  }
   for (const chip of els.dayTabs.querySelectorAll(".day-chip")) {
-    const done = doneProgress(dayShows(chip.dataset.day), now).all;
-    chip.classList.toggle("is-done", done);
+    chip.classList.toggle("is-done", done.get(chip.dataset.day) === true);
   }
 }
 
@@ -555,15 +559,8 @@ export function renderDay() {
     queuedRender = true;
     return;
   }
-  markDoneDays();
   const page = els.dayPage;
-  const fresh = page.dataset.day !== S.selectedDay;
   page.dataset.day = S.selectedDay;
-  if (fresh && !reducedMotion()) {
-    page.classList.add("is-entering");
-    clearTimeout(page._enterTimer);
-    page._enterTimer = setTimeout(() => page.classList.remove("is-entering"), 800);
-  }
   paintDayPage(page, S.selectedDay);
   syncTimelineScroll(page);
   observeAutoSeatCharts(page);

@@ -1,26 +1,16 @@
-/**
- * Release notes, one-time "What's new" toasts and the shortcut reinstall guide.
- *
- * - Major releases show ONE toast strictly once per device (persisted before
- *   showing so reloads or switching between Kino and Kulturhus never repeat it).
- * - When an update changes the PWA manifest/icon/name (bumped REINSTALL_EPOCH),
- *   returning users get a clear, auto-assisted guide to refresh their home-screen
- *   shortcut (1-tap native install when Chrome offers it, 1-tap pop-out to
- *   browser with `?reinstall=1` when inside an old standalone install, and
- *   1-tap iOS Share sheet on Safari).
- * - Everything stays readable anytime under Settings → What's new.
- */
+/** Release notes and the home screen guide shared by both venues. */
 import {
   S,
   hooks,
   APP_RELEASE,
+  reducedMotion,
   PREFS_KEY,
   HISTORY_KEY,
   SEAT_MAP_KEY,
   icon,
   escapeHtml as esc,
 } from "./core.js?v=dev";
-import { toast, hapticTick, SEG_IND, syncSegs } from "./ui.js?v=dev";
+import { toast, SEG_IND, syncSegs } from "./ui.js?v=dev";
 
 const STORE_KEY = "buenInfoNotices";
 
@@ -32,6 +22,38 @@ export const REINSTALL_EPOCH = "2026-12-buen-info";
 
 /** Structured changelog (newest first). `major: true` triggers a one-time toast. */
 export const RELEASES = [
+  {
+    version: "2.12.1",
+    date: "2026-12-13",
+    major: false,
+    title: { nb: "Raskere og roligere", en: "Faster and calmer" },
+    items: [
+      {
+        icon: "stage", tag: "improved",
+        title: { nb: "Bytt mellom Kino og Kulturhus med en gang", en: "Switch venues straight away" },
+        desc: {
+          nb: "Bryteren i toppen reagerer på trykket, og programmet blir stående til neste side er klar. Hver side husker dagen du valgte i 30 minutter.",
+          en: "The header switch answers on tap, and the programme stays on screen until the next page is ready. Each venue remembers your day for 30 minutes.",
+        },
+      },
+      {
+        icon: "photo", tag: "improved",
+        title: { nb: "Detaljer åpner seg før bildene", en: "Details open before images" },
+        desc: {
+          nb: "Arket glir opp med en gang. En plakat som ikke lastes viser forbokstaven, og på Kulturhus forsvinner bildet i stedet for å vises ødelagt.",
+          en: "The sheet slides up at once. A poster that fails to load shows its first letter, and on Kulturhus a broken image is left out.",
+        },
+      },
+      {
+        icon: "addHome", tag: "improved",
+        title: { nb: "Tydeligere hjemskjerm-guide", en: "Clearer home screen guide" },
+        desc: {
+          nb: "Egne steg for iPhone, Android og datamaskin, med de samme symbolene du ser i nettleseren.",
+          en: "Separate steps for iPhone, Android and computers, with the same symbols your browser shows.",
+        },
+      },
+    ],
+  },
   {
     version: "2.12.0",
     date: "2026-12-13",
@@ -210,7 +232,7 @@ function markReinstallDone({ silent = false } = {}) {
     seenToastReinstall: REINSTALL_EPOCH,
   });
   if (S.activeTab === "settings") hooks.render();
-  if (!silent) toast(say("Flott! Du er helt oppdatert.", "All set! You're up to date."));
+  if (!silent) toast(say("Veiledningen er fullført.", "Guide completed."));
 }
 
 /**
@@ -269,14 +291,11 @@ export function initReleases({ delayMs = 950 } = {}) {
   const unseenReinstall = fresh.reinstallEligible && fresh.seenToastReinstall !== REINSTALL_EPOCH;
   if (!unseenMajor && !unseenReinstall) return;
 
-  // Persist BEFORE showing so reloading or switching venues never fires a second toast.
-  writeStore({
-    seenToastRelease: latest?.version || APP_RELEASE,
-    seenToastReinstall: REINSTALL_EPOCH,
-  });
-
   setTimeout(() => {
-    if (document.hidden || document.querySelector("dialog[open]")) return;
+    if (document.hidden || document.querySelector("dialog[open], .sheet.is-open")) return;
+    const current = readStore();
+    if (current.seenToastRelease === latest?.version && current.seenToastReinstall === REINSTALL_EPOCH) return;
+    writeStore({ seenToastRelease: latest?.version || APP_RELEASE, seenToastReinstall: REINSTALL_EPOCH });
     if (unseenReinstall && isStandalone()) {
       toast(
         say("Nytt i Buen Info: Kulturhus & nytt appikon", "New in Buen Info: Kulturhus & new icon"),
@@ -319,8 +338,8 @@ function notesMarkup() {
         <div class="rn-callout-copy">
           <strong>${say("Oppdater app-snarveien", "Update your app shortcut")}</strong>
           <p>${say(
-            "Appen heter nå Buen Info med nytt ikon. Fjern den gamle snarveien og legg til på nytt for å få oppdatert ikon og snarveier.",
-            "The app is now Buen Info with a new icon. Re-add your home-screen shortcut to get the new icon and shortcuts."
+            "Står det fortsatt Cinema Info på hjemskjermen? Slik får du det nye ikonet. Appen oppdateres automatisk.",
+            "Still seeing Cinema Info on your home screen? Follow the guide for the new icon. App updates are automatic."
           )}</p>
           <button type="button" class="btn btn-sm btn-primary" data-rn="reinstall">${icon("download", "icon icon-sm")}${say("Åpne veiledning", "Open guide")}</button>
         </div>
@@ -367,128 +386,78 @@ function notesMarkup() {
 }
 
 function autoActionCard() {
-  const inst = hooks.installState();
-  const standalone = isStandalone();
-  const canShare = typeof navigator.share === "function";
-  const reopenUrl = `${CANONICAL_URL}?reinstall=1`;
-
-  if (inst === "available") {
-    return `<div class="rn-auto is-ready">
-      <div class="rn-auto-copy">
-        <strong>${say("Klar for 1-trykks installasjon", "Ready for 1-tap install")}</strong>
-        <p>${say("Trykk knappen under for å installere nye Buen Info rett på hjemskjermen.", "Tap below to install the new Buen Info straight to your home screen.")}</p>
-      </div>
-      <button type="button" class="btn btn-primary rn-auto-btn" data-rn="auto-install">${icon("download", "icon icon-sm")}${say("Installer Buen Info nå", "Install Buen Info now")}</button>
-    </div>`;
+  if (selectedPlatform !== detectPlatform()) return "";
+  if (hooks.installState() === "available") {
+    return `<button type="button" class="btn btn-primary rn-auto-btn" data-rn="auto-install">
+      ${icon("download", "icon icon-sm")}${say("Installer Buen Info", "Install Buen Info")}</button>`;
   }
-
-  if (standalone) {
-    return `<div class="rn-auto">
-      <div class="rn-auto-copy">
-        <strong>${say("Åpne i nettleser for å installere", "Open in browser to install")}</strong>
-        <p>${say(
-          "Nettleseren lar ikke appen avinstallere seg selv. Fjern det gamle ikonet, og åpne lenken i nettleseren for å legge til den nye.",
-          "Browsers don't let an app uninstall itself. Remove the old icon, then open the link in your browser to add the new one."
-        )}</p>
-      </div>
-      <a class="btn btn-primary rn-auto-btn" href="${esc(reopenUrl)}" target="_blank" rel="noopener noreferrer">${icon("external", "icon icon-sm")}${say("Åpne i nettleser", "Open in browser")}</a>
-    </div>`;
-  }
-
-  if (selectedPlatform === "ios" && canShare) {
-    return `<div class="rn-auto is-ready">
-      <div class="rn-auto-copy">
-        <strong>${say("Legg til på Hjem-skjerm", "Add to Home Screen")}</strong>
-        <p>${say("Åpne Del-menyen og velg «Legg til på Hjem-skjerm» for å få det nye Buen Info-ikonet.", "Open the Share menu and tap “Add to Home Screen” to get the new Buen Info icon.")}</p>
-      </div>
-      <button type="button" class="btn btn-primary rn-auto-btn" data-rn="ios-share">${icon("external", "icon icon-sm")}${say("Åpne Del-menyen", "Open Share menu")}</button>
-    </div>`;
-  }
-
+  if (!isStandalone()) return "";
   return `<div class="rn-auto">
     <div class="rn-auto-copy">
-      <strong>${say("Har du allerede den gamle snarveien?", "Still have the old shortcut?")}</strong>
+      <strong>${say("Du bruker allerede appen", "You're already using the app")}</strong>
       <p>${say(
-        "Fjern den gamle snarveien fra hjemskjermen først og last inn siden på nytt, så dukker «Installer»-knappen opp automatisk.",
-        "Remove the old shortcut from your home screen first and reload this page, and the Install button will appear automatically."
+        "Har du det nye ikonet? Da er du ferdig. Ellers kan du kopiere lenken og åpne den i nettleseren.",
+        "If your icon matches the one above, you're done. Otherwise copy the link and open it in your browser."
       )}</p>
     </div>
-    <button type="button" class="btn rn-auto-btn" data-rn="reload">${icon("refresh", "icon icon-sm")}${say("Last inn på nytt", "Reload page")}</button>
+    <a class="btn rn-auto-btn" href="${esc(CANONICAL_URL)}?reinstall=1" target="_blank" rel="noopener noreferrer">
+      ${icon("external", "icon icon-sm")}${say("Åpne i nettleser", "Open in browser")}</a>
   </div>`;
 }
 
 function platformSteps(platform) {
-  if (platform === "ios") {
-    return [
-      {
-        title: say("Fjern den gamle snarveien", "Remove the old shortcut"),
-        desc: say(
-          "Hold inne det gamle Cinema Info-ikonet på hjemskjermen → trykk «Fjern app» → «Slett bokmerke».",
-          "Press and hold the old Cinema Info icon on your Home Screen → tap “Remove App” → “Delete Bookmark”."
-        ),
-      },
-      {
-        title: say("Åpne lenken i Safari", "Open the link in Safari"),
-        desc: say(
-          "Bruk knappen over eller kopier lenken under og åpne den i Safari.",
-          "Use the button above or copy the link below and open it in Safari."
-        ),
-      },
-      {
-        title: say("Legg til på Hjem-skjerm", "Add to Home Screen"),
-        desc: say(
-          "Trykk på Del-knappen nederst (firkant med pil opp) → velg «Legg til på Hjem-skjerm» → «Legg til».",
-          "Tap the Share button at the bottom (square with arrow up) → choose “Add to Home Screen” → “Add”."
-        ),
-      },
-      {
-        title: say("Logg inn igjen", "Sign back in"),
-        desc: say(
-          "Bruk samme brukernavn og passord som før — tilgangen din er uendret.",
-          "Use the same username and password as before — your access stays unchanged."
-        ),
-      },
-    ];
-  }
-  if (platform === "android") {
-    return [
-      {
-        title: say("Fjern den gamle snarveien", "Remove the old shortcut"),
-        desc: say(
-          "Hold inne det gamle ikonet på hjemskjermen og velg «Avinstaller» eller «Fjern».",
-          "Press and hold the old icon on your home screen and choose “Uninstall” or “Remove”."
-        ),
-      },
-      {
-        title: say("Åpne i Chrome", "Open in Chrome"),
-        desc: say(
-          "Åpne lenken i Chrome — når den gamle er borte kan du trykke «Installer Buen Info nå» øverst her.",
-          "Open the link in Chrome — once the old one is removed you can tap “Install Buen Info now” above."
-        ),
-      },
-      {
-        title: say("Eller via menyen", "Or via the menu"),
-        desc: say(
-          "Trykk på menyen (⋮) øverst til høyre i Chrome → velg «Installer app» eller «Legg til på startskjermen».",
-          "Tap the menu (⋮) in the top-right of Chrome → choose “Install app” or “Add to Home screen”."
-        ),
-      },
-    ];
-  }
-  return [
+  if (platform === "ios") return [
     {
-      title: say("Avinstaller den gamle appen", "Uninstall the old app"),
-      desc: say(
-        "Klikk på menyen (⋮) øverst i appvinduet og velg «Avinstaller Cinema Info / Buen Info».",
-        "Click the menu (⋮) in the top bar of the app window and choose “Uninstall Cinema Info / Buen Info”."
-      ),
+      icon: "share",
+      title: say("Åpne Buen Info i Safari", "Open Buen Info in Safari"),
+      desc: say("Trykk på Del, firkanten med pil opp. Du finner den på verktøylinjen eller i sidemenyen.",
+        "Tap Share, the square with an arrow pointing up. Look in the toolbar or the page menu."),
     },
     {
-      title: say("Installer på nytt i Chrome / Edge", "Reinstall in Chrome / Edge"),
-      desc: say(
-        "Åpne lenken under og klikk installasjonsikonet til høyre i adressefeltet (eller «Installer» øverst her).",
-        "Open the link below and click the install icon in the address bar (or the Install button above)."
-      ),
+      icon: "addHome",
+      title: say("Velg «Legg til på Hjem-skjerm»", "Choose Add to Home Screen"),
+      desc: say("Rull ned i listen. Mangler valget, trykk «Rediger handlinger» nederst.",
+        "Scroll down the list. If the option is missing, tap Edit Actions at the bottom."),
+    },
+    {
+      icon: "check",
+      title: say("Trykk «Legg til»", "Tap Add"),
+      desc: say("Slå på «Åpne som nettapp» hvis du ser valget. Åpne Buen Info fra hjemskjermen.",
+        "Turn on Open as Web App if you see it. Launch Buen Info from your home screen."),
+    },
+  ];
+  if (platform === "android") return [
+    {
+      icon: "more",
+      title: say("Åpne Buen Info i Chrome", "Open Buen Info in Chrome"),
+      desc: say("Trykk på menyen med tre prikker. Er du i en annen app, kopier lenken og lim den inn i Chrome.",
+        "Tap the three dots. If you're reading this inside another app, copy the link and paste it into Chrome."),
+    },
+    {
+      icon: "addHome",
+      title: say("Velg «Legg til på startskjermen»", "Choose Add to Home screen"),
+      desc: say("Trykk «Installer» eller «Opprett snarvei». Noen nettlesere viser «Installer app» i menyen.",
+        "Tap Install or Create shortcut. Some browsers show Install app directly in the menu."),
+    },
+    {
+      icon: "check",
+      title: say("Åpne det nye ikonet", "Open the new icon"),
+      desc: say("Finner du ikke «Installer»? Se etter Buen Info i applisten. Du kan dra ikonet til startskjermen.",
+        "No Install option? Check your app list for Buen Info. You can drag its icon to the home screen."),
+    },
+  ];
+  return [
+    {
+      icon: "download",
+      title: say("Chrome eller Edge", "Chrome or Edge"),
+      desc: say("Åpne lenken og se etter installasjonsikonet i adressefeltet. Du kan også lagre et bokmerke.",
+        "Open the link and look for the install icon in the address bar. You can also bookmark the page."),
+    },
+    {
+      icon: "addHome",
+      title: say("Safari på Mac", "Safari on Mac"),
+      desc: say("Velg «Arkiv», deretter «Legg til i Dock» hvis valget er tilgjengelig.",
+        "Open the File menu and choose Add to Dock if available."),
     },
   ];
 }
@@ -496,8 +465,8 @@ function platformSteps(platform) {
 function reinstallMarkup() {
   const steps = platformSteps(selectedPlatform)
     .map(
-      (st, i) => `<li class="rn-step">
-        <span class="rn-step-num">${i + 1}</span>
+      (st) => `<li class="rn-step">
+        <span class="rn-step-icon" aria-hidden="true">${icon(st.icon)}</span>
         <div class="rn-step-copy">
           <strong>${esc(st.title)}</strong>
           <p>${esc(st.desc)}</p>
@@ -516,34 +485,33 @@ function reinstallMarkup() {
     <header class="fb-head">
       <img class="rn-app-mark" src="${esc(APP_ICON_URL)}" alt="" width="40" height="40" />
       <div class="fb-titles">
-        <h2 class="fb-title" id="rnTitle">${say("Oppdater app-snarveien", "Update app shortcut")}</h2>
-        <p class="fb-sub">${say("Slik får du nytt ikon, navn og snarveier", "How to get the new icon, name and shortcuts")}</p>
+        <h2 class="fb-title" id="rnTitle">${say("Buen Info på hjemskjermen", "Buen Info on your home screen")}</h2>
+        <p class="fb-sub">${say("Appen oppdateres automatisk.", "The app updates automatically.")}</p>
       </div>
       <button type="button" class="fb-close" data-rn="close" aria-label="${esc(say("Lukk", "Close"))}">${icon("close")}</button>
     </header>
 
-    ${autoActionCard()}
-
-    <div class="seg rn-plats" role="tablist" aria-label="${esc(say("Velg enhet", "Choose device"))}">
+    <div class="seg rn-plats" role="radiogroup" aria-label="${esc(say("Velg enhet", "Choose device"))}">
       ${SEG_IND}
       ${plats
         .map(
           ([id, label]) =>
-            `<button type="button" class="seg-btn" role="tab" aria-selected="${selectedPlatform === id}" data-rn-plat="${id}">${label}</button>`
+            `<button type="button" class="seg-btn" role="radio" tabindex="${selectedPlatform === id ? 0 : -1}" aria-checked="${selectedPlatform === id}" data-rn-plat="${id}">${label}</button>`
         )
         .join("")}
     </div>
 
-    <ol class="rn-steps">${steps}</ol>
-
+    ${autoActionCard()}
     <div class="rn-copy-bar">
-      <code class="rn-url">${esc(CANONICAL_URL.replace(/^https:\/\//, ""))}</code>
+      <input class="rn-url" readonly value="${esc(CANONICAL_URL)}" aria-label="${say("Nettadresse", "Web address")}">
       <button type="button" class="btn btn-sm" data-rn="copy">${icon("link", "icon icon-sm")}<span>${say("Kopier", "Copy")}</span></button>
     </div>
 
+    <ol class="rn-steps" role="list">${steps}</ol>
+    <p class="rn-hint">${say("Test det nye ikonet før du fjerner en gammel snarvei.", "Try the new icon before removing an old shortcut.")}</p>
     <footer class="rn-foot">
-      <button type="button" class="btn" data-rn="notes">${say("Tilbake", "Back")}</button>
-      <button type="button" class="btn btn-primary" data-rn="done-reinstall">${icon("check", "icon icon-sm")}${say("Jeg har oppdatert", "I've updated")}</button>
+      <button type="button" class="btn" data-rn="notes">${say("Nyheter", "What's new")}</button>
+      <button type="button" class="btn btn-primary" data-rn="done-reinstall">${icon("check", "icon icon-sm")}${say("Ferdig", "Done")}</button>
     </footer>
   </div>`;
 }
@@ -551,11 +519,14 @@ function reinstallMarkup() {
 function renderDialog() {
   if (!dialog) return;
   dialog.innerHTML = dialogView === "reinstall" ? reinstallMarkup() : notesMarkup();
+  dialog.scrollTop = 0;
+  if (dialog.open) dialog.querySelector(".fb-close")?.focus({ preventScroll: true });
   requestAnimationFrame(() => syncSegs(dialog));
 }
 
 function closeDialog() {
-  if (!dialog?.open) return;
+  if (!dialog?.open || dialog.classList.contains("is-leaving")) return;
+  if (reducedMotion()) return dialog.close();
   dialog.classList.add("is-leaving");
   setTimeout(() => {
     dialog.classList.remove("is-leaving");
@@ -570,65 +541,56 @@ function ensureDialog() {
   dialog.setAttribute("aria-labelledby", "rnTitle");
   document.body.append(dialog);
 
+  dialog.addEventListener("keydown", e => {
+    if (!e.target.matches("[data-rn-plat]") || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const buttons = [...dialog.querySelectorAll("[data-rn-plat]")];
+    const delta = ["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1;
+    buttons[(buttons.indexOf(e.target) + delta + buttons.length) % buttons.length].click();
+  });
   dialog.addEventListener("click", async (e) => {
     if (e.target === dialog) return closeDialog();
     const platBtn = e.target.closest("[data-rn-plat]");
     if (platBtn) {
       selectedPlatform = platBtn.dataset.rnPlat;
-      hapticTick("light");
       renderDialog();
+      dialog.querySelector('[data-rn-plat][aria-checked="true"]').focus({ preventScroll: true });
       return;
     }
     const act = e.target.closest("[data-rn]")?.dataset.rn;
     if (!act) return;
     if (act === "close") return closeDialog();
     if (act === "reinstall") {
-      hapticTick("medium");
       dialogView = "reinstall";
       renderDialog();
       return;
     }
     if (act === "notes") {
-      hapticTick("light");
       dialogView = "notes";
       renderDialog();
       return;
     }
     if (act === "done-reinstall") {
-      hapticTick("medium");
       closeDialog();
       markReinstallDone();
       return;
     }
     if (act === "auto-install") {
-      hapticTick("medium");
       await hooks.install();
       if (dialog?.open) renderDialog();
       return;
     }
-    if (act === "ios-share") {
-      hapticTick("medium");
-      try {
-        await navigator.share({ title: "Buen Info", url: CANONICAL_URL });
-      } catch {
-        /* user cancelled share sheet */
-      }
-      return;
-    }
-    if (act === "reload") {
-      hapticTick("medium");
-      location.reload();
-      return;
-    }
     if (act === "copy") {
-      hapticTick("light");
       const btn = e.target.closest("[data-rn='copy']");
       const span = btn?.querySelector("span");
       try {
         await navigator.clipboard.writeText(CANONICAL_URL);
         if (span) span.textContent = say("Kopiert ✓", "Copied ✓");
       } catch {
-        toast(CANONICAL_URL);
+        const input = dialog.querySelector(".rn-url");
+        input.focus();
+        input.select();
+        if (span) span.textContent = say("Kopier manuelt", "Copy manually");
       }
     }
   });

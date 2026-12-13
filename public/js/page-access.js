@@ -15,7 +15,7 @@
  * plain static copy) and on the tailnet, every page is open.
  */
 
-import { slideTo, hapticTick } from "./ui.js?v=dev";
+import { slideTo } from "./ui.js?v=dev";
 
 export const PAGES = ["kino", "kulturhus"];
 export const PAGE_NAMES = { kino: "Buen Kino", kulturhus: "Buen Kulturhus" };
@@ -501,7 +501,29 @@ function paintSwitch(access) {
     }
   }
   showKulturhusNewDot(nav, access);
-  requestAnimationFrame(() => placeVenueIndicator({ instant: true }));
+  placeVenueIndicator();
+  warmOpenPages(nav);
+}
+
+/**
+ * Fetch the other venue's page ahead (Chrome's speculation rules), so a
+ * tap only waits for its own data. Prefetch, not prerender: a prerendered
+ * page would boot before the tap and miss the switch it arrives from.
+ */
+function warmOpenPages(nav) {
+  if (!window.HTMLScriptElement?.supports?.("speculationrules") || navigator.connection?.saveData) return;
+  const urls = [...nav.querySelectorAll('.vs-btn[data-state="open"]')].map((b) => b.href);
+  const key = urls.join(" ");
+  let rules = document.getElementById("venueRules");
+  if (rules?.dataset.urls === key) return;
+  rules?.remove();
+  if (!urls.length) return;
+  rules = document.createElement("script");
+  rules.id = "venueRules";
+  rules.type = "speculationrules";
+  rules.dataset.urls = key;
+  rules.textContent = JSON.stringify({ prefetch: [{ source: "list", urls, eagerness: "immediate" }] });
+  document.head.append(rules);
 }
 
 function consumeArrival(nav) {
@@ -514,18 +536,20 @@ function consumeArrival(nav) {
     navState = JSON.parse(sessionStorage.getItem(VENUE_NAV_KEY) || "null");
     sessionStorage.removeItem(VENUE_NAV_KEY);
   } catch { /* ignore */ }
-  const fresh = navState && navState.to === cur && navState.from !== cur && Date.now() - navState.at < VENUE_NAV_TTL_MS;
+  const fresh = navState && navState.to === cur && PAGES.includes(navState.from) && navState.from !== cur && Date.now() - navState.at < VENUE_NAV_TTL_MS;
   const fromBtn = fresh ? nav.querySelector(`.vs-btn[data-page="${navState.from}"]`) : null;
   const toBtn = nav.querySelector(`.vs-btn[data-page="${cur}"]`);
 
+  if (fresh) venueArrivedFrom = navState.from;
   if (fresh && fromBtn && toBtn && !reducedMotion()) {
-    venueArrivedFrom = navState.from;
     const dir = PAGES.indexOf(cur) > PAGES.indexOf(navState.from) ? "forward" : "back";
     document.documentElement.dataset.venueEnter = dir;
-    // Start pill on the previous icon and spring-slide onto the active icon.
-    placeVenueIndicator({ instant: true, targetBtn: fromBtn });
+    // The pill started sliding on the tap. When the page came back fast,
+    // finish that slide here. After a slow load it has already landed.
+    const midSlide = Date.now() - navState.at < 320;
+    placeVenueIndicator({ instant: true, targetBtn: midSlide ? fromBtn : toBtn });
     requestAnimationFrame(() => {
-      placeVenueIndicator({ instant: false, targetBtn: toBtn });
+      if (midSlide) placeVenueIndicator({ instant: false, targetBtn: toBtn });
       toBtn.classList.add("is-pop");
       setTimeout(() => toBtn.classList.remove("is-pop"), 560);
     });
@@ -538,39 +562,18 @@ function consumeArrival(nav) {
   }
 }
 
-let navigating = false;
-
-function navigateWithSlide(nav, btn) {
-  if (navigating) return;
-  const cur = currentPage();
-  const target = btn.dataset.page;
-  const href = btn.href;
-  const dir = PAGES.indexOf(target) > PAGES.indexOf(cur) ? "forward" : "back";
+// Leave navigation to the anchor, with no delay. The outgoing programme
+// stays readable while the next page loads; only the pill moves, so the
+// tap answers at once.
+function rememberSwitch(nav, btn) {
   try {
-    sessionStorage.setItem(VENUE_NAV_KEY, JSON.stringify({ from: cur, to: target, at: Date.now() }));
-    if (target === "kulturhus") localStorage.setItem(KULTURHUS_VISITED_KEY, "1");
-  } catch { /* ignore */ }
-
-  if (reducedMotion()) {
-    location.href = href;
-    return;
-  }
-
-  navigating = true;
-  hapticTick("medium");
+    sessionStorage.setItem(VENUE_NAV_KEY, JSON.stringify({ from: currentPage(), to: btn.dataset.page, at: Date.now() }));
+  } catch { /* Storage can be disabled. The link still works. */ }
   for (const b of nav.querySelectorAll(".vs-btn[data-page]")) {
-    const active = b === btn;
-    if (active) b.setAttribute("aria-current", "page");
+    if (b === btn) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   }
-  btn.classList.add("is-pop");
-  placeVenueIndicator({ instant: false, targetBtn: btn });
-  document.documentElement.dataset.venueLeave = dir;
-
-  // Give the liquid pill & directional exit a crisp beat to launch before navigation.
-  setTimeout(() => {
-    location.href = href;
-  }, 165);
+  placeVenueIndicator({ targetBtn: btn });
 }
 
 export function initPageSwitch() {
@@ -590,7 +593,7 @@ export function initPageSwitch() {
 
   nav.addEventListener("click", (e) => {
     const btn = e.target.closest(".vs-btn[data-page]");
-    if (!btn) return;
+    if (!btn || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const state = btn.dataset.state;
     if (state === "here") {
       e.preventDefault();
@@ -602,19 +605,17 @@ export function initPageSwitch() {
       openPageAccess(e);
       return;
     }
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigateWithSlide(nav, btn);
+    rememberSwitch(nav, btn);
   });
 
   // Restore clean state if the user comes back via bfcache.
-  addEventListener("pageshow", () => {
-    navigating = false;
-    delete document.documentElement.dataset.venueLeave;
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    getPageAccess({ fresh: true }).then(paintSwitch);
     placeVenueIndicator({ instant: true });
   });
   addEventListener("resize", () => placeVenueIndicator({ instant: true }));
-  document.fonts?.ready?.then(() => placeVenueIndicator({ instant: true }));
+  document.fonts?.ready?.then(() => placeVenueIndicator());
   document.addEventListener("page-access-changed", (e) => {
     if (e.detail) paintSwitch(e.detail);
   });

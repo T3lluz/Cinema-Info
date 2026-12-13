@@ -3,7 +3,7 @@ import {
   S, els, t, icon, escapeHtml as esc, formatCount, formatPct, formatDayLabel, relativeDayLabel,
   locale, capitalize, weekdayShort, reducedMotion, dayKeyDate,
 } from "./core.js?v=dev";
-import { paint, patchList, emptyState, viewHead, SEG_IND, syncSegs } from "./ui.js?v=dev";
+import { paint, patchList, emptyState, viewHead, SEG_IND, syncSegs, imageAvailable } from "./ui.js?v=dev";
 import {
   dayTimelineLanes, groupDayShows, groupFileShows, normRoomName, osloDay,
 } from "./culture-program.js?v=dev";
@@ -30,6 +30,10 @@ const modes = () => ({
   all: say("Alle", "All"),
 });
 let mode = "stage";
+
+export function restoreMode(value) {
+  if (Object.hasOwn(modes(), value)) mode = value;
+}
 
 function dateLabel(day) {
   if (!day) return say("Dato kommer", "Date TBA");
@@ -267,9 +271,9 @@ function slotRow(s, now) {
   </button>`;
 }
 
-function eventCard(group, dayView = false, now = Date.now()) {
+function eventCard(group, dayView = false, now = Date.now(), eager = false) {
   const s = group.primary;
-  const img = /^https:\/\//i.test(s.image) ? s.image : "";
+  const img = /^https:\/\//i.test(s.image) && imageAvailable(s.image) ? s.image : "";
   const st = groupStatus(group, now);
   const doors = group.schedule.find(i => i.kind === "doors");
   const markers = [];
@@ -304,7 +308,7 @@ function eventCard(group, dayView = false, now = Date.now()) {
 
   const art = img
     ? `<button type="button" class="ku-art" data-event="${esc(s.key)}" aria-label="${esc(s.title)}" tabindex="-1">
-        <img src="${esc(img)}" alt="" ${dayView ? "" : 'loading="lazy"'} decoding="async">
+        <img src="${esc(img)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       </button>`
     : "";
 
@@ -385,13 +389,13 @@ export function renderDay(days) {
   </section>`;
 
   const next = [...days.keys()].find(d => d > day);
-  const empty = `<div class="ku-empty">${emptyState("day", say("Ingen arrangementer denne dagen", "No events this day"))}
+  const empty = S.state.partial ? `<div class="card skeleton-card is-short" aria-hidden="true"><i></i><i></i></div>` : `<div class="ku-empty">${emptyState("day", say("Ingen arrangementer denne dagen", "No events this day"))}
     ${next ? `<button type="button" class="btn" data-next="${next}">${say("Neste", "Next")}: ${esc(dateLabel(next))} ${icon("chevronRight", "icon icon-sm")}</button>` : ""}</div>`;
 
   const dayListCls = `day-shows ku-day${groups.length === 1 ? " is-single" : ""}`;
   patchList(els.dayPage, [
     { key: "summary", html: summary },
-    { key: "cards", html: `<div class="${dayListCls}">${groups.length ? groups.map(g => eventCard(g, true, now)).join("") : empty}</div>` },
+    { key: "cards", html: `<div class="${dayListCls}">${groups.length ? groups.map((g, i) => eventCard(g, true, now, i === 0)).join("") : empty}</div>` },
   ], { animate: false });
 }
 
@@ -431,9 +435,10 @@ function renderProgram(shows) {
   const now = Date.now();
   const groups = groupDayShows(rows, now);
   const showCount = rows.length;
+  const dayCount = new Set(groups.map(g => g.date)).size;
   const sub = showCount === groups.length
     ? `${showCount} ${showCount === 1 ? say("arrangement", "event") : say("arrangementer", "events")}`
-    : `${groups.length} ${say("dager", "days")} · ${showCount} ${say("forestillinger", "showings")}`;
+    : `${dayCount} ${dayCount === 1 ? say("dag", "day") : say("dager", "days")} · ${showCount} ${say("forestillinger", "showings")}`;
   paint($("programHead"), viewHead(say("Program", "Programme"), sub));
 
   const byMonth = new Map();
@@ -524,7 +529,7 @@ function renderFiles(shows) {
 
   for (const grp of prodGroups) {
     const s = grp.primary;
-    const whole = grp.shows.some(sh => [sh.title, sh.date, sh.hall].join(" ").toLocaleLowerCase().includes(q));
+    const whole = !q || grp.shows.some(sh => [sh.title, sh.date, sh.hall].join(" ").toLocaleLowerCase().includes(q));
     const matches = grp.files.filter(entry =>
       whole || [entry.file.name, entry.file.description].join(" ").toLocaleLowerCase().includes(q)
     );
@@ -547,7 +552,7 @@ function renderFiles(shows) {
   if (!count) {
     items.push({
       key: "empty",
-      html: emptyState("download", q ? say("Ingen treff", "No matches") : say("Ingen vedlegg i programmet", "No attachments in the programme")),
+      html: S.state.partial ? `<div role="status">${esc(t("statusLoading"))}</div>` : emptyState("download", q ? say("Ingen treff", "No matches") : say("Ingen vedlegg i programmet", "No attachments in the programme")),
     });
   }
   patchList($("fileList"), items, { animate: false });

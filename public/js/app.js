@@ -11,7 +11,6 @@ import {
   els,
   hooks,
   seatState,
-  APP_VERSION,
   TAB_ORDER,
   DARK_MQ,
   SEATS_OPEN_MQ,
@@ -40,12 +39,13 @@ import {
   setupHaptics,
   setupTapRescue,
   setupMotion,
+  setupImageFallbacks,
   setupHScroll,
   syncHScroll,
   toast,
 } from "./ui.js?v=dev";
 import {
-  activateTab, workerBuild, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
+  activateTab, setupUpdates, lastInput, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
   setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
 } from "./shell.js?v=dev";
 import { initPageSwitch, pageAccessIsOpen, arrivedFromVenueSwitch } from "./page-access.js?v=dev";
@@ -133,6 +133,7 @@ function boot() {
     if (resume.day) S.selectedDay = resume.day;
     for (const id of resume.seats || []) seatState.open.add(id);
   }
+  if (wanted === "day") S.selectedDay = todayKey();
   if (wanted) {
     // A home-screen shortcut opened us; don't keep the tab in the URL.
     const url = new URL(location.href);
@@ -150,6 +151,7 @@ function boot() {
   setupHaptics();
   setupTapRescue();
   setupMotion();
+  setupImageFallbacks();
   setupHScroll();
   setupSeatCharts();
   setupDayInteractions();
@@ -165,7 +167,7 @@ function boot() {
   setupKeyboard();
   setupAppbarShadow();
   setupConnectivity();
-  setupServiceWorker();
+  setupUpdates("./sw.js", isSheetOpen, saveView);
   setupInstall();
 
   setTab(S.activeTab, { initial: true });
@@ -177,7 +179,6 @@ function boot() {
     // also rolls the day over, once the old day's last film has ended.
     liveBeat();
     applyWakeLock();
-    maybeCheckUpdate();
   });
   SEATS_OPEN_MQ.addEventListener?.("change", () => {
     if (S.activeTab === "day") renderDay();
@@ -198,7 +199,7 @@ async function start() {
   // The Movies tab, built ahead while the app is idle, posters and all.
   firstPainted.then(() => {
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-    idle(() => S.activeTab !== "movies" && renderMovies({ background: true }), { timeout: 4000 });
+    idle(() => !document.hidden && !navigator.connection?.saveData && S.activeTab !== "movies" && renderMovies({ background: true }), { timeout: 4000 });
     // And the ripple's WebGL, so the first pull does not stutter making it.
     idle(warmRipple, { timeout: 6000 });
     initReleases();
@@ -265,14 +266,16 @@ function wireHooks() {
   hooks.applyWakeLock = applyWakeLock;
   hooks.installState = installState;
   hooks.install = promptInstall;
-  hooks.checkUpdate = () => checkUpdate({ apply: true });
   hooks.pullLive = pullServerLive;
 }
 
 /* —— Rendering ———————————————————————————————————————————————————— */
 
 function renderActive() {
-  if (!S.state?.shows) return;
+  if (!S.state?.shows) {
+    if (S.activeTab === "settings") renderSettings();
+    return;
+  }
   if (S.activeTab === "day") renderDay();
   else if (S.activeTab === "movies") renderMovies();
   else if (S.activeTab === "stats") renderStats();
@@ -315,10 +318,6 @@ function beatJob(name, run) {
 
 function liveBeat() {
   if (document.visibilityState !== "visible") return;
-  // A screen left on at the box office is never hidden, so it looks for
-  // a new build from here as well, and takes it once nobody is using it.
-  maybeCheckUpdate();
-  if (applyUpdateIfQuiet()) return;
   if (!S.state?.shows) return;
   rollToTodayIfStale();
   renderActive();
@@ -397,7 +396,7 @@ function setupKeyboard() {
   document.addEventListener("keydown", (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
-    if (isSheetOpen() || pageAccessIsOpen()) return;
+    if (isSheetOpen() || pageAccessIsOpen() || document.querySelector("dialog[open]")) return;
     const key = e.key;
     if (S.activeTab === "day" && (key === "ArrowLeft" || key === "ArrowRight")) {
       if (e.target.closest?.(".tabbar, .seg")) return;
@@ -424,84 +423,12 @@ function setupConnectivity() {
   });
   window.addEventListener("online", () => {
     toast(t("backOnline"), { id: "net", timeout: 1800 });
-    load({ forceLive: true, silent: true }).then(() => refreshForTab());
-  });
-}
-
-/* —— Service worker & updates —————————————————————————————————————————
- * The worker serves the app offline. A deploy installs a new worker in
- * the background and it takes over at once. Nobody is asked to update:
- *
- * - Opening the app already runs the new build, since the worker fetches
- *   the page network first. When the worker that takes over reports the
- *   build this page runs, there is nothing to do.
- * - A page left open across a deploy reloads itself quietly: as soon as
- *   it goes to the background, or once nobody has touched it for
- *   IDLE_RELOAD_MS. Never with a film sheet or the feedback form open,
- *   and never offline. It comes back on the same tab, day, scroll
- *   position, unfolded seat charts and search, without the opening ripple.
- * - Settings → Check for updates applies one straight away.
- *
- * A snapshot refresh is not a new build (deploy/server/update.sh stamps
- * the last commit that changed the app), so the programme reaches an
- * open app through its own two-minute re-read, not through a reload.
- */
-const IDLE_RELOAD_MS = 45_000;
-const UPDATE_CHECK_MS = 10 * 60_000;
-let swReg = null;
-let lastUpdateCheck = 0;
-let lastInput = Date.now();
-/** A newer build has taken this page over; reload at the next quiet moment. */
-let outdated = false;
-/** Settings, waiting to hear whether the worker it found makes this page outdated. */
-let checkWaiter = null;
-let reloading = false;
-
-function setupServiceWorker() {
-  const touched = () => (lastInput = Date.now());
-  for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) {
-    addEventListener(type, touched, { passive: true, capture: true });
-  }
-  // Coming back to the app (unlocking, switching to it, or the browser
-  // restoring it from its back/forward cache) counts as a touch: someone
-  // is about to read it. A phone unlocked after a deploy finds the new
-  // worker only now, and must not reload under them a few seconds later
-  // because the last real touch was before it went in a pocket.
-  // (Registered before boot's own visibility handler, which runs a beat
-  // straight away.)
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") touched();
-  });
-  addEventListener("pageshow", (e) => e.persisted && touched());
-  if (!("serviceWorker" in navigator)) return;
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  if (local) {
-    navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
-    return;
-  }
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then((reg) => {
-      swReg = reg;
-    })
-    .catch(() => {});
-  navigator.serviceWorker.addEventListener("controllerchange", async () => {
-    const build = await workerBuild(navigator.serviceWorker.controller);
-    // The first install, or a deploy this page already loaded, changes
-    // nothing. Anything else means this page runs an older build.
-    if (build !== APP_VERSION) outdated = true;
-    checkWaiter?.(outdated);
-    if (document.visibilityState === "hidden") applyUpdateIfQuiet({ hidden: true });
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") applyUpdateIfQuiet({ hidden: true });
+    load({ forceLive: true, silent: true });
   });
 }
 
 /** Reload for the new build, keeping what is on screen for the next page. */
-function reloadQuietly() {
-  if (reloading) return;
-  reloading = true;
+function saveView() {
   try {
     sessionStorage.setItem(
       RESUME_KEY,
@@ -518,70 +445,6 @@ function reloadQuietly() {
   } catch {
     /* private mode: it reloads onto today instead */
   }
-  location.reload();
 }
 
-/**
- * Reload for an update if nothing would be lost: no film sheet or
- * feedback form open, a connection to fetch the live figures again, and,
- * while the page is on screen, nobody touching it for IDLE_RELOAD_MS,
- * typing, or pulling. Going to the background needs only the first two.
- */
-function applyUpdateIfQuiet({ hidden = false } = {}) {
-  if (!outdated || reloading) return false;
-  if (navigator.onLine === false) return false;
-  if (isSheetOpen() || document.querySelector("dialog[open]")) return false;
-  if (!hidden) {
-    if (Date.now() - lastInput < IDLE_RELOAD_MS) return false;
-    if (document.activeElement?.matches?.("input, textarea, select")) return false;
-    if (document.documentElement.classList.contains("is-pulling")) return false;
-  }
-  reloadQuietly();
-  return true;
-}
-
-/**
- * Look for a new build. From Settings (`apply`) it waits to see what the
- * check found and says so: "updating" (the page reloads now), "current",
- * "pending" (still downloading after 20 s) or "unavailable" (offline, or
- * nothing to ask).
- */
-async function checkUpdate({ apply = false } = {}) {
-  lastUpdateCheck = Date.now();
-  if (apply && outdated) {
-    reloadQuietly();
-    return "updating";
-  }
-  if (!swReg || navigator.onLine === false) return "unavailable";
-  try {
-    await swReg.update();
-  } catch {
-    return "unavailable";
-  }
-  if (!apply) return "";
-  if (!swReg.installing && !swReg.waiting) return "current";
-  // A new worker is on its way: give it 20 s to take over and say whether
-  // it serves anything newer than this page. One still downloading after
-  // that applies the quiet way, by itself.
-  const worker = swReg.installing || swReg.waiting;
-  const behind = await new Promise((resolve) => {
-    checkWaiter = resolve;
-    setTimeout(() => resolve("slow"), 20_000);
-    // An install that dies (a precache fetch failing on a weak signal)
-    // leaves nothing on its way; say so rather than "downloading".
-    worker?.addEventListener("statechange", () => worker.state === "redundant" && resolve("failed"));
-  });
-  checkWaiter = null;
-  if (behind === "failed") return "unavailable";
-  if (behind === "slow") return "pending";
-  if (!behind) return "current";
-  reloadQuietly();
-  return "updating";
-}
-
-function maybeCheckUpdate() {
-  if (Date.now() - lastUpdateCheck > UPDATE_CHECK_MS) checkUpdate();
-}
-
-// Last, so every const above is initialised before boot reads it.
 boot();
