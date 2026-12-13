@@ -23,6 +23,22 @@ export const REINSTALL_EPOCH = "2026-12-buen-info";
 /** Structured changelog (newest first). `major: true` triggers a one-time toast. */
 export const RELEASES = [
   {
+    version: "2.12.2",
+    date: "2026-12-13",
+    major: false,
+    title: { nb: "Jevnere bytte mellom Kino og Kulturhus", en: "Smoother venue switch" },
+    items: [
+      {
+        icon: "stage", tag: "improved",
+        title: { nb: "Glir over uten hakking", en: "Slides across without stutter" },
+        desc: {
+          nb: "Nettleseren tar seg av overgangen, og markeringen i toppen glir rett over til den nye siden. Programmet tegnes når overgangen er ferdig.",
+          en: "The browser runs the transition, and the header pill slides straight to the new page. The programme draws once the slide is done.",
+        },
+      },
+    ],
+  },
+  {
     version: "2.12.1",
     date: "2026-12-13",
     major: false,

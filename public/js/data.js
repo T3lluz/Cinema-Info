@@ -304,6 +304,10 @@ async function loadProgramSnapshot() {
 export async function load({ forceLive = false, silent = false, ifChanged = false } = {}) {
   if (!silent) setBusy(true);
   try {
+    // Arriving from Kulturhus, the 640 KB parse and first draw wait for the
+    // page transition (index.html), so the slide never stutters. The file
+    // itself was preloaded meanwhile.
+    await window.venueReady;
     let data;
     try {
       data = await loadProgramSnapshot();

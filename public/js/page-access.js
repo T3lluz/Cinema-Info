@@ -15,8 +15,6 @@
  * plain static copy) and on the tailnet, every page is open.
  */
 
-import { slideTo } from "./ui.js?v=dev";
-
 export const PAGES = ["kino", "kulturhus"];
 export const PAGE_NAMES = { kino: "Buen Kino", kulturhus: "Buen Kulturhus" };
 
@@ -444,15 +442,6 @@ export function arrivedFromVenueSwitch() {
 }
 
 /** Place the liquid pill indicator under the active venue button. */
-function placeVenueIndicator({ instant = false, targetBtn = null } = {}) {
-  const nav = trigger();
-  const ind = nav?.querySelector(":scope > .vs-ind");
-  const btn = targetBtn || nav?.querySelector('.vs-btn[aria-current="page"]');
-  if (!ind || !btn || !btn.offsetWidth) return;
-  slideTo(ind, { x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight }, { axis: "x", instant });
-  ind.classList.add("is-placed");
-}
-
 function showKulturhusNewDot(nav, access) {
   const btn = nav?.querySelector('.vs-btn[data-page="kulturhus"]');
   if (!btn) return;
@@ -501,7 +490,6 @@ function paintSwitch(access) {
     }
   }
   showKulturhusNewDot(nav, access);
-  placeVenueIndicator();
   warmOpenPages(nav);
 }
 
@@ -537,57 +525,30 @@ function consumeArrival(nav) {
     sessionStorage.removeItem(VENUE_NAV_KEY);
   } catch { /* ignore */ }
   const fresh = navState && navState.to === cur && PAGES.includes(navState.from) && navState.from !== cur && Date.now() - navState.at < VENUE_NAV_TTL_MS;
-  const fromBtn = fresh ? nav.querySelector(`.vs-btn[data-page="${navState.from}"]`) : null;
   const toBtn = nav.querySelector(`.vs-btn[data-page="${cur}"]`);
-
-  if (fresh) venueArrivedFrom = navState.from;
-  if (fresh && fromBtn && toBtn && !reducedMotion()) {
-    const dir = PAGES.indexOf(cur) > PAGES.indexOf(navState.from) ? "forward" : "back";
-    document.documentElement.dataset.venueEnter = dir;
-    // The pill started sliding on the tap. When the page came back fast,
-    // finish that slide here. After a slow load it has already landed.
-    const midSlide = Date.now() - navState.at < 320;
-    placeVenueIndicator({ instant: true, targetBtn: midSlide ? fromBtn : toBtn });
-    requestAnimationFrame(() => {
-      if (midSlide) placeVenueIndicator({ instant: false, targetBtn: toBtn });
-      toBtn.classList.add("is-pop");
-      setTimeout(() => toBtn.classList.remove("is-pop"), 560);
-    });
-    setTimeout(() => {
-      delete document.documentElement.dataset.venueEnter;
-    }, 460);
-  } else {
-    delete document.documentElement.dataset.venueEnter;
-    placeVenueIndicator({ instant: true });
+  if (!fresh) return;
+  venueArrivedFrom = navState.from;
+  // The browser's view transition moves the pill. The icon only pops.
+  if (toBtn && !reducedMotion()) {
+    toBtn.classList.add("is-pop");
+    setTimeout(() => toBtn.classList.remove("is-pop"), 560);
   }
 }
 
 // Leave navigation to the anchor, with no delay. The outgoing programme
-// stays readable while the next page loads; only the pill moves, so the
-// tap answers at once.
-function rememberSwitch(nav, btn) {
+// stays readable while the next page loads. The current pill stays put,
+// so the view transition can slide it from here to the new button.
+function rememberSwitch(btn) {
   try {
     sessionStorage.setItem(VENUE_NAV_KEY, JSON.stringify({ from: currentPage(), to: btn.dataset.page, at: Date.now() }));
   } catch { /* Storage can be disabled. The link still works. */ }
-  for (const b of nav.querySelectorAll(".vs-btn[data-page]")) {
-    if (b === btn) b.setAttribute("aria-current", "page");
-    else b.removeAttribute("aria-current");
-  }
-  placeVenueIndicator({ targetBtn: btn });
+  btn.classList.add("is-going");
 }
 
 export function initPageSwitch() {
   const nav = trigger();
   if (!nav || nav.dataset.switchReady) return;
   nav.dataset.switchReady = "1";
-
-  if (!nav.querySelector(":scope > .vs-ind")) {
-    const ind = document.createElement("span");
-    ind.className = "vs-ind";
-    ind.setAttribute("data-js-style", "");
-    ind.setAttribute("aria-hidden", "true");
-    nav.prepend(ind);
-  }
 
   consumeArrival(nav);
 
@@ -605,17 +566,15 @@ export function initPageSwitch() {
       openPageAccess(e);
       return;
     }
-    rememberSwitch(nav, btn);
+    rememberSwitch(btn);
   });
 
   // Restore clean state if the user comes back via bfcache.
   addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
+    for (const b of nav.querySelectorAll(".is-going")) b.classList.remove("is-going");
     getPageAccess({ fresh: true }).then(paintSwitch);
-    placeVenueIndicator({ instant: true });
   });
-  addEventListener("resize", () => placeVenueIndicator({ instant: true }));
-  document.fonts?.ready?.then(() => placeVenueIndicator());
   document.addEventListener("page-access-changed", (e) => {
     if (e.detail) paintSwitch(e.detail);
   });

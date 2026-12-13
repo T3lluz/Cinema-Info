@@ -39,11 +39,18 @@
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.querySelector('meta[name="theme-color"]').content = dark ? "#0c0c0e" : "#f4f2ef";
         if (p.lang === "en") document.documentElement.lang = "en";
-        var vn = JSON.parse(sessionStorage.getItem("buenVenueNav") || "null");
-        if (vn && vn.to === "kino" && vn.from === "kulturhus" && Date.now() - vn.at < 3500) {
-          document.documentElement.dataset.venueEnter = "back";
-        }
       } catch (e) {}
+      // A venue switch arrives with the browser's page transition. The
+      // programme is parsed and drawn once it has run, so the slide never
+      // shares the main thread with that work.
+      window.venueReady = new Promise(function (done) {
+        if (!("onpagereveal" in window)) return done();
+        addEventListener("pagereveal", function (e) {
+          if (e.viewTransition) e.viewTransition.finished.then(done, done);
+          else done();
+        }, { once: true });
+        setTimeout(done, 1500);
+      });
     </script>
     <link rel="modulepreload" href="js/app.js?v=dev" />
     <link rel="modulepreload" href="js/shell.js?v=dev" />
@@ -75,12 +82,13 @@
           <div class="brand">
             <img class="brand-mark" src="assets/favicon.svg" alt="Buen Info" width="30" height="30" />
             <nav id="pages" class="venue-switch" aria-label="Buen Kino · Buen Kulturhus">
-              <span class="vs-ind" data-js-style aria-hidden="true"></span>
               <a class="vs-btn" data-page="kino" data-state="here" href="./" aria-current="page" title="Buen Kino">
+                <span class="vs-pill" aria-hidden="true"></span>
                 <svg class="vs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>
                 <span class="vs-label">Kino</span>
               </a>
               <a class="vs-btn" data-page="kulturhus" data-state="open" href="kulturhus/" title="Buen Kulturhus">
+                <span class="vs-pill" aria-hidden="true"></span>
                 <svg class="vs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h18M4.5 4.5v15M19.5 4.5v15M4.5 13.5c3-1 5-4 5.5-9M19.5 13.5c-3-1-5-4-5.5-9M3 19.5h18M12 11.5v4M10 13.5h4"/></svg>
                 <span class="vs-label">Kulturhus</span>
               </a>

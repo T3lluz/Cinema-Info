@@ -226,6 +226,8 @@ async function fetchProgramme() {
   try {
     const dx = hosted ? read("../api/kulturhus") : null;
     const snapshot = await read("../data/kulturhus.json");
+    // Draw after the venue switch's page transition (index.html).
+    await window.venueReady;
     if (snapshot) {
       listings = snapshot;
       if (!S.state && hosted && !location.hash) merge(true);
