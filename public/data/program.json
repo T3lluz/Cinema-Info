@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T02:47:30.868Z",
+  "updatedAt": "2026-12-13T09:58:58.626Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -18497,7 +18497,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -18775,7 +18775,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19037,7 +19037,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19264,7 +19264,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19535,7 +19535,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19864,7 +19864,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93645/purchase?kanal=dxf",
       "eventId": "93645",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19874,8 +19874,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 107
+      "capacity": 106,
+      "available": 99
     },
     {
       "id": "EDI20250806-2026-12-13T17:30:00-Kinosal",
@@ -20162,8 +20162,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 105,
-      "available": 31
+      "capacity": 110,
+      "available": 36
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -20195,7 +20195,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.98,
+          "value": 3.97,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20420,7 +20420,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.98,
+          "value": 3.97,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20564,7 +20564,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.98,
+          "value": 3.97,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20686,7 +20686,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.98,
+          "value": 3.97,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -21046,7 +21046,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.73,
+          "value": 2.72,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -21087,8 +21087,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 106,
-      "available": 84
+      "capacity": 110,
+      "available": 88
     }
   ]
 }
