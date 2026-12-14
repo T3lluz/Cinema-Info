@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:26:14.417Z",
+  "updatedAt": "2026-12-14T10:41:45.545Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -18214,11 +18214,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
@@ -18492,11 +18492,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
@@ -18754,11 +18754,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
@@ -18981,11 +18981,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
@@ -19252,11 +19252,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
@@ -19748,7 +19748,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 13,
+      "sold": 15,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19758,8 +19758,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 258,
-      "available": 245
+      "capacity": 256,
+      "available": 241
     },
     {
       "id": "NOR20240691-2026-12-15T17:00:00-Kinosal",
@@ -19946,12 +19946,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 48,
+      "sold": 54,
       "eventStatus": "ok",
       "ratings": null,
-      "reserved": 3,
+      "reserved": 10,
       "capacity": 110,
-      "available": 59
+      "available": 46
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -19982,9 +19982,9 @@
       "sold": 89,
       "eventStatus": "ok",
       "ratings": null,
-      "reserved": 0,
+      "reserved": 2,
       "capacity": 110,
-      "available": 21
+      "available": 19
     },
     {
       "id": "NOR20240691-2026-12-17T17:00:00-Kinosal",
@@ -20100,12 +20100,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 49,
+      "sold": 51,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 61
+      "available": 59
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -20474,12 +20474,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 110,
-      "available": 106
+      "capacity": 108,
+      "available": 102
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20763,11 +20763,11 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.72,
+          "value": 2.71,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
-          "value": 81,
+          "value": 82,
           "url": "https://www.rottentomatoes.com/m/violent_night_2"
         }
       },
