@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:32:43.073Z",
+  "updatedAt": "2026-12-15T16:44:40.781Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -17804,7 +17804,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18074,7 +18074,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18392,7 +18392,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18928,7 +18928,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19227,7 +19227,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19475,7 +19475,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93641/purchase?kanal=dxf",
       "eventId": "93641",
       "promoterId": "202",
-      "sold": 109,
+      "sold": 110,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19486,7 +19486,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 1
+      "available": 0
     },
     {
       "id": "EDI20251703-2026-12-15T13:15:00-Storsal",
@@ -19512,7 +19512,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 55,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19523,7 +19523,7 @@
       },
       "reserved": 0,
       "capacity": 258,
-      "available": 238
+      "available": 203
     },
     {
       "id": "NOR20240691-2026-12-15T17:00:00-Kinosal",
@@ -19552,7 +19552,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93987/purchase?kanal=dxf",
       "eventId": "93987",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19563,7 +19563,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 100
     },
     {
       "id": "EDI20260849-2026-12-15T17:30:00-Storsal",
@@ -19601,7 +19601,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19633,7 +19633,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 102,
+      "sold": 104,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19643,8 +19643,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 8
+      "capacity": 108,
+      "available": 4
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -19672,17 +19672,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93119/purchase?kanal=dxf",
       "eventId": "93119",
       "promoterId": "202",
-      "sold": 26,
+      "sold": 31,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.02,
+          "value": 4.04,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 220
+      "capacity": 245,
+      "available": 214
     },
     {
       "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
@@ -19743,12 +19743,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93227/purchase?kanal=dxf",
       "eventId": "93227",
       "promoterId": "202",
-      "sold": 93,
+      "sold": 96,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 17
+      "available": 14
     },
     {
       "id": "NOR20240691-2026-12-17T17:00:00-Kinosal",
@@ -19777,7 +19777,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93343/purchase?kanal=dxf",
       "eventId": "93343",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19788,7 +19788,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 108
     },
     {
       "id": "EDI20261109-2026-12-17T17:30:00-Storsal",
@@ -19864,12 +19864,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 56,
+      "sold": 63,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 54
+      "available": 47
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -19901,7 +19901,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.02,
+          "value": 4.04,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -19935,12 +19935,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 58,
+      "sold": 60,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 107,
-      "available": 49
+      "available": 47
     },
     {
       "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
@@ -20008,12 +20008,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 23,
+      "sold": 25,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 223
+      "available": 221
     },
     {
       "id": "EDI20251026-2026-12-18T20:45:00-Kinosal",
@@ -20041,17 +20041,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
-      "sold": 16,
+      "sold": 20,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.02,
+          "value": 4.04,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 94
+      "available": 90
     },
     {
       "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
@@ -20129,7 +20129,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20167,7 +20167,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.02,
+          "value": 4.04,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20199,7 +20199,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
       "eventId": "93954",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20209,8 +20209,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 284,
-      "available": 282
+      "capacity": 246,
+      "available": 242
     },
     {
       "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
@@ -20238,12 +20238,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 17,
+      "sold": 19,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 93
+      "available": 91
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20288,8 +20288,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20261109-2026-12-20T14:50:00-Storsal",
@@ -20415,7 +20415,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20447,7 +20447,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 18,
+      "sold": 22,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20457,8 +20457,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 90
+      "capacity": 110,
+      "available": 88
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20486,12 +20486,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 241
+      "available": 239
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20615,7 +20615,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.16,
+          "value": 3.15,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20686,7 +20686,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.02,
+          "value": 4.04,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20724,8 +20724,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 104,
-      "available": 76
+      "capacity": 110,
+      "available": 82
     },
     {
       "id": "EDI20240230-2026-12-25T17:45:00-Kinosal",
@@ -20786,7 +20786,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93980/purchase?kanal=dxf",
       "eventId": "93980",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20804,8 +20804,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 108,
+      "available": 106
     }
   ]
 }
