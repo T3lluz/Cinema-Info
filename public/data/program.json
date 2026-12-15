@@ -1,243 +1,7 @@
 {
-  "updatedAt": "2026-12-14T10:41:45.545Z",
+  "updatedAt": "2026-12-15T08:32:43.073Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251106-2026-08-16T15:00:00-Kinosal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Kinosal",
-      "start": "2026-08-16T15:00:00",
-      "end": "2026-08-16T16:34:00",
-      "dayKey": "2026-08-16",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92801/purchase?kanal=dxf",
-      "eventId": "92801",
-      "promoterId": "202",
-      "sold": 26,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 84
-    },
-    {
-      "id": "EDI20260819-2026-08-16T16:00:00-Storsal",
-      "title": "Vaiana",
-      "screen": "Storsal",
-      "start": "2026-08-16T16:00:00",
-      "end": "2026-08-16T18:05:51",
-      "dayKey": "2026-08-16",
-      "runningMinutes": 115,
-      "runningLabel": "1 t. 55 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": "Thomas Kail",
-      "premiere": "2026-07-10",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/00979151e340722952a4e453830b15b8bb625663-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92830/purchase?kanal=dxf",
-      "eventId": "92830",
-      "promoterId": "202",
-      "sold": 9,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.8,
-          "id": "tt27419466",
-          "url": "https://www.imdb.com/title/tt27419466/"
-        },
-        "letterboxd": {
-          "value": 2.71,
-          "url": "https://letterboxd.com/film/moana/"
-        },
-        "tomatoes": {
-          "value": 88,
-          "url": "https://www.rottentomatoes.com/m/moana_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 286,
-      "available": 277
-    },
-    {
-      "id": "EDI20240688-2026-08-16T17:15:00-Kinosal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Kinosal",
-      "start": "2026-08-16T17:15:00",
-      "end": "2026-08-16T19:49:49",
-      "dayKey": "2026-08-16",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92800/purchase?kanal=dxf",
-      "eventId": "92800",
-      "promoterId": "202",
-      "sold": 23,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 87
-    },
-    {
-      "id": "EDI20260623-2026-08-16T19:30:00-Storsal",
-      "title": "The Invite",
-      "screen": "Storsal",
-      "start": "2026-08-16T19:30:00",
-      "end": "2026-08-16T21:27:00",
-      "dayKey": "2026-08-16",
-      "runningMinutes": 106,
-      "runningLabel": "1 t. 46 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": true,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "director": "Olivia Wilde",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/59ddb42978a630c065866367e38b465118602c08-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92802/purchase?kanal=dxf",
-      "eventId": "92802",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 7.8,
-          "id": "tt14173636",
-          "url": "https://www.imdb.com/title/tt14173636/"
-        },
-        "letterboxd": {
-          "value": 3.99,
-          "url": "https://letterboxd.com/film/the-invite-2026/"
-        },
-        "tomatoes": {
-          "value": 89,
-          "url": "https://www.rottentomatoes.com/m/the_invite"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 246
-    },
-    {
-      "id": "WAB20240233-2026-08-16T20:30:00-Kinosal",
-      "title": "The End of Oak Street",
-      "screen": "Kinosal",
-      "start": "2026-08-16T20:30:00",
-      "end": "2026-08-16T22:20:00",
-      "dayKey": "2026-08-16",
-      "runningMinutes": 100,
-      "runningLabel": "1 t. 40 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Mystery"
-      ],
-      "director": "David Robert Mitchell",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/06a5c5a12f39cac43d7d9abd76ae107e162c3e3b-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92799/purchase?kanal=dxf",
-      "eventId": "92799",
-      "promoterId": "202",
-      "sold": 7,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt27165187",
-          "url": "https://www.imdb.com/title/tt27165187/"
-        },
-        "letterboxd": {
-          "value": 3.09,
-          "url": "https://letterboxd.com/film/the-end-of-oak-street/"
-        },
-        "tomatoes": {
-          "value": 77,
-          "url": "https://www.rottentomatoes.com/m/the_end_of_oak_street"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 103
-    },
     {
       "id": "EDI20260623-2026-08-18T13:00:00-Kinosal",
       "title": "The Invite",
@@ -13962,7 +13726,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14179,7 +13943,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14401,7 +14165,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14564,7 +14328,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14731,7 +14495,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14814,7 +14578,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14973,7 +14737,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15097,7 +14861,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15266,7 +15030,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15595,7 +15359,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15764,7 +15528,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15851,7 +15615,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16022,7 +15786,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16241,7 +16005,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16538,7 +16302,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16794,7 +16558,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17012,7 +16776,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17089,7 +16853,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17363,7 +17127,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17853,7 +17617,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18040,7 +17804,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18310,7 +18074,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18583,7 +18347,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18628,7 +18392,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18797,7 +18561,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19119,7 +18883,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19164,7 +18928,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19295,7 +19059,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19418,7 +19182,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19463,7 +19227,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19585,7 +19349,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19748,7 +19512,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93867/purchase?kanal=dxf",
       "eventId": "93867",
       "promoterId": "202",
-      "sold": 15,
+      "sold": 20,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19758,8 +19522,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 256,
-      "available": 241
+      "capacity": 258,
+      "available": 238
     },
     {
       "id": "NOR20240691-2026-12-15T17:00:00-Kinosal",
@@ -19792,7 +19556,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19837,7 +19601,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19869,7 +19633,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 91,
+      "sold": 102,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19880,7 +19644,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 19
+      "available": 8
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -19912,7 +19676,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.97,
+          "value": 4.02,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -19946,12 +19710,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 54,
+      "sold": 78,
       "eventStatus": "ok",
       "ratings": null,
-      "reserved": 10,
+      "reserved": 3,
       "capacity": 110,
-      "available": 46
+      "available": 29
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -19979,12 +19743,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93227/purchase?kanal=dxf",
       "eventId": "93227",
       "promoterId": "202",
-      "sold": 89,
+      "sold": 93,
       "eventStatus": "ok",
       "ratings": null,
-      "reserved": 2,
+      "reserved": 0,
       "capacity": 110,
-      "available": 19
+      "available": 17
     },
     {
       "id": "NOR20240691-2026-12-17T17:00:00-Kinosal",
@@ -20017,7 +19781,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20100,12 +19864,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 51,
+      "sold": 56,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 59
+      "available": 54
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -20137,7 +19901,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.97,
+          "value": 4.02,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20171,12 +19935,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 53,
+      "sold": 58,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 107,
-      "available": 54
+      "available": 49
     },
     {
       "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
@@ -20209,7 +19973,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20244,12 +20008,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 23,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 246,
-      "available": 224
+      "available": 223
     },
     {
       "id": "EDI20251026-2026-12-18T20:45:00-Kinosal",
@@ -20277,17 +20041,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
-      "sold": 12,
+      "sold": 16,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.97,
+          "value": 4.02,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 98
+      "available": 94
     },
     {
       "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
@@ -20320,7 +20084,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20365,7 +20129,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20403,7 +20167,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.97,
+          "value": 4.02,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20435,7 +20199,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
       "eventId": "93954",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20445,8 +20209,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 284,
+      "available": 282
     },
     {
       "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
@@ -20474,12 +20238,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 17,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 108,
-      "available": 102
+      "capacity": 110,
+      "available": 93
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20572,8 +20336,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "NOR20240691-2026-12-20T15:30:00-Kinosal",
@@ -20606,7 +20370,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20651,13 +20415,13 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.17,
+          "value": 3.16,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20251703-2026-12-20T18:00:00-Kinosal",
@@ -20683,7 +20447,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20693,8 +20457,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 102
+      "capacity": 108,
+      "available": 90
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20726,8 +20490,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 243,
-      "available": 238
+      "capacity": 246,
+      "available": 241
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20776,6 +20540,161 @@
       "available": 110
     },
     {
+      "id": "NOR20240691-2026-12-21T17:00:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-21T17:00:00",
+      "end": "2026-12-21T18:23:00",
+      "dayKey": "2026-12-21",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93643/purchase?kanal=dxf",
+      "eventId": "93643",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20260849-2026-12-21T17:30:00-Storsal",
+      "title": "Asterix: Kongeriket Nubia",
+      "screen": "Storsal",
+      "start": "2026-12-21T17:30:00",
+      "end": "2026-12-21T19:06:41",
+      "dayKey": "2026-12-21",
+      "runningMinutes": 86,
+      "runningLabel": "1 t. 26 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alexandre Heboyan",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/5e68bea3e1d9339d61dfffdff0641b39800174d3-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93996/purchase?kanal=dxf",
+      "eventId": "93996",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt32243339",
+          "url": "https://www.imdb.com/title/tt32243339/"
+        },
+        "letterboxd": {
+          "value": 3.16,
+          "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "BVI20200545-2026-12-21T19:00:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-21T19:00:00",
+      "end": "2026-12-21T21:40:00",
+      "dayKey": "2026-12-21",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93299/purchase?kanal=dxf",
+      "eventId": "93299",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20251026-2026-12-21T19:45:00-Storsal",
+      "title": "Dune: Part Three",
+      "screen": "Storsal",
+      "start": "2026-12-21T19:45:00",
+      "end": "2026-12-21T22:25:00",
+      "dayKey": "2026-12-21",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/14336131d1a3bbf9b12e9a8af1496516e55b04e4-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93332/purchase?kanal=dxf",
+      "eventId": "93332",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 4.02,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "NOR20240710-2026-12-25T15:30:00-Kinosal",
       "title": "Bukkene Bruse drar til Syden",
       "screen": "Kinosal",
@@ -20792,7 +20711,8 @@
       "showType": "Norgespremiere",
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Fantasy"
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
@@ -20800,12 +20720,92 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 28,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 104,
+      "available": 76
+    },
+    {
+      "id": "EDI20240230-2026-12-25T17:45:00-Kinosal",
+      "title": "ViQueens",
+      "screen": "Kinosal",
+      "start": "2026-12-25T17:45:00",
+      "end": "2026-12-25T19:31:00",
+      "dayKey": "2026-12-25",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93743/purchase?kanal=dxf",
+      "eventId": "93743",
+      "promoterId": "202",
+      "sold": 0,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 88
+      "available": 110
+    },
+    {
+      "id": "EDI20250806-2027-01-05T13:00:00-Kinosal",
+      "title": "Focker In-Law",
+      "screen": "Kinosal",
+      "start": "2027-01-05T13:00:00",
+      "end": "2027-01-05T14:55:26",
+      "dayKey": "2027-01-05",
+      "runningMinutes": 105,
+      "runningLabel": "1 t. 45 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": "Seniorkino",
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "John Hamburg",
+      "premiere": "2026-11-27",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/c103dfec09c25b19ec70e6c5c3fe406a0ca4296d-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93980/purchase?kanal=dxf",
+      "eventId": "93980",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.3,
+          "id": "tt34966140",
+          "url": "https://www.imdb.com/title/tt34966140/"
+        },
+        "letterboxd": {
+          "value": 3.03,
+          "url": "https://letterboxd.com/film/focker-in-law/"
+        },
+        "tomatoes": {
+          "value": 86,
+          "url": "https://www.rottentomatoes.com/m/focker_in_law"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
     }
   ]
 }
