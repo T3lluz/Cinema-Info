@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:11:04.741Z",
+  "updatedAt": "2026-12-16T20:14:21.007Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -17804,7 +17804,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18074,7 +18074,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18392,7 +18392,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -18928,7 +18928,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19227,7 +19227,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19601,7 +19601,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -19681,7 +19681,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -19715,17 +19715,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 91,
+      "sold": 106,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
-      "reserved": 3,
+      "reserved": 0,
       "capacity": 110,
-      "available": 16
+      "available": 4
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -19753,17 +19753,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93227/purchase?kanal=dxf",
       "eventId": "93227",
       "promoterId": "202",
-      "sold": 100,
+      "sold": 106,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 10
+      "available": 4
     },
     {
       "id": "NOR20240691-2026-12-17T17:00:00-Kinosal",
@@ -19879,17 +19879,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 74,
+      "sold": 89,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 36
+      "available": 21
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -19917,7 +19917,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93228/purchase?kanal=dxf",
       "eventId": "93228",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19926,13 +19926,13 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 239
+      "capacity": 245,
+      "available": 237
     },
     {
       "id": "BVI20200545-2026-12-18T17:00:00-Kinosal",
@@ -19960,17 +19960,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 62,
+      "sold": 70,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
       "capacity": 107,
-      "available": 45
+      "available": 37
     },
     {
       "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
@@ -19999,7 +19999,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93989/purchase?kanal=dxf",
       "eventId": "93989",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20009,8 +20009,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 282,
+      "available": 278
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
@@ -20038,17 +20038,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 35,
+      "sold": 40,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
-      "capacity": 244,
-      "available": 209
+      "capacity": 246,
+      "available": 206
     },
     {
       "id": "EDI20251026-2026-12-18T20:45:00-Kinosal",
@@ -20085,7 +20085,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -20169,7 +20169,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20212,13 +20212,13 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
-      "reserved": 0,
+      "reserved": 3,
       "capacity": 110,
-      "available": 109
+      "available": 106
     },
     {
       "id": "EDI20251703-2026-12-19T17:30:00-Storsal",
@@ -20244,7 +20244,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
       "eventId": "93954",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20255,7 +20255,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 240
+      "available": 238
     },
     {
       "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
@@ -20283,17 +20283,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 32,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 88
+      "available": 78
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20426,8 +20426,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 102,
-      "available": 94
+      "capacity": 110,
+      "available": 102
     },
     {
       "id": "EDI20260849-2026-12-20T17:30:00-Storsal",
@@ -20465,7 +20465,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20497,7 +20497,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 27,
+      "sold": 31,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20508,7 +20508,7 @@
       },
       "reserved": 0,
       "capacity": 108,
-      "available": 81
+      "available": 77
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20536,17 +20536,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 238
+      "available": 236
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20670,7 +20670,7 @@
           "url": "https://www.imdb.com/title/tt32243339/"
         },
         "letterboxd": {
-          "value": 3.15,
+          "value": 3.14,
           "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
         }
       },
@@ -20704,17 +20704,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93299/purchase?kanal=dxf",
       "eventId": "93299",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 16,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
       "reserved": 0,
-      "capacity": 105,
-      "available": 98
+      "capacity": 107,
+      "available": 91
     },
     {
       "id": "EDI20251026-2026-12-21T19:45:00-Storsal",
@@ -20742,7 +20742,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93332/purchase?kanal=dxf",
       "eventId": "93332",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20751,13 +20751,13 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 284,
+      "available": 282
     },
     {
       "id": "NOR20240691-2026-12-22T16:50:00-Kinosal",
@@ -20873,7 +20873,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93991/purchase?kanal=dxf",
       "eventId": "93991",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 9,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20882,13 +20882,13 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 107,
+      "available": 98
     },
     {
       "id": "BVI20200545-2026-12-22T19:50:00-Storsal",
@@ -20920,7 +20920,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
@@ -21035,7 +21035,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
@@ -21078,7 +21078,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.23,
+          "value": 4.22,
           "url": "https://letterboxd.com/film/dune-part-three/"
         }
       },
@@ -21183,7 +21183,7 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 3.13,
+          "value": 3.09,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         }
       },
@@ -21217,12 +21217,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93580/purchase?kanal=dxf",
       "eventId": "93580",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 243,
+      "available": 240
     },
     {
       "id": "EDI20250806-2027-01-05T13:00:00-Kinosal",
