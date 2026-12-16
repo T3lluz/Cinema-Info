@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T16:44:40.781Z",
+  "updatedAt": "2026-12-16T04:59:59.441Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -17978,7 +17978,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -18256,7 +18256,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -18518,7 +18518,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -18745,7 +18745,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19016,7 +19016,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -19633,7 +19633,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93642/purchase?kanal=dxf",
       "eventId": "93642",
       "promoterId": "202",
-      "sold": 104,
+      "sold": 109,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19643,8 +19643,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 4
+      "capacity": 110,
+      "available": 1
     },
     {
       "id": "EDI20251026-2026-12-15T20:00:00-Storsal",
@@ -19672,17 +19672,22 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93119/purchase?kanal=dxf",
       "eventId": "93119",
       "promoterId": "202",
-      "sold": 31,
+      "sold": 36,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.04,
+          "value": 4.21,
           "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
         }
       },
       "reserved": 0,
-      "capacity": 245,
-      "available": 214
+      "capacity": 246,
+      "available": 210
     },
     {
       "id": "BVI20200545-2026-12-16T16:45:00-Kinosal",
@@ -19710,12 +19715,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93866/purchase?kanal=dxf",
       "eventId": "93866",
       "promoterId": "202",
-      "sold": 78,
+      "sold": 89,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 3,
       "capacity": 110,
-      "available": 29
+      "available": 18
     },
     {
       "id": "BVI20200545-2026-12-16T20:00:00-Kinosal",
@@ -19745,7 +19755,12 @@
       "promoterId": "202",
       "sold": 96,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
       "available": 14
@@ -19777,7 +19792,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93343/purchase?kanal=dxf",
       "eventId": "93343",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19788,7 +19803,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 108
+      "available": 104
     },
     {
       "id": "EDI20261109-2026-12-17T17:30:00-Storsal",
@@ -19864,12 +19879,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93230/purchase?kanal=dxf",
       "eventId": "93230",
       "promoterId": "202",
-      "sold": 63,
+      "sold": 69,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
-      "available": 47
+      "available": 41
     },
     {
       "id": "EDI20251026-2026-12-17T20:00:00-Storsal",
@@ -19901,8 +19921,13 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.04,
+          "value": 4.21,
           "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
         }
       },
       "reserved": 0,
@@ -19935,12 +19960,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 60,
+      "sold": 62,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 107,
-      "available": 47
+      "available": 45
     },
     {
       "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
@@ -20008,12 +20038,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 25,
+      "sold": 33,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
-      "capacity": 246,
-      "available": 221
+      "capacity": 244,
+      "available": 211
     },
     {
       "id": "EDI20251026-2026-12-18T20:45:00-Kinosal",
@@ -20041,17 +20076,22 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 26,
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.04,
+          "value": 4.21,
           "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 90
+      "available": 84
     },
     {
       "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
@@ -20167,8 +20207,13 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.04,
+          "value": 4.21,
           "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
         }
       },
       "reserved": 0,
@@ -20199,7 +20244,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
       "eventId": "93954",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20210,7 +20255,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 240
     },
     {
       "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
@@ -20238,12 +20283,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 19,
+      "sold": 22,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
-      "available": 91
+      "available": 88
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20447,7 +20497,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 27,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20457,8 +20507,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 88
+      "capacity": 108,
+      "available": 81
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20486,12 +20536,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 8,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 246,
-      "available": 239
+      "available": 238
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20527,7 +20582,7 @@
           "url": "https://www.imdb.com/title/tt32432428/"
         },
         "letterboxd": {
-          "value": 2.71,
+          "value": 2.7,
           "url": "https://letterboxd.com/film/violent-night-2/"
         },
         "tomatoes": {
@@ -20566,7 +20621,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93643/purchase?kanal=dxf",
       "eventId": "93643",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20577,7 +20632,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20260849-2026-12-21T17:30:00-Storsal",
@@ -20649,12 +20704,17 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93299/purchase?kanal=dxf",
       "eventId": "93299",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
-      "ratings": null,
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 108
     },
     {
       "id": "EDI20251026-2026-12-21T19:45:00-Storsal",
@@ -20686,8 +20746,340 @@
       "eventStatus": "ok",
       "ratings": {
         "letterboxd": {
-          "value": 4.04,
+          "value": 4.21,
           "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "NOR20240691-2026-12-22T16:50:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-22T16:50:00",
+      "end": "2026-12-22T18:13:00",
+      "dayKey": "2026-12-22",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93592/purchase?kanal=dxf",
+      "eventId": "93592",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20261109-2026-12-22T17:20:00-Storsal",
+      "title": "Katten med hatten",
+      "screen": "Storsal",
+      "start": "2026-12-22T17:20:00",
+      "end": "2026-12-22T19:17:00",
+      "dayKey": "2026-12-22",
+      "runningMinutes": 107,
+      "runningLabel": "1 t. 47 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "premiere": "2026-12-04",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/051358c6db07b7d5eb86cc8bc9374ff3715237ec-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93997/purchase?kanal=dxf",
+      "eventId": "93997",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.7,
+          "id": "tt2321555",
+          "url": "https://www.imdb.com/title/tt2321555/"
+        },
+        "letterboxd": {
+          "value": 3.03,
+          "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/"
+        },
+        "tomatoes": {
+          "value": 87,
+          "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20251026-2026-12-22T19:00:00-Kinosal",
+      "title": "Dune: Part Three",
+      "screen": "Kinosal",
+      "start": "2026-12-22T19:00:00",
+      "end": "2026-12-22T21:40:00",
+      "dayKey": "2026-12-22",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/14336131d1a3bbf9b12e9a8af1496516e55b04e4-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93991/purchase?kanal=dxf",
+      "eventId": "93991",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 4.21,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "BVI20200545-2026-12-22T19:50:00-Storsal",
+      "title": "Avengers: Doomsday",
+      "screen": "Storsal",
+      "start": "2026-12-22T19:50:00",
+      "end": "2026-12-22T22:30:00",
+      "dayKey": "2026-12-22",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93300/purchase?kanal=dxf",
+      "eventId": "93300",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "NOR20240691-2026-12-23T17:00:00-Kinosal",
+      "title": "Julenissens verksted",
+      "screen": "Kinosal",
+      "start": "2026-12-23T17:00:00",
+      "end": "2026-12-23T18:23:00",
+      "dayKey": "2026-12-23",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93358/purchase?kanal=dxf",
+      "eventId": "93358",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.5,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20251703-2026-12-23T17:30:00-Storsal",
+      "title": "Velkommen til familien",
+      "screen": "Storsal",
+      "start": "2026-12-23T17:30:00",
+      "end": "2026-12-23T19:15:00",
+      "dayKey": "2026-12-23",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy"
+      ],
+      "director": "Even Hafnor",
+      "premiere": "2026-11-13",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/36f2aeb3c5e2f75e430c2f28cb3bd64c5175221d-1080x1514.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93990/purchase?kanal=dxf",
+      "eventId": "93990",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "BVI20200545-2026-12-23T19:00:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-23T19:00:00",
+      "end": "2026-12-23T21:40:00",
+      "dayKey": "2026-12-23",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93360/purchase?kanal=dxf",
+      "eventId": "93360",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20251026-2026-12-23T19:50:00-Storsal",
+      "title": "Dune: Part Three",
+      "screen": "Storsal",
+      "start": "2026-12-23T19:50:00",
+      "end": "2026-12-23T22:30:00",
+      "dayKey": "2026-12-23",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/14336131d1a3bbf9b12e9a8af1496516e55b04e4-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93361/purchase?kanal=dxf",
+      "eventId": "93361",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 4.21,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
         }
       },
       "reserved": 0,
@@ -20760,6 +21152,77 @@
       "reserved": 0,
       "capacity": 110,
       "available": 110
+    },
+    {
+      "id": "BVI20200545-2026-12-25T20:30:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-25T20:30:00",
+      "end": "2026-12-25T23:10:00",
+      "dayKey": "2026-12-25",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93578/purchase?kanal=dxf",
+      "eventId": "93578",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "letterboxd": {
+          "value": 3.21,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240689-2026-12-25T21:15:00-Storsal",
+      "title": "Jumanji: Open World",
+      "screen": "Storsal",
+      "start": "2026-12-25T21:15:00",
+      "end": "2026-12-25T23:25:00",
+      "dayKey": "2026-12-25",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": "Norgespremiere",
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/1b955467db590d7fe7ad7b3292e899ecd2810c14-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93580/purchase?kanal=dxf",
+      "eventId": "93580",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "EDI20250806-2027-01-05T13:00:00-Kinosal",
