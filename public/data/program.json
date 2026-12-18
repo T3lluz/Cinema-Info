@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T02:15:20.197Z",
+  "updatedAt": "2026-12-18T16:44:12.965Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -17548,7 +17548,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -17826,7 +17826,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -18088,7 +18088,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -18315,7 +18315,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -18586,7 +18586,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -19260,7 +19260,7 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
@@ -19303,11 +19303,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -19350,11 +19350,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -19485,11 +19485,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -19536,7 +19536,7 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
@@ -19570,7 +19570,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93329/purchase?kanal=dxf",
       "eventId": "93329",
       "promoterId": "202",
-      "sold": 75,
+      "sold": 89,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19579,17 +19579,17 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
       "reserved": 0,
       "capacity": 107,
-      "available": 32
+      "available": 18
     },
     {
       "id": "NOR20240691-2026-12-18T17:30:00-Storsal",
@@ -19618,7 +19618,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93989/purchase?kanal=dxf",
       "eventId": "93989",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19629,7 +19629,7 @@
       },
       "reserved": 0,
       "capacity": 286,
-      "available": 282
+      "available": 276
     },
     {
       "id": "BVI20200545-2026-12-18T20:00:00-Storsal",
@@ -19657,7 +19657,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93231/purchase?kanal=dxf",
       "eventId": "93231",
       "promoterId": "202",
-      "sold": 46,
+      "sold": 81,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19666,17 +19666,17 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 0,
+      "reserved": 1,
       "capacity": 246,
-      "available": 200
+      "available": 164
     },
     {
       "id": "EDI20251026-2026-12-18T20:45:00-Kinosal",
@@ -19704,7 +19704,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93232/purchase?kanal=dxf",
       "eventId": "93232",
       "promoterId": "202",
-      "sold": 31,
+      "sold": 36,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19717,13 +19717,13 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 77
+      "capacity": 110,
+      "available": 74
     },
     {
       "id": "NOR20240691-2026-12-19T14:50:00-Kinosal",
@@ -19752,7 +19752,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93346/purchase?kanal=dxf",
       "eventId": "93346",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19763,7 +19763,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20260849-2026-12-19T15:20:00-Storsal",
@@ -19835,7 +19835,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93234/purchase?kanal=dxf",
       "eventId": "93234",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19848,13 +19848,13 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
-      "reserved": 3,
+      "reserved": 0,
       "capacity": 110,
-      "available": 102
+      "available": 100
     },
     {
       "id": "EDI20251703-2026-12-19T17:30:00-Storsal",
@@ -19919,7 +19919,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 45,
+      "sold": 57,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19928,17 +19928,17 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 4,
+      "reserved": 6,
       "capacity": 110,
-      "available": 61
+      "available": 47
     },
     {
       "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
@@ -20061,7 +20061,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93928/purchase?kanal=dxf",
       "eventId": "93928",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20071,8 +20071,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 102
+      "capacity": 108,
+      "available": 98
     },
     {
       "id": "EDI20260849-2026-12-20T17:30:00-Storsal",
@@ -20142,7 +20142,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 35,
+      "sold": 41,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20151,9 +20151,9 @@
           "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
-      "reserved": 0,
+      "reserved": 6,
       "capacity": 110,
-      "available": 75
+      "available": 63
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20181,7 +20181,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 12,
+      "sold": 19,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20190,17 +20190,17 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 234
+      "available": 227
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20231,7 +20231,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.4,
           "id": "tt32432428",
           "url": "https://www.imdb.com/title/tt32432428/"
         },
@@ -20285,8 +20285,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 103
+      "capacity": 110,
+      "available": 105
     },
     {
       "id": "EDI20260849-2026-12-21T17:30:00-Storsal",
@@ -20358,7 +20358,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93299/purchase?kanal=dxf",
       "eventId": "93299",
       "promoterId": "202",
-      "sold": 25,
+      "sold": 30,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20367,17 +20367,17 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
       "reserved": 0,
-      "capacity": 102,
-      "available": 77
+      "capacity": 105,
+      "available": 75
     },
     {
       "id": "EDI20251026-2026-12-21T19:45:00-Storsal",
@@ -20418,7 +20418,7 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
@@ -20540,7 +20540,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93991/purchase?kanal=dxf",
       "eventId": "93991",
       "promoterId": "202",
-      "sold": 13,
+      "sold": 15,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20553,13 +20553,13 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 97
+      "capacity": 108,
+      "available": 93
     },
     {
       "id": "BVI20200545-2026-12-22T19:50:00-Storsal",
@@ -20596,11 +20596,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -20720,11 +20720,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -20771,7 +20771,7 @@
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
-          "value": 90,
+          "value": 91,
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
@@ -20809,8 +20809,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 105,
-      "available": 68
+      "capacity": 110,
+      "available": 73
     },
     {
       "id": "EDI20240230-2026-12-25T17:45:00-Kinosal",
@@ -20928,11 +20928,11 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.95,
+          "value": 3.02,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 85,
+          "value": 84,
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
@@ -20972,6 +20972,72 @@
       "reserved": 0,
       "capacity": 246,
       "available": 243
+    },
+    {
+      "id": "NOR20240710-2026-12-26T14:50:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2026-12-26T14:50:00",
+      "end": "2026-12-26T16:18:00",
+      "dayKey": "2026-12-26",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b00629b172f3db6742ae4b967392141e40020cf0-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93500/purchase?kanal=dxf",
+      "eventId": "93500",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240689-2026-12-26T17:00:00-Kinosal",
+      "title": "Jumanji: Open World",
+      "screen": "Kinosal",
+      "start": "2026-12-26T17:00:00",
+      "end": "2026-12-26T19:10:00",
+      "dayKey": "2026-12-26",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/1b955467db590d7fe7ad7b3292e899ecd2810c14-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93586/purchase?kanal=dxf",
+      "eventId": "93586",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
     },
     {
       "id": "EDI20250806-2027-01-05T13:00:00-Kinosal",
