@@ -479,7 +479,6 @@ export function showCultureSheet(show, { preserve = false, mode = currentMode } 
   const scroll = (same || sameDaySibling) && preserve ? body.scrollTop : sameDaySibling ? body.scrollTop : 0;
   current = show;
   currentMode = mode || "";
-  if (hasSeatMap(show)) seatState.open.add(show.id);
   labels();
   if (!same && !sameDaySibling) {
     forgetPaint(body);
@@ -603,6 +602,11 @@ export function setupCultureSheet(onBack, onSelectShow) {
 
   root.addEventListener("click", e => {
     if (e.target.closest("[data-cs-close]") && isCultureSheetOpen()) onBackCb();
+    if (e.target.closest("[data-seat-retry]")) {
+      e.stopPropagation();
+      updateChart(true);
+      return;
+    }
     const pick = e.target.closest("[data-cs-pick]");
     if (pick && S.state?.shows) {
       const targetKey = pick.dataset.csPick;

@@ -23,6 +23,30 @@ export const REINSTALL_EPOCH = "2026-12-buen-info";
 /** Structured changelog (newest first). `major: true` triggers a one-time toast. */
 export const RELEASES = [
   {
+    version: "2.13.0",
+    date: "2026-12-18",
+    major: false,
+    title: { nb: "Kino og Kulturhus i samme app", en: "Two venues in one app" },
+    items: [
+      {
+        icon: "stage", tag: "improved",
+        title: { nb: "Bytt uten å miste plassen", en: "Switch without losing your place" },
+        desc: {
+          nb: "Bruk fanene øverst for å bytte mellom Kino og Kulturhus. Hver fane husker dagen, søket og hvor langt du har rullet. Trykk på låsen for å be om tilgang.",
+          en: "Use the tabs at the top to switch between Kino and Kulturhus. Each keeps your day, search and scroll position. Tap the lock to request access.",
+        },
+      },
+      {
+        icon: "key", tag: "improved",
+        title: { nb: "Delte telefoner", en: "Shared phones" },
+        desc: {
+          nb: "Når du logger ut eller mister tilgang, fjernes lagrede program og salkart fra telefonen.",
+          en: "Signing out or losing access clears saved schedules and seat maps from this phone.",
+        },
+      },
+    ],
+  },
+  {
     version: "2.12.2",
     date: "2026-12-13",
     major: false,

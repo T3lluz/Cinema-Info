@@ -9,7 +9,7 @@
  * The password form is its own <dialog>, like Feedback, so a Settings
  * redraw never wipes what someone is typing.
  */
-import { reducedMotion, ACCESS_URL, t, icon, escapeHtml } from "./core.js?v=dev";
+import { hooks, reducedMotion, HISTORY_KEY, SEAT_MAP_KEY, DX_AUTH_KEY, ACCESS_URL, t, icon, escapeHtml } from "./core.js?v=dev";
 import { toast, hapticTick } from "./ui.js?v=dev";
 
 /** { status: "approved" | "none" | …, user: { name, username } | null, tailnet } */
@@ -46,15 +46,22 @@ export async function signOut(everywhere = false) {
     toast(t("accountError"));
     return;
   }
-  // Clear what this device kept of the programme, so a shared phone
-  // shows nothing once its user has signed out.
+  await hooks.accessDenied(location.pathname);
+}
+
+/** Forget offline schedules as well as the worker cache on a shared phone. */
+export async function clearLocalProgramme() {
+  try {
+    for (const key of [HISTORY_KEY, SEAT_MAP_KEY, DX_AUTH_KEY]) localStorage.removeItem(key);
+    sessionStorage.removeItem("cinemaInfoResume");
+    sessionStorage.removeItem("buenInfoPageAccess");
+  } catch { /* private mode */ }
   try {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => k.startsWith("cinema-info")).map((k) => caches.delete(k)));
   } catch {
     // No Cache Storage: nothing kept.
   }
-  location.replace(location.pathname);
 }
 
 /* —— Change password ——————————————————————————————————————————————— */

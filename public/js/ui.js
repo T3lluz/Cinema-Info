@@ -603,7 +603,6 @@ const HAPTICS = [
       "[data-row-action]",
       ".fb-close",
       ".vs-btn",
-      ".pm-item",
       ".ku-file-main",
       ".ku-plan-group",
       ".ku-slot",

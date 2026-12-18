@@ -6,9 +6,8 @@ import { slideTo, syncHScroll, hapticTick } from "./ui.js?v=dev";
 import { playRipple } from "./ripple.js?v=dev";
 import { moveDayIndicator, centerSelectedChip, updateJumpToday } from "./day-strip.js?v=dev";
 
-const scrollMemory = {};
-
 export function activateTab(tab, { initial = false } = {}, jumpToday) {
+  const scrollMemory = S.current.scroll;
   const order = Object.keys(els.views);
   if (!order.includes(tab)) return;
   const prev = S.activeTab;
@@ -29,7 +28,7 @@ export function activateTab(tab, { initial = false } = {}, jumpToday) {
   document.body.dataset.tab = tab;
 
   for (const [key, view] of Object.entries(els.views)) view.hidden = key !== tab;
-  for (const btn of els.tabbar.querySelectorAll(".tab")) {
+  for (const btn of els.tabbar.querySelectorAll(".tab:not([hidden])")) {
     const on = btn.dataset.tab === tab;
     btn.setAttribute("aria-selected", String(on));
     btn.tabIndex = on ? 0 : -1;
@@ -38,6 +37,7 @@ export function activateTab(tab, { initial = false } = {}, jumpToday) {
   if (!initial) popTabIcon(tab);
 
   const view = els.views[tab];
+  if (initial) view.classList.remove("is-entering");
   if (!initial && !reducedMotion()) {
     // Slide in from the side the tab sits on, the way the indicator moves.
     view.dataset.dir = order.indexOf(tab) > order.indexOf(prev) ? "next" : "prev";
@@ -71,7 +71,7 @@ export function activateTab(tab, { initial = false } = {}, jumpToday) {
 
 function moveTabIndicator({ instant = false } = {}) {
   const ind = els.tabIndicator;
-  const btn = els.tabbar?.querySelector('.tab[aria-selected="true"]');
+  const btn = els.tabbar?.querySelector('.tab:not([hidden])[aria-selected="true"]');
   if (!ind || !btn) return;
   slideTo(
     ind,
@@ -101,13 +101,14 @@ export function setupTabs(retry) {
   });
   // Arrow keys move between tabs, as a tablist should.
   els.tabbar.addEventListener("keydown", (e) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
-    const tabs = [...els.tabbar.querySelectorAll(".tab")];
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+    const tabs = [...els.tabbar.querySelectorAll(".tab:not([hidden])")];
     const i = tabs.indexOf(document.activeElement);
     if (i < 0) return;
     e.preventDefault();
     const d = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
-    const next = tabs[(i + d + tabs.length) % tabs.length];
+    const next = e.key === "Home" ? tabs[0] : e.key === "End" ? tabs.at(-1) : tabs[(i + d + tabs.length) % tabs.length];
+    if (next === tabs[i]) return;
     next.focus();
     hooks.setTab(next.dataset.tab);
   });
@@ -134,13 +135,14 @@ function statusLabel(kind, time) {
 export function renderStatus() {
   const btn = els.statusBtn;
   if (!btn) return;
-  let kind = S.status.kind;
+  const { status, lastLiveAt, busy } = S.current;
+  let kind = status.kind;
   // Live but quiet for a while (DX slow or unreachable): stop claiming it.
-  if (kind === "live" && Date.now() - S.lastLiveAt > 3 * 60_000) kind = "stale";
+  if (kind === "live" && Date.now() - lastLiveAt > 3 * 60_000) kind = "stale";
   btn.dataset.kind = kind;
-  btn.classList.toggle("is-busy", S.busy > 0);
-  btn.setAttribute("aria-busy", String(S.busy > 0));
-  const time = S.status.at ? formatClock(new Date(S.status.at)) : "";
+  btn.classList.toggle("is-busy", busy > 0);
+  btn.setAttribute("aria-busy", String(busy > 0));
+  const time = status.at ? formatClock(new Date(status.at)) : "";
   if (time && ["snapshot", "stale", "live"].includes(kind)) btn.dataset.time = time;
   else delete btn.dataset.time;
   const label = statusLabel(kind, time);
@@ -177,9 +179,6 @@ export function applyLanguage() {
   for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
     el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
-  }
-  for (const el of document.querySelectorAll(".vs-new")) {
-    el.textContent = S.lang === "en" ? "NEW" : "NY";
   }
   renderStatus();
   requestAnimationFrame(() => moveTabIndicator({ instant: true }));
@@ -296,7 +295,7 @@ export function setupPullToRefresh(reloadAll, isSheetOpen) {
  */
 function dockedBar() {
   if (S.activeTab === "day") return els.dayDock;
-  return els.views[S.activeTab]?.querySelector(".period-bar") || null;
+  return els.views?.[S.activeTab]?.querySelector(".period-bar") || null;
 }
 
 export function setupAppbarShadow() {

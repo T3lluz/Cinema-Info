@@ -121,9 +121,11 @@ function dayParts(day) {
   // worth flagging; if it answered for none, stay quiet about it.
   const gaps = shows.some((s) => s.scanned != null);
   const cards = [];
+  const lastInHall = new Map();
   shows.forEach((show, i) => {
     // The last showing in the same hall, not just the one before it.
-    const prev = shows.slice(0, i).reverse().find((s) => s.screen === show.screen);
+    const prev = lastInHall.get(show.screen);
+    lastInHall.set(show.screen, show);
     const turn = turnaroundMin(prev, show);
     const gapMin = turn != null && turn > 0 ? turn : 0;
     // Single column: a divider between cards. In columns the divider
@@ -554,6 +556,7 @@ let holdRender = false;
 let queuedRender = false;
 
 export function renderDay() {
+  if (S.venue !== "kino") return;
   if (!S.state?.shows || !els.dayPage) return;
   if (holdRender) {
     queuedRender = true;
@@ -583,7 +586,7 @@ function prewarmGhost() {
     () => {
       warmQueued = false;
       const ghost = els.dayGhost;
-      if (pager || !ghost?.hidden || S.activeTab !== "day") return;
+      if (S.venue !== "kino" || pager || !ghost?.hidden || S.activeTab !== "day") return;
       const days = programDays();
       const next = days[days.indexOf(S.selectedDay) + 1];
       if (!next) return;
@@ -822,6 +825,14 @@ export function setupDaySwipe() {
   let idx = -1;
   let width = 1;
 
+  // Finish an in-flight day swipe against Kino before the shared strip
+  // changes owners. A second finger can switch venues mid-drag.
+  hooks.leaveDay = () => {
+    pointerId = null;
+    mode = "idle";
+    if (!landPager()) cancelSwipe();
+  };
+
   host.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" || !e.isPrimary || pointerId !== null) return;
     // A finger landing mid-slide finishes it now and starts a new swipe.
@@ -937,6 +948,7 @@ export function focusShow(showId) {
   const show = showById(showId);
   if (!show) return;
   const go = () => {
+    if (S.venue !== "kino" || S.activeTab !== "day") return;
     const card = els.dayPage?.querySelector(`[data-show="${cssEscape(showId)}"]`);
     if (!card) return;
     const header = headerHeight();
@@ -981,7 +993,7 @@ export function goToDay(dayKey) {
 export function setupDayInteractions() {
   els.dayTabs?.addEventListener("click", (e) => {
     const chip = e.target.closest(".day-chip");
-    if (chip) selectDay(chip.dataset.day);
+    if (S.venue === "kino" && chip) selectDay(chip.dataset.day);
   });
   // Let mouse users scroll the day strip with the wheel.
   els.dayTabs?.addEventListener(
@@ -998,7 +1010,7 @@ export function setupDayInteractions() {
   // on the finger lifting hid it first, and the click went through to the
   // day under it.) A click the phone drops is given back by the tap rescue.
   els.jumpTodayBtn?.addEventListener("click", () => {
-    if (els.jumpTodayBtn.classList.contains("is-shown")) selectDay(todayKey());
+    if (S.venue === "kino" && els.jumpTodayBtn.classList.contains("is-shown")) selectDay(todayKey());
   });
 
   document.addEventListener("click", (e) => {

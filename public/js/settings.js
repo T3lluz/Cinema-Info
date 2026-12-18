@@ -30,7 +30,6 @@ import {
   PAGES,
   PAGE_NAMES,
   askForPage,
-  getPageAccess,
   pageAccessText,
   pageAskBusy,
   pageHref,
@@ -157,7 +156,7 @@ function pagesGroup() {
       state === "here"
         ? `<span class="pill pill-ok"><span class="dot"></span>${escapeHtml(pageAccessText("here"))}</span>`
         : state === "open"
-          ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(pageHref(page))}">${escapeHtml(pageAccessText("open"))}</a>`
+          ? `<a class="btn btn-sm btn-primary" data-open-venue data-page="${page}" href="${escapeHtml(pageHref(page))}">${escapeHtml(pageAccessText("open"))}</a>`
           : state === "asked"
             ? `<span class="pill">${escapeHtml(pageAccessText("asked"))}</span>`
             : `<button type="button" class="btn btn-sm" data-action="page-ask" data-page="${page}" ${pageAskBusy() ? "disabled" : ""}>${escapeHtml(
@@ -179,13 +178,6 @@ async function askPage(page) {
   if (out.ok) document.dispatchEvent(new CustomEvent("page-access-changed", { detail: out.access }));
   toast(out.ok ? pageAccessText("askedToast") : pageAccessText(out.code === "off" ? "off" : "error"));
   renderSettings();
-}
-
-async function loadPageAccess(fresh = false) {
-  pageAccess = await getPageAccess({ fresh });
-  if (pageAccess.known) Object.assign(account, pageAccess);
-  if (fresh) document.dispatchEvent(new CustomEvent("page-access-changed", { detail: pageAccess }));
-  else if (S.activeTab === "settings") renderSettings();
 }
 
 function programFetched() {
@@ -404,14 +396,10 @@ function setToggle(name) {
 
 export function setupSettings() {
   const host = els.settingsContent;
-  loadPageAccess();
   document.addEventListener("page-access-changed", e => {
     pageAccess = e.detail;
+    if (pageAccess.known) Object.assign(account, pageAccess);
     if (S.activeTab === "settings") renderSettings();
-  });
-  // Fredde may say yes while the app is in the background.
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && pageAccess?.requestedPages?.length) loadPageAccess(true);
   });
   host?.addEventListener("click", async (e) => {
     const setBtn = e.target.closest("[data-set]");

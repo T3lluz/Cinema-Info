@@ -8,7 +8,7 @@
  */
 import { I18N } from "./i18n.js?v=dev";
 
-export const DATA_URL = "./data/program.json";
+export const DATA_URL = new URL("../data/program.json", import.meta.url).href;
 export const PREFS_KEY = "cinemaInfoPrefs";
 export const HISTORY_KEY = "cinemaInfoHistory";
 export const DX_AUTH_KEY = "cinemaInfoDxAuth";
@@ -43,7 +43,6 @@ export const FEEDBACK_URL = BRIDGE.feedback || "";
  */
 export const ACCESS_URL = BRIDGE.access || "";
 
-let leaving = false;
 /**
  * The server's gate turned this request away: the session was signed
  * out, or Fredde turned the account off. Reloading shows the sign-in page
@@ -52,7 +51,7 @@ let leaving = false;
  * a loop if the reload brings the app straight back.
  */
 export function checkGate(res) {
-  if (leaving || res?.status !== 401 || !res.headers?.get("X-Cinema-Gate")) return false;
+  if (S.leaving || res?.status !== 401 || !res.headers?.get("X-Cinema-Gate")) return false;
   try {
     const last = Number(sessionStorage.getItem("cinemaInfoGateLeft") || 0);
     if (Date.now() - last < 15_000) return false;
@@ -60,8 +59,7 @@ export function checkGate(res) {
   } catch {
     // No session storage: reload anyway, once per page.
   }
-  leaving = true;
-  location.reload();
+  hooks.accessDenied();
   return true;
 }
 export const DX_LOGIN_ANON_KEY =
@@ -71,7 +69,7 @@ export const DX_LOGIN_ANON_KEY =
  * The release, as people read it: bump it with every change that ships
  * (major.minor.patch — a fix is a patch, a new feature a minor).
  */
-export const APP_RELEASE = "2.12.2";
+export const APP_RELEASE = "2.13.0";
 
 /** The build this page runs (the commit), stamped into the script URL on deploy. */
 export const APP_VERSION =
@@ -100,17 +98,29 @@ export function reducedMotion() {
   return REDUCED_MQ.matches;
 }
 
-/** Everything the app knows right now. One object, shared by every module. */
+// Each loader owns a stable target, even if a different venue is on screen
+// by the time a request resolves. Only the shell follows S.current.
+function venueState() {
+  return {
+    state: null, selectedDay: "", activeTab: "day", scroll: {},
+    busy: 0, status: { kind: "loading", at: 0 }, lastLiveAt: 0,
+  };
+}
+export const kino = venueState();
+export const culture = venueState();
+
 export const S = {
-  /** Which page runs: "kino" (the root) or "kulturhus" (./kulturhus/). */
   venue: "kino",
-  /** @type {{ shows: any[], updatedAt?: string } | null} */
-  state: null,
-  selectedDay: "",
+  leaving: false,
+  get current() { return this.venue === "kino" ? kino : culture; },
+  get state() { return this.current.state; },
+  get selectedDay() { return this.current.selectedDay; },
+  set selectedDay(day) { this.current.selectedDay = day; },
+  get activeTab() { return this.current.activeTab; },
+  set activeTab(tab) { this.current.activeTab = tab; },
   /** The day this session counts as today: it lags the calendar until
    * the old day's last film is over (rollToTodayIfStale in app.js). */
   sessionDay: "",
-  activeTab: "day",
   lang: "nb",
   /** "light" | "dark" | "system" */
   theme: "system",
@@ -123,12 +133,8 @@ export const S = {
   statsPeriod: "week",
   statsAnchor: null,
   enrichedAll: false,
-  lastLiveAt: 0,
   lastProgramAt: 0,
-  /** What the header chip says: live, snapshot, offline or error. */
-  status: { kind: "loading", at: 0 },
   dxScanStatus: { at: 0, source: "", error: "" },
-  busy: 0,
 };
 
 /** Seat chart state, shared by the data layer and the chart renderer.
@@ -142,6 +148,10 @@ export const seatState = {
 /** Late-bound calls between modules; app.js assigns the real ones. */
 export const hooks = {
   render() {},
+  painted() {},
+  leaveDay() {},
+  renderKino() {},
+  accessDenied() {},
   renderStatus() {},
   programChanged() {},
   loadError(_message) {},

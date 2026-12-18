@@ -217,3 +217,30 @@ Deno.test({
     }
   },
 });
+
+Deno.test({
+  name: "a running tab sees grants, drops and revocation without signing in again",
+  ...quiet,
+  fn: async () => {
+    const { cookie, user } = await account("switch-person", ["kino"], ["kino"]);
+    const me = async () => (await hit("api/access/me", { cookie })).json();
+    const expectStatus = async (path: string, status: number) => {
+      const res = await hit(path, { cookie });
+      assertEquals(res.status, status);
+      await res.body?.cancel();
+    };
+    await expectStatus("data/kulturhus.json", 403);
+    await decide(user.id, { action: "grant", page: "kulturhus" });
+    assertEquals((await me()).pages, ["kino", "kulturhus"]);
+    await expectStatus("data/kulturhus.json", 200);
+    await decide(user.id, { action: "drop", page: "kino" });
+    assertEquals((await me()).pages, ["kulturhus"]);
+    await expectStatus("data/program.json", 403);
+    await expectStatus("data/kulturhus.json", 200);
+    await decide(user.id, { action: "revoke" });
+    assertEquals((await me()).pages, []);
+    await expectStatus("api/kulturhus", 401);
+    await expectStatus("data/program.json", 401);
+    await expectStatus("api/live", 401);
+  },
+});

@@ -182,7 +182,7 @@ export function mirroredPoster(url) {
     const u = new URL(url, location.href);
     if (u.hostname !== "cdn.sanity.io") return "";
     const name = decodeURIComponent(u.pathname.split("/").pop() || "");
-    return /^[\w.-]+$/.test(name) ? new URL(`posters/${name}`, location.href).href : "";
+    return /^[\w.-]+$/.test(name) ? new URL(`../posters/${name}`, import.meta.url).href : "";
   } catch {
     return "";
   }

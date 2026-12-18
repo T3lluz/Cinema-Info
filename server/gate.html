@@ -180,7 +180,7 @@
   const T = {
     nb: {
       title: "Buen Info · Logg inn",
-      login: "Logg inn", register: "Lag bruker",
+      retry: "Prøv igjen", login: "Logg inn", register: "Lag bruker",
       loginTitle: "Logg inn", loginLead: "Buen Info er bare for folk som er sluppet inn. Logg inn med brukeren din, på hvilken som helst enhet.",
       registerTitle: "Lag bruker", registerLead: "Lag en bruker og be om å bli sluppet inn. Fredde får beskjed med en gang.",
       inviteTitle: "Du er invitert", inviteLead: "Lag en bruker, så kommer du rett inn.", inviteFor: "Invitasjon til {name}.",
@@ -223,7 +223,7 @@
     },
     en: {
       title: "Buen Info · Sign in",
-      login: "Sign in", register: "Create account",
+      retry: "Try again", login: "Sign in", register: "Create account",
       loginTitle: "Sign in", loginLead: "Buen Info is only for people who have been let in. Sign in with your account, on any device.",
       registerTitle: "Create an account", registerLead: "Make an account and ask to be let in. Fredde hears about it right away.",
       inviteTitle: "You're invited", inviteLead: "Make an account and you're straight in.", inviteFor: "Invite for {name}.",
@@ -329,14 +329,32 @@
   async function check() {
     const mine = ++round;
     clearTimeout(timer);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const res = await fetch(`${API}/me`, { cache: "no-store", credentials: "same-origin" });
+      const read = async path => {
+        const res = await fetch(`${API}/${path}`, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+        if (!res.ok) throw new Error();
+        return res.json();
+      };
+      const [next, invitation, resetLink] = await Promise.all([
+        read("me"),
+        inviteCode && !invite ? read("invite?code=" + encodeURIComponent(inviteCode)) : invite,
+        resetCode && !reset ? read("reset?code=" + encodeURIComponent(resetCode)) : reset,
+      ]);
       if (mine !== round) return;
-      if (res.ok) {
-        me = await res.json();
-        draw();
+      invite = invitation;
+      reset = resetLink;
+      me = next;
+      draw();
+    } catch {
+      if (mine === round && !me) {
+        card.innerHTML = `<p role="alert">${esc(t("e_network"))}</p>
+          <button type="button" class="btn wide" data-act="retry">${esc(t("retry"))}</button>`;
       }
-    } catch {}
+    } finally {
+      clearTimeout(timeout);
+    }
     if (mine === round) schedule();
   }
 
@@ -448,12 +466,16 @@
   function goToApp() {
     // Reloading the same address now gets the app. A guard stops a loop
     // if the server keeps answering with this page anyway.
-    const n = Number(sessionStorage.getItem("ciGateHops") || 0);
-    const at = Number(sessionStorage.getItem("ciGateAt") || 0);
-    const recent = Date.now() - at < 20000;
-    if (recent && n >= 3) return false;
-    sessionStorage.setItem("ciGateHops", String(recent ? n + 1 : 1));
-    sessionStorage.setItem("ciGateAt", String(Date.now()));
+    try {
+      const n = Number(sessionStorage.getItem("ciGateHops") || 0);
+      const at = Number(sessionStorage.getItem("ciGateAt") || 0);
+      const recent = Date.now() - at < 20000;
+      if (recent && n >= 3) return false;
+      sessionStorage.setItem("ciGateHops", String(recent ? n + 1 : 1));
+      sessionStorage.setItem("ciGateAt", String(Date.now()));
+    } catch {
+      // Private mode may block storage. Let the server check the session.
+    }
     if (onLoginPage) location.replace(appFor(wanted));
     else location.reload();
     return true;
@@ -584,7 +606,7 @@
 
   document.addEventListener("click", async (e) => {
     const l = e.target.closest("[data-lang]");
-    if (l) return setLang(l.dataset.lang);
+    if (l) { setLang(l.dataset.lang); if (!me) check(); return; }
     const v = e.target.closest("[data-view]");
     if (v && v.dataset.view !== view) {
       keep();
@@ -601,6 +623,11 @@
       return;
     }
     const act = e.target.closest("[data-act]");
+    if (act?.dataset.act === "retry") {
+      act.disabled = true;
+      act.textContent = t("working");
+      return check();
+    }
     if (act?.dataset.act === "ask") {
       act.disabled = true;
       const res = await call("request", { pages: [wanted] });
@@ -619,7 +646,14 @@
     }
     if (act?.dataset.act === "logout") {
       act.disabled = true;
-      await call("logout", {});
+      const result = await call("logout", {});
+      if (!result.ok) {
+        act.disabled = false;
+        foot.textContent = t("e_network");
+        return;
+      }
+      ++round;
+      clearTimeout(timer);
       me = { status: "none", user: null, tailnet: me?.tailnet, open: me?.open };
       view = "login";
       drawn = "";
@@ -647,7 +681,7 @@
     }
     e.target.removeAttribute("aria-invalid");
   });
-  const catchUp = () => { if (!document.hidden && me && me.status !== "none") check(); };
+  const catchUp = () => { if (!document.hidden && me?.status !== "none") check(); };
   document.addEventListener("visibilitychange", catchUp);
   addEventListener("focus", catchUp);
   addEventListener("online", catchUp);
@@ -655,14 +689,7 @@
   addEventListener("pageshow", (e) => { if (e.persisted) { drawn = ""; check(); } });
 
   setLang(lang);
-  (async () => {
-    const extras = [];
-    if (inviteCode) extras.push(fetch(`${API}/invite?code=${encodeURIComponent(inviteCode)}`).then((r) => r.json()).then((d) => (invite = d)).catch(() => (invite = { ok: false })));
-    if (resetCode) extras.push(fetch(`${API}/reset?code=${encodeURIComponent(resetCode)}`).then((r) => r.json()).then((d) => (reset = d)).catch(() => (reset = { ok: false })));
-    await Promise.all(extras);
-    await check();
-    if (!me) { me = { status: "none" }; draw(); }
-  })();
+  check();
 })();
 </script>
 </body>

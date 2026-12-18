@@ -388,21 +388,27 @@ export function renderDay(days) {
     </div>${timeline(shows, day)}
   </section>`;
 
-  const next = [...days.keys()].find(d => d > day);
+  const next = [...days.keys()].find(d => d > day && days.get(d).length);
   const empty = S.state.partial ? `<div class="card skeleton-card is-short" aria-hidden="true"><i></i><i></i></div>` : `<div class="ku-empty">${emptyState("day", say("Ingen arrangementer denne dagen", "No events this day"))}
     ${next ? `<button type="button" class="btn" data-next="${next}">${say("Neste", "Next")}: ${esc(dateLabel(next))} ${icon("chevronRight", "icon icon-sm")}</button>` : ""}</div>`;
 
   const dayListCls = `day-shows ku-day${groups.length === 1 ? " is-single" : ""}`;
-  patchList(els.dayPage, [
+  patchList(els.cultureDay, [
     { key: "summary", html: summary },
     { key: "cards", html: `<div class="${dayListCls}">${groups.length ? groups.map((g, i) => eventCard(g, true, now, i === 0)).join("") : empty}</div>` },
   ], { animate: false });
 }
 
-function match(s, q) {
-  return !q || [s.title, s.kind, s.hall, s.layout, s.organizer, s.eventId, s.date, s.time,
-    s.categories?.join(" "), s.note, s.orderNote, ...s.bookings.flatMap(b => [b.text, b.note]),
-    ...s.files.map(f => f.name)].join(" ").toLocaleLowerCase().includes(q);
+// Notes and bookings can be long. Index each event once per programme.
+const searchText = new WeakMap();
+function match(s, terms) {
+  if (!terms.length) return true;
+  if (!searchText.has(s)) {
+    searchText.set(s, [s.title, s.kind, s.hall, s.layout, s.organizer, s.eventId, s.date, s.time,
+      s.categories?.join(" "), s.note, s.orderNote, ...s.bookings.flatMap(b => [b.text, b.note]),
+      ...s.files.flatMap(f => [f.name, f.description])].join(" ").toLocaleLowerCase());
+  }
+  return terms.every(term => searchText.get(s).includes(term));
 }
 
 export function updateFilters(shows) {
@@ -425,12 +431,12 @@ const monthLabel = month => month
   : say("Dato kommer", "Date TBA");
 
 function renderProgram(shows) {
-  const q = $("query").value.trim().toLocaleLowerCase();
+  const terms = $("query").value.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const month = $("period").value;
   const hall = $("hall").value;
   const date = month === "today" ? osloDay() : month;
   const rows = shows.filter(s => (mode === "all" || s.mode === mode) && (!hall || room(s) === hall) &&
-    (!date || (s.date <= date + (month === "today" ? "" : "-31") && (s.endDate || s.date) >= date)) && match(s, q));
+    (!date || (s.date <= date + (month === "today" ? "" : "-31") && (s.endDate || s.date) >= date)) && match(s, terms));
 
   const now = Date.now();
   const groups = groupDayShows(rows, now);
@@ -439,7 +445,9 @@ function renderProgram(shows) {
   const sub = showCount === groups.length
     ? `${showCount} ${showCount === 1 ? say("arrangement", "event") : say("arrangementer", "events")}`
     : `${dayCount} ${dayCount === 1 ? say("dag", "day") : say("dager", "days")} · ${showCount} ${say("forestillinger", "showings")}`;
-  paint($("programHead"), viewHead(say("Program", "Programme"), sub));
+  const reset = month || hall || terms.length
+    ? `<button type="button" class="btn btn-sm" data-reset>${say("Nullstill", "Reset")}</button>` : "";
+  paint($("programHead"), viewHead(say("Program", "Programme"), sub, reset));
 
   const byMonth = new Map();
   for (const g of groups) {
@@ -467,7 +475,7 @@ function renderProgram(shows) {
     });
   }
   patchList($("list"), items, { animate: false });
-  $("searchClear").hidden = !$("query").value;
+  $("programClear").hidden = !$("query").value;
   for (const b of $("modes").querySelectorAll("button")) {
     b.setAttribute("aria-checked", String(b.dataset.mode === mode));
     b.tabIndex = b.dataset.mode === mode ? 0 : -1;
@@ -519,15 +527,19 @@ function fileGroupDates(shows) {
 }
 
 let renderedFileGroups = [];
+let fileSource, fileGroups;
 
 function renderFiles(shows) {
   const q = $("fileQuery").value.trim().toLocaleLowerCase();
-  const prodGroups = groupFileShows(shows);
+  if (fileSource !== shows) {
+    fileSource = shows;
+    fileGroups = groupFileShows(shows);
+  }
   const items = [];
   renderedFileGroups = [];
   let count = 0;
 
-  for (const grp of prodGroups) {
+  for (const grp of fileGroups) {
     const s = grp.primary;
     const whole = !q || grp.shows.some(sh => [sh.title, sh.date, sh.hall].join(" ").toLocaleLowerCase().includes(q));
     const matches = grp.files.filter(entry =>
@@ -566,8 +578,8 @@ export function renderCollection() {
 }
 
 export function localizeViews() {
-  document.querySelector('[data-tab="program"] .tab-label').textContent = say("Program", "Programme");
-  document.querySelector('[data-tab="files"] .tab-label').textContent = say("Filer", "Files");
+  document.querySelector('.tab[data-tab="program"] .tab-label').textContent = say("Program", "Programme");
+  document.querySelector('.tab[data-tab="files"] .tab-label').textContent = say("Filer", "Files");
   $("modes").setAttribute("aria-label", say("Type arrangement", "Event type"));
   $("modes").innerHTML = SEG_IND + Object.entries(modes()).map(([key, label]) =>
     `<button class="seg-btn" type="button" role="radio" data-mode="${key}">${label}</button>`).join("");
@@ -601,11 +613,12 @@ export function setupCollections() {
     choose(next);
     next.focus();
   };
-  $("list").onclick = e => {
+  $("view-program").onclick = e => {
     if (!e.target.closest("[data-reset]")) return;
     $("period").value = $("hall").value = $("query").value = "";
-    mode = "all";
+    if (e.target.closest("#list")) mode = "all";
     renderCollection();
+    $("query").focus({ preventScroll: true });
   };
   $("fileList").onclick = e => {
     const btn = e.target.closest("[data-preview-group]");
@@ -622,7 +635,7 @@ export function setupCollections() {
     }
   }, true);
   $("period").onchange = $("hall").onchange = renderCollection;
-  for (const [id, clear] of [["query", "searchClear"], ["fileQuery", "fileClear"]]) {
+  for (const [id, clear] of [["query", "programClear"], ["fileQuery", "fileClear"]]) {
     $(id).oninput = renderCollection;
     $(clear).onclick = () => {
       $(id).value = "";

@@ -7,7 +7,7 @@
  * for a month; after that a refresh is one purchase-list lookup.
  */
 import {
-  S,
+  S, kino,
   hooks,
   seatState,
   SEAT_MAP_KEY,
@@ -44,7 +44,9 @@ const SEAT_LAYOUT_VERSION = 2;
 
 const charts = seatState.charts;
 const opened = seatState.open;
-let seatLayouts = loadSeatLayouts();
+const seatLayouts = loadSeatLayouts();
+// A later Kino response must never persist a staff-only hall.
+const cultureLayouts = {};
 /** Which hall a screen name turned out to be, so repeat looks skip the layout. */
 const seatHalls = new Map();
 
@@ -68,10 +70,11 @@ function loadSeatLayouts() {
   }
 }
 
-function rememberSeatLayout(partnerId, locationId, layout, { persist = true } = {}) {
+function rememberSeatLayout(partnerId, locationId, layout, { persist = true, kulturhus = false } = {}) {
   if (!layout || locationId == null) return;
-  seatLayouts[`${partnerId}:${locationId}`] = { at: Date.now(), v: SEAT_LAYOUT_VERSION, layout };
-  if (!persist) return;
+  const layouts = kulturhus ? cultureLayouts : seatLayouts;
+  layouts[`${partnerId}:${locationId}`] = { at: Date.now(), v: SEAT_LAYOUT_VERSION, layout };
+  if (!persist || kulturhus || S.leaving) return;
   try {
     localStorage.setItem(SEAT_MAP_KEY, JSON.stringify(seatLayouts));
   } catch (err) {
@@ -79,10 +82,15 @@ function rememberSeatLayout(partnerId, locationId, layout, { persist = true } = 
   }
 }
 
+function hallKey(show) {
+  return (show.kulturhus ? "kulturhus:" : "kino:") + show.screen;
+}
+
 function seatLayoutOf(show, locationId) {
-  const id = locationId ?? seatHalls.get(show.screen);
+  const id = locationId ?? seatHalls.get(hallKey(show));
   if (id == null) return null;
-  return seatLayouts[`${partnerOf(show)}:${id}`]?.layout || null;
+  const layouts = show.kulturhus ? cultureLayouts : seatLayouts;
+  return layouts[`${partnerOf(show)}:${id}`]?.layout || null;
 }
 
 export function seatsAlwaysOpen() {
@@ -90,7 +98,7 @@ export function seatsAlwaysOpen() {
 }
 
 export function seatChartExpanded(show) {
-  return seatsAlwaysOpen() || opened.has(show.id);
+  return show.kulturhus || seatsAlwaysOpen() || opened.has(show.id);
 }
 
 /**
@@ -188,7 +196,7 @@ export async function loadSeatChart(show, { force = false, retry = true, quiet =
     }
   }
 
-  if (cardChanged) hooks.render();
+  if (cardChanged && Boolean(show.kulturhus) === (S.venue === "kulturhus")) hooks.render();
   else if (!skipPaint) paintSeatChart(show);
 }
 
@@ -198,10 +206,10 @@ export async function loadSeatChart(show, { force = false, retry = true, quiet =
  * before this read began. Says whether the card's figures moved and
  * whether the chart itself did.
  */
-function applySeatAnswer(show, data, previous) {
+function applySeatAnswer(show, data, previous, { batch = false } = {}) {
   const key = String(show.eventId);
-  if (data.locationId != null) seatHalls.set(show.screen, data.locationId);
-  if (data.layout) rememberSeatLayout(partnerOf(show), data.locationId, data.layout, { persist: !show.kulturhus });
+  if (data.locationId != null) seatHalls.set(hallKey(show), data.locationId);
+  if (data.layout) rememberSeatLayout(partnerOf(show), data.locationId, data.layout, { kulturhus: show.kulturhus });
 
   const layout = seatLayoutOf(show, data.locationId);
   const empty = Boolean(data.freeSeating) || !layout;
@@ -246,7 +254,7 @@ function applySeatAnswer(show, data, previous) {
     show.reserved = data.reserved;
     card = true;
   }
-  if (card && !show.kulturhus) persistHistory([show]);
+  if (card && !batch && !show.kulturhus) persistHistory([show]);
   return { card, chart: !same };
 }
 
@@ -261,7 +269,7 @@ export function knownHallKeys() {
  * to that read. True when a card's figures moved and the day needs a redraw.
  */
 export function applyServerSeats(body) {
-  if (PREVIEW_SCANNED || !S.state?.shows) return false;
+  if (PREVIEW_SCANNED || !kino.state?.shows) return false;
   const halls = Object.entries(body.layouts || {});
   halls.forEach(([hall, layout], i) => {
     const [partnerId, locationId] = hall.split(":");
@@ -270,23 +278,24 @@ export function applyServerSeats(body) {
 
   const answers = body.seats || {};
   if (!Object.keys(answers).length) return false;
-  let cardChanged = false;
-  for (const show of S.state.shows) {
+  const changed = [];
+  for (const show of kino.state.shows) {
     const data = show.eventId ? answers[String(show.eventId)] : null;
     if (!data) continue;
     const previous = charts.get(String(show.eventId));
     if (previous?.status === "loading") continue;
-    const applied = applySeatAnswer(show, data, previous);
+    const applied = applySeatAnswer(show, data, previous, { batch: true });
     // A hall with no chart says so again every beat; nothing to redraw.
     const stillEmpty =
       previous?.status === "empty" && charts.get(String(show.eventId))?.status === "empty";
-    if (applied.card) cardChanged = true;
+    if (applied.card) changed.push(show);
     else if (applied.chart && !stillEmpty) paintSeatChart(show);
   }
   S.dxScanStatus.at = Date.now();
   S.dxScanStatus.source = "t3lluz.com";
   S.dxScanStatus.error = "";
-  return cardChanged;
+  if (changed.length) persistHistory(changed);
+  return changed.length > 0;
 }
 
 /** Replace just this show's chart, so opening one never reflows the day. */
@@ -353,10 +362,11 @@ export function observeAutoSeatCharts(root = document) {
 
 /** Keep unfolded charts current with the beat. */
 export async function refreshOpenSeatCharts({ quiet = false } = {}) {
-  if (!S.state?.shows) return;
+  if (!kino.state?.shows) return;
   if (!opened.size && !seatsAlwaysOpen()) return;
   const visible = seatsAlwaysOpen() ? idsOnScreen("[data-seat-show]", "seatShow") : null;
-  for (const show of S.state.shows) {
+  for (const show of kino.state.shows) {
+    if (S.venue !== "kino") break;
     if (!seatChartExpanded(show) || show.scanDone) continue;
     if (!opened.has(show.id) && !visible?.has(show.id)) continue;
     await loadSeatChart(show, { quiet }).catch((err) =>
@@ -636,9 +646,9 @@ function previewSeatChart(show) {
       box: { x: pitch.x, y: pitch.y, w: pitch.x * (perRow - 1), h: pitch.y * (rowCount - 1) },
       pitch,
     },
-    { persist: false }
+    { persist: false, kulturhus: show.kulturhus }
   );
-  seatHalls.set(show.screen, locationId);
+  seatHalls.set(hallKey(show), locationId);
 
   return {
     status: "ready",

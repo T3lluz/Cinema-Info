@@ -5,7 +5,7 @@
  * and clock times. Every film opens the film sheet.
  */
 import {
-  S,
+  S, kino,
   els,
   hooks,
   t,
@@ -109,11 +109,11 @@ function ensureUpcomingRemote() {
     .then((data) => {
       upcomingRemote = Array.isArray(data?.movies) ? data.movies : [];
       upcomingRemoteStatus = "ok";
-      if (S.activeTab === "movies" || prerendered) renderMovies({ background: S.activeTab !== "movies" });
+      if (S.venue === "kino" && (S.activeTab === "movies" || prerendered)) renderMovies({ background: S.activeTab !== "movies" });
     })
     .catch(() => {
       upcomingRemoteStatus = "error";
-      if (S.activeTab === "movies" || prerendered) renderMovies({ background: S.activeTab !== "movies" });
+      if (S.venue === "kino" && (S.activeTab === "movies" || prerendered)) renderMovies({ background: S.activeTab !== "movies" });
     });
 }
 
@@ -204,7 +204,7 @@ let prerendered = false;
  * DX read a real visit starts.
  */
 export function renderMovies({ background = false } = {}) {
-  if (!S.state?.shows || !els.moviesBody) return;
+  if (!kino.state?.shows || !els.moviesBody) return;
   ensureUpcomingRemote();
   if (background) prerendered = true;
   else ensureAllEnriched();
@@ -267,7 +267,10 @@ export function renderMovies({ background = false } = {}) {
       : `${upcoming}${playingHtml}${finishedHtml}`;
 
   paint(els.moviesBody, body);
-  if (search.query.trim().length >= 2) renderSearch();
+  if (search.query.trim().length >= 2) {
+    refreshLocalSearch(search.query, movies);
+    renderSearch();
+  }
 }
 
 /* —— Search ————————————————————————————————————————————————————————
@@ -375,16 +378,16 @@ function showMatchesIntent(show, intent) {
   return true;
 }
 
-function refreshLocalSearch(q) {
+function refreshLocalSearch(q, movies = groupMovies()) {
   search.movies = [];
   search.shows = [];
-  if (!S.state?.shows || q.trim().length < 2) return;
+  if (!kino.state?.shows || q.trim().length < 2) return;
   const intent = parseSearchIntent(q);
   const hasWhen = Boolean(intent.dayKeys.size || intent.dows.size || intent.hour != null || intent.screen);
   const now = new Date();
   const hits = [];
 
-  for (const movie of groupMovies()) {
+  for (const movie of movies) {
     const hay = foldText(
       [movie.title, movie.director, ...(movie.genres || []), movie.age, formatAge(movie.age)].filter(Boolean).join(" ")
     );
@@ -405,7 +408,9 @@ function refreshLocalSearch(q) {
   });
   if (intent.leftover.length || !hasWhen) search.movies = hits.slice(0, 6);
 
-  const pool = hasWhen ? S.state.shows.filter((s) => showMatchesIntent(s, intent)) : hits.flatMap((h) => h.shows);
+  const pool = hasWhen && !intent.leftover.length
+    ? kino.state.shows.filter(s => showMatchesIntent(s, intent))
+    : hits.flatMap(h => h.shows);
   const seen = new Set();
   search.shows = pool
     .filter((s) => (seen.has(s.id) ? false : seen.add(s.id)))
@@ -492,6 +497,7 @@ function renderSearch({ pin = false } = {}) {
   }
   els.searchInput?.setAttribute("aria-expanded", String(active));
   if (!active) {
+    els.searchInput.removeAttribute("aria-activedescendant");
     paint(host, "");
     return;
   }
@@ -523,6 +529,11 @@ function renderSearch({ pin = false } = {}) {
         : "");
   }
   paint(host, `<div class="hits" role="listbox" aria-label="${escapeHtml(t("searchResults"))}">${html}</div>`, { animate: false });
+  const selected = host.querySelector(".hit.is-active");
+  if (selected) {
+    selected.id = "selectedMovieHit";
+    els.searchInput.setAttribute("aria-activedescendant", selected.id);
+  } else els.searchInput.removeAttribute("aria-activedescendant");
   if (pin) host.querySelector(".hit.is-active")?.scrollIntoView({ block: "nearest" });
 }
 
@@ -537,6 +548,10 @@ function scheduleSearch() {
     clearSearch({ keepInput: true });
     return;
   }
+  // Cancel on input, before the debounce. An older answer must never
+  // become the first selectable result for the new query.
+  search.abort?.abort();
+  search.remote = [];
   refreshLocalSearch(q);
   search.active = searchHits().length ? 0 : -1;
   const remote = remoteQuery(q);

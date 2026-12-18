@@ -1,7 +1,15 @@
 # Buen Info
 
-A staff schedule for Buen Kino and Buen Kulturhus. Tap the venue name
-to switch pages or request access. The existing install and URL still work.
+A staff schedule for Buen Kino and Buen Kulturhus. The tabs at the top
+switch venues without reloading. Each keeps its own day, section, search,
+filters and scroll position. Tap the active venue to scroll to the top.
+
+The server checks both entry URLs and every programme and staff request.
+After a confirmed grant, the app loads the other programme at idle unless
+Data Saver is on. A loaded tab opens immediately for up to a minute after
+confirmation while the app rechecks access. Returning from the background
+or losing the connection clears that shortcut. Tap a lock to request access.
+A clock means the request is pending.
 
 ## Buen Kulturhus
 

@@ -7,7 +7,7 @@
  * and the active view decides what that means on screen.
  */
 import {
-  S,
+  S, kino,
   hooks,
   seatState,
   DATA_URL,
@@ -65,12 +65,12 @@ export const PROGRAM_RECHECK_MS = 2 * 60 * 1000;
  * while the other was still fetching.
  */
 export function setBusy(on) {
-  S.busy = Math.max(0, S.busy + (on ? 1 : -1));
+  kino.busy = Math.max(0, kino.busy + (on ? 1 : -1));
   hooks.renderStatus();
 }
 
 export function setStatus(kind, at = Date.now()) {
-  S.status = { kind, at };
+  kino.status = { kind, at };
   hooks.renderStatus();
 }
 
@@ -100,6 +100,7 @@ function loadDxAuth() {
 }
 
 function saveDxAuth(next) {
+  if (S.leaving) return;
   dxAuth = next && typeof next === "object" ? next : { type: "dxweb" };
   try {
     if (dxAuth.token) {
@@ -165,6 +166,7 @@ function serializeShow(show) {
 }
 
 export function persistHistory(shows) {
+  if (S.leaving) return;
   const hist = loadHistory();
   for (const show of shows) hist[show.id] = serializeShow(show);
 
@@ -184,6 +186,7 @@ export function persistHistory(shows) {
 
 /** Forget showings for good, so a removed film cannot come back on reload. */
 function forgetShows(ids) {
+  if (S.leaving) return;
   const gone = ids instanceof Set ? ids : new Set(ids);
   if (!gone.size) return;
   try {
@@ -286,11 +289,10 @@ async function loadProgramSnapshot() {
   // Reuse the HTML preload. The server checks access and revalidates
   // the snapshot by ETag, including on manual refresh.
   const res = await fetch(DATA_URL);
-  checkGate(res);
-  // Signed in, but Kino was taken off this account: go to the page it has.
-  if (res.status === 403 && res.headers.get("X-Cinema-Page") === "kino") {
-    location.replace("kulturhus/");
-    return new Promise(() => {});
+  if (res.status === 401 || res.status === 403) {
+    // Never use the device history as a fallback for a denied request.
+    hooks.accessDenied();
+    return null;
   }
   if (!res.ok) throw new Error(`${t("loadError")} (${res.status})`);
   return res.json();
@@ -301,55 +303,54 @@ async function loadProgramSnapshot() {
  * the snapshot straight away; live numbers follow as they arrive, so the
  * app never sits on a spinner waiting for DX.
  */
-export async function load({ forceLive = false, silent = false, ifChanged = false } = {}) {
+export async function load({ forceLive = false, silent = false, ifChanged = false, manual = false } = {}) {
   if (!silent) setBusy(true);
   try {
-    // Arriving from Kulturhus, the 640 KB parse and first draw wait for the
-    // page transition (index.html), so the slide never stutters. The file
-    // itself was preloaded meanwhile.
-    await window.venueReady;
     let data;
     try {
       data = await loadProgramSnapshot();
+      if (!data) return false;
     } catch (err) {
       // No network and no cached snapshot: fall back to the showings this
       // device has already seen, so a phone in a basement still opens.
-      if (!S.state) {
+      if (!kino.state) {
         const shows = mergeShows([]);
         if (shows.length) {
-          S.state = { updatedAt: null, shows };
+          kino.state = { updatedAt: null, shows };
           setStatus("offline");
           hooks.programChanged();
-          hooks.render();
+          hooks.renderKino();
           return true;
         }
       }
       throw err;
     }
     S.lastProgramAt = Date.now();
-    if (ifChanged && S.state && data.updatedAt && data.updatedAt === S.state.updatedAt) {
+    if (ifChanged && kino.state && data.updatedAt && data.updatedAt === kino.state.updatedAt) {
       return false;
     }
 
     S.enrichedAll = false;
     const shows = mergeShows(data.shows || []);
     persistHistory(shows);
-    S.state = { updatedAt: data.updatedAt, shows };
+    kino.state = { updatedAt: data.updatedAt, shows };
 
     hooks.programChanged();
-    if (S.status.kind !== "live" || Date.now() - S.lastLiveAt > 60_000) {
+    if (kino.status.kind !== "live" || Date.now() - kino.lastLiveAt > 60_000) {
       setStatus("snapshot", data.updatedAt ? Date.parse(data.updatedAt) : Date.now());
     }
     applyPreviewScanned();
-    hooks.render();
-
-    if (forceLive) await refreshForTab({ force: true });
+    // Start one pass before rendering. Movies and Stats will join that
+    // pass instead of starting a quiet read ahead of a manual refresh.
+    const live = forceLive && S.venue === "kino" ? refreshForTab(manual) : null;
+    hooks.renderKino();
+    await live;
     return true;
   } catch (err) {
     console.error(err);
-    if (!silent) {
+    if (!silent || (S.venue === "kino" && !kino.state)) {
       setStatus(navigator.onLine === false ? "offline" : "error");
-      if (!S.state) hooks.loadError(err?.message || t("loadError"));
+      if (!kino.state) hooks.loadError(err?.message || t("loadError"));
     } else {
       console.warn("Program re-check failed", err);
     }
@@ -360,42 +361,33 @@ export async function load({ forceLive = false, silent = false, ifChanged = fals
 }
 
 /** A manual refresh: whatever the visible tab reads, read it all again now. */
-export async function refreshForTab({ force = false } = {}) {
-  if (!S.state?.shows) return;
-  if (S.activeTab === "day") {
-    await enrichVisibleDay({ force });
-  } else if (S.activeTab === "movies" || S.activeTab === "stats") {
-    if (await hooks.pullLive()) force = false;
-    await refreshLive({ all: true, force });
-    S.enrichedAll = true;
-    await syncScanned({ force });
-  } else {
-    // Settings shows no showings, but the header chip should still say
-    // "Live" here as on every other tab: read the selected day.
-    await enrichVisibleDay({ force });
+function refreshForTab(manual) {
+  if (kino.activeTab === "movies" || kino.activeTab === "stats") {
+    return ensureAllEnriched({ force: manual });
   }
+  return enrichVisibleDay({ force: true });
 }
 
 /** Re-read the snapshot in the background; rebuild only when it changed. */
 export function reloadProgramIfChanged() {
-  if (!S.state) return Promise.resolve(false);
+  if (!kino.state) return Promise.resolve(false);
   return load({ forceLive: true, silent: true, ifChanged: true });
 }
 
 /* —— Programme queries ———————————————————————————————————————————— */
 
 export function programDays() {
-  return [...new Set((S.state?.shows || []).map((s) => s.dayKey))].sort();
+  return [...new Set((kino.state?.shows || []).map((s) => s.dayKey))].sort();
 }
 
 export function dayShows(day) {
-  return (S.state?.shows || [])
+  return (kino.state?.shows || [])
     .filter((s) => s.dayKey === day)
     .sort((a, b) => a.start - b.start);
 }
 
 export function showById(id) {
-  return S.state?.shows?.find((s) => s.id === id) || null;
+  return kino.state?.shows?.find((s) => s.id === id) || null;
 }
 
 export function showEndOf(show) {
@@ -541,7 +533,7 @@ export function mergeRatingSources(...parts) {
  */
 export function groupMovies() {
   const map = new Map();
-  for (const show of S.state?.shows || []) {
+  for (const show of kino.state?.shows || []) {
     const key = show.title;
     if (!map.has(key)) {
       map.set(key, {
@@ -654,10 +646,10 @@ export function admissionLabel(admission) {
  * without live DX check-in data (`?previewScanned=1`).
  */
 export function applyPreviewScanned() {
-  if (!PREVIEW_SCANNED || !S.state?.shows) return false;
+  if (!PREVIEW_SCANNED || !kino.state?.shows) return false;
   const now = new Date();
   let changed = false;
-  for (const show of S.state.shows) {
+  for (const show of kino.state.shows) {
     if (show.sold == null) continue;
     const sold = Number(show.sold) || 0;
     const status = statusOf(show, now);
@@ -734,15 +726,16 @@ function showsOnScreen() {
  * the beat's cap — switching day should land on real numbers.
  */
 export async function enrichVisibleDay({ force = false } = {}) {
-  if (!S.state?.shows || !S.selectedDay) return;
+  if (!kino.state?.shows || !kino.selectedDay) return;
   // The server has usually read the whole day already. Its answer stamps
   // what it covered, and the passes below fetch only what it did not.
   if (await hooks.pullLive()) force = false;
-  const list = S.state.shows.filter((s) => s.dayKey === S.selectedDay && s.eventId);
-  if (!list.length) return;
+  const list = kino.state.shows.filter((s) => s.dayKey === kino.selectedDay && s.eventId);
+  if (S.venue !== "kino" || !list.length) return;
   await refreshLive({ shows: list, all: true, force });
   // Check-in numbers are their own pass: the visible day first, then
   // everything else in the background.
+  if (S.venue !== "kino") return;
   await syncScanned({ shows: list, force });
   syncScanned().catch((err) => console.warn("Scan sync failed", err));
 }
@@ -753,20 +746,29 @@ export async function enrichVisibleDay({ force = false } = {}) {
  * view is already drawn from the snapshot.
  */
 let enrichAllRun = null;
-export function ensureAllEnriched() {
-  if (S.enrichedAll || !S.state?.shows) return Promise.resolve();
-  if (enrichAllRun) return enrichAllRun;
+export function ensureAllEnriched({ force = false } = {}) {
+  if ((S.enrichedAll && !force) || !kino.state?.shows) return Promise.resolve();
+  if (enrichAllRun) {
+    if (!force) return enrichAllRun;
+    return enrichAllRun.then(() => {
+      if (S.venue === "kino") return ensureAllEnriched({ force: true });
+    });
+  }
   enrichAllRun = (async () => {
     try {
-      await refreshLive({ all: true, quiet: true });
+      // Start with the server's batch. Its timestamps keep the first visit
+      // to Movies or Stats from racing a separate request for every film.
+      if (await hooks.pullLive()) force = false;
+      if (S.venue !== "kino") return;
+      await refreshLive({ all: true, quiet: true, force });
+      if (S.venue !== "kino") return;
       S.enrichedAll = true;
-      await syncScanned({ quiet: true });
+      await syncScanned({ quiet: true, force });
     } finally {
       enrichAllRun = null;
-      hooks.render();
+      hooks.renderKino();
     }
   })();
-  hooks.render();
   return enrichAllRun;
 }
 
@@ -803,11 +805,11 @@ const liveInFlight = new Set();
  * `all` lifts that cap for the passes a visitor is waiting on.
  */
 export async function refreshLive({ shows, force = false, all = false, quiet = false } = {}) {
-  if (!S.state?.shows) return false;
+  if (!kino.state?.shows) return false;
 
   const now = Date.now();
   const onScreen = showsOnScreen();
-  const due = (shows || S.state.shows)
+  const due = (shows || kino.state.shows)
     .filter((s) => !liveInFlight.has(s.id) && shouldFetchLive(s, now, onScreen, force))
     .map((show) => ({ show, freshMs: liveFreshMs(show, now, onScreen) }))
     .sort((a, b) => a.freshMs - b.freshMs || (a.show.liveAt || 0) - (b.show.liveAt || 0))
@@ -823,6 +825,7 @@ export async function refreshLive({ shows, force = false, all = false, quiet = f
   try {
     const batchSize = 8;
     for (let i = 0; i < targets.length; i += batchSize) {
+      if (S.venue !== "kino") break;
       const results = await Promise.all(targets.slice(i, i + batchSize).map(enrichOne));
       for (const r of results) {
         if (r.moved) changed = true;
@@ -835,7 +838,7 @@ export async function refreshLive({ shows, force = false, all = false, quiet = f
     // Storing the history means rewriting the lot; only when it moved.
     if (changed) persistHistory(targets.filter((s) => !removed.has(s.id)));
     if (anyOk) {
-      S.lastLiveAt = Date.now();
+      kino.lastLiveAt = Date.now();
       setStatus("live");
     } else if (navigator.onLine === false) {
       setStatus("offline");
@@ -846,7 +849,7 @@ export async function refreshLive({ shows, force = false, all = false, quiet = f
     if (!quiet) setBusy(false);
   }
 
-  if (changed) hooks.render();
+  if (changed) hooks.renderKino();
   return changed;
 }
 
@@ -943,13 +946,13 @@ function liveFigures(show) {
  * asks DX about what the server did not. Seat charts are seats.js's half.
  */
 export function applyServerLive(body) {
-  if (!S.state?.shows) return false;
+  if (!kino.state?.shows) return false;
   const now = Date.now();
   const events = body.events || {};
   const scanned = body.scanned || {};
   const touched = [];
 
-  for (const show of S.state.shows) {
+  for (const show of kino.state.shows) {
     if (!show.eventId) continue;
     const id = String(show.eventId);
     const ev = events[id];
@@ -975,7 +978,7 @@ export function applyServerLive(body) {
   const removed = dropRemovedShows();
   if (touched.length) persistHistory(touched.filter((s) => !removed.has(s.id)));
   if (Object.keys(events).length) {
-    S.lastLiveAt = now;
+    kino.lastLiveAt = now;
     setStatus("live");
   }
   applyPreviewScanned();
@@ -988,22 +991,22 @@ export function applyServerLive(body) {
  */
 function dropRemovedShows() {
   const empty = new Set();
-  if (!S.state?.shows) return empty;
+  if (!kino.state?.shows) return empty;
   const now = Date.now();
-  const removed = S.state.shows.filter(
+  const removed = kino.state.shows.filter(
     (s) => s.eventStatus === "gone" && s.start instanceof Date && s.start.getTime() > now
   );
   if (!removed.length) return empty;
 
   const ids = new Set(removed.map((s) => s.id));
-  const daysBefore = new Set(S.state.shows.map((s) => s.dayKey));
-  S.state.shows = S.state.shows.filter((s) => !ids.has(s.id));
+  const daysBefore = new Set(kino.state.shows.map((s) => s.dayKey));
+  kino.state.shows = kino.state.shows.filter((s) => !ids.has(s.id));
   forgetShows(ids);
   for (const show of removed) {
     seatState.charts.delete(String(show.eventId));
     seatState.open.delete(show.id);
   }
-  const daysAfter = new Set(S.state.shows.map((s) => s.dayKey));
+  const daysAfter = new Set(kino.state.shows.map((s) => s.dayKey));
   if (daysBefore.size !== daysAfter.size) hooks.programChanged();
   return ids;
 }
@@ -1103,11 +1106,11 @@ let scanSyncRunning = false;
 
 /** Fetch check-in counts for every show that needs one, across all days. */
 export async function syncScanned({ shows, force = false, quiet = false } = {}) {
-  if (!S.state?.shows) return false;
+  if (!kino.state?.shows) return false;
   if (scanSyncRunning && !force) return false;
 
   const now = Date.now();
-  const targets = (shows || S.state.shows).filter((s) => shouldFetchScan(s, now, force));
+  const targets = (shows || kino.state.shows).filter((s) => shouldFetchScan(s, now, force));
   if (!targets.length) return false;
 
   scanSyncRunning = true;
@@ -1121,6 +1124,7 @@ export async function syncScanned({ shows, force = false, quiet = false } = {}) 
   try {
     for (const [partnerId, list] of groupByPartner(targets)) {
       for (let i = 0; i < list.length && !expired; i += SCAN_BATCH) {
+        if (S.venue !== "kino") break;
         const chunk = list.slice(i, i + SCAN_BATCH);
         let counts = null;
         try {
@@ -1178,7 +1182,7 @@ export async function syncScanned({ shows, force = false, quiet = false } = {}) 
     if (!quiet) setBusy(false);
   }
 
-  if (changed) hooks.render();
+  if (changed) hooks.renderKino();
   return changed;
 }
 
@@ -1242,7 +1246,7 @@ export async function runDxScanDiagnostics() {
 
 /** Prefer a show that has actually been let in: the most recent past one. */
 function diagnosticShow() {
-  const shows = (S.state?.shows || []).filter((s) => s.eventId && (s.sold ?? 0) > 0);
+  const shows = (kino.state?.shows || []).filter((s) => s.eventId && (s.sold ?? 0) > 0);
   if (!shows.length) return null;
   const now = Date.now();
   const past = shows.filter((s) => s.start.getTime() <= now).sort((a, b) => b.start - a.start);
@@ -1251,7 +1255,7 @@ function diagnosticShow() {
 
 /** Force the next sync to revisit days already written off. */
 export function resetScanDone() {
-  for (const show of S.state?.shows || []) show.scanDone = false;
+  for (const show of kino.state?.shows || []) show.scanDone = false;
 }
 
 /* —— Film metadata (OMDb / IMDb bridge) ———————————————————————————— */

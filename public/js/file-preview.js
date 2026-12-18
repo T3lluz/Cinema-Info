@@ -25,7 +25,7 @@ const say = (nb, en) => (S.lang === "en" ? en : nb);
 /** Build download & inline preview URLs for a Kulturhus file object. */
 export function fileUrls(f) {
   if (f?.key) {
-    const base = "../api/kulturhus/files/" + f.key;
+    const base = new URL("../api/kulturhus/files/" + f.key, import.meta.url).href;
     return { download: base, inline: base + "?inline=1", external: false };
   }
   if (/^https:\/\//i.test(f?.url || "")) {
@@ -116,7 +116,13 @@ function ensureDialog() {
     }
   });
 
-  dialog.addEventListener("close", cleanup);
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    cleanup();
+    dialog.querySelector("#fpStage").replaceChildren();
+    files = [];
+  });
+  window.addEventListener("popstate", closePreview);
   return dialog;
 }
 
@@ -235,6 +241,7 @@ async function renderCurrent() {
   openLink.setAttribute("aria-label", openLink.title);
 
   const dlLink = dialog.querySelector("#fpDownload");
+  dlLink.hidden = !urls.download;
   dlLink.href = urls.download;
   dlLink.title = say("Last ned", "Download");
   dlLink.setAttribute("aria-label", dlLink.title);
@@ -257,6 +264,7 @@ async function renderCurrent() {
     stage.innerHTML = `<div class="fp-img-wrap"><img src="${esc(urls.inline)}" alt="${esc(file.name)}"></div>`;
     const img = stage.querySelector("img");
     img.addEventListener("error", () => {
+      if (!stage.contains(img)) return;
       zoomBtn.hidden = true;
       stage.innerHTML = fallbackHtml(file, urls, say("Kunne ikke vise bildet.", "Could not display this image."));
     }, { once: true });

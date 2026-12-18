@@ -12,7 +12,7 @@
  * while before asking again, and the app reads DX itself as it always
  * has.
  */
-import { S, hooks, LIVE_URL, PREVIEW_SCANNED, checkGate, todayKey } from "./core.js?v=dev";
+import { kino, hooks, LIVE_URL, PREVIEW_SCANNED, checkGate, todayKey } from "./core.js?v=dev";
 import { applyServerLive } from "./data.js?v=dev";
 import { applyServerSeats, knownHallKeys } from "./seats.js?v=dev";
 
@@ -28,7 +28,7 @@ let failedUntil = 0;
 let running = null;
 
 function query() {
-  const days = [...new Set([todayKey(), S.selectedDay].filter(Boolean))];
+  const days = [...new Set([todayKey(), kino.selectedDay].filter(Boolean))];
   const params = new URLSearchParams({ days: days.join(",") });
   const have = knownHallKeys();
   if (have.length) params.set("have", have.join(","));
@@ -75,14 +75,14 @@ function apply(body) {
  * read DX itself. Overlapping callers share one request.
  */
 export function pullServerLive() {
-  if (!LIVE_URL || PREVIEW_SCANNED || !S.state?.shows) return Promise.resolve(false);
+  if (!LIVE_URL || PREVIEW_SCANNED || !kino.state?.shows) return Promise.resolve(false);
   if (Date.now() < failedUntil) return Promise.resolve(false);
   if (running) return running;
 
   running = (async () => {
     try {
       const body = await fetchLive();
-      if (apply(body)) hooks.render();
+      if (apply(body)) hooks.renderKino();
       return true;
     } catch (err) {
       failedUntil = Date.now() + BACKOFF_MS;

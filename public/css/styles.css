@@ -755,7 +755,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 56px;
+  height: 62px;
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--pad);
@@ -774,361 +774,105 @@ p {
   flex: none;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
+/* The venue bar uses the same icon, label and selection treatment as the
+   four tabs below. The two hit areas stay put as permissions change. */
 .venue-switch {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  flex: none;
+  width: clamp(154px, 43vw, 184px);
   padding: 3px;
-  border-radius: 999px;
-  background: var(--bg-sunk);
   border: 1px solid var(--line);
-  min-width: 0;
+  border-radius: 20px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-sm);
+}
+.venue-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 16px;
+  background: var(--accent-soft);
+  pointer-events: none;
+  transition: transform 160ms var(--ease);
+}
+[data-venue="kulturhus"] .venue-switch::before {
+  transform: translateX(100%);
 }
 .vs-btn {
   position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 0 11px;
-  border-radius: 999px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 44px;
+  border-radius: 16px;
   color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font: 650 11.5px/1.1 var(--font);
   text-decoration: none;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.2s var(--ease),
-    transform 0.14s var(--ease);
+  touch-action: manipulation;
+  transition: color 120ms, transform 100ms var(--ease);
 }
-.vs-btn:active {
-  transform: scale(0.96);
+.vs-btn:active { transform: scale(.95); }
+.vs-btn:focus-visible { outline-offset: -1px; }
+.vs-ico { width: 20px; height: 20px; }
+.vs-btn[aria-current="page"] { color: var(--accent-text); }
+.vs-btn[aria-current="page"] .vs-ico {
+  fill: var(--accent-soft);
+  stroke-width: 2.2;
 }
 @media (hover: hover) {
-  .vs-btn:not([aria-current="page"]):hover {
-    color: var(--ink);
-  }
-}
-.vs-btn[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 720;
-}
-/* The pill is plain CSS on the current button, so a page never paints it
- * anywhere else. Between the two pages the browser's view transition
- * slides it across (venue-pill below). */
-.vs-pill {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--bg-elev);
-  box-shadow: var(--shadow-sm);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.14s var(--ease);
-}
-:root[data-theme="dark"] .vs-pill {
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.35);
-}
-.vs-btn[aria-current="page"] .vs-pill {
-  opacity: 1;
-  view-transition-name: venue-pill;
-}
-/* Tapped, while the other page loads: a faint pill answers at once. */
-.vs-btn.is-going {
-  color: var(--ink);
-}
-.vs-btn.is-going .vs-pill {
-  opacity: 0.5;
-}
-.vs-btn[data-state="ask"],
-.vs-btn[data-state="asked"] {
-  color: var(--ink-3);
-}
-.vs-ico {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  transition: color 0.22s var(--ease), transform 0.28s var(--ease-spring);
-}
-.vs-btn[aria-current="page"] .vs-ico {
-  color: var(--accent);
-}
-.vs-btn.is-pop .vs-ico {
-  animation: vs-ico-pop 0.44s var(--ease-spring);
-}
-@keyframes vs-ico-pop {
-  0% { transform: scale(0.86) rotate(-8deg); }
-  55% { transform: scale(1.14) rotate(4deg); }
-  100% { transform: none; }
-}
-.vs-new {
-  padding: 2px 5px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1;
+  .vs-btn:not([aria-current]):hover { background: var(--bg-hover); color: var(--ink); }
 }
 .vs-badge {
-  display: inline-flex;
-  align-items: center;
-  color: var(--ink-3);
-  margin-left: -1px;
+  display: flex;
+  position: absolute;
+  left: calc(50% + 10px);
+  top: 3px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  color: var(--ink-2);
 }
-.vs-badge svg {
-  width: 12px;
-  height: 12px;
-}
-
-/* Kino <-> Kulturhus. Both pages opt in, so the browser cross-fades them
- * on the compositor and slides the pill between the buttons. The header
- * and tab bar look the same on both, so they read as standing still. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-::view-transition-group(root) {
-  animation-duration: 0.24s;
-}
-::view-transition-group(venue-pill) {
-  animation-duration: 0.34s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+.vs-badge svg { width: 13px; height: 13px; }
+.vs-btn[data-state="asked"] .vs-badge { color: var(--soon); }
+.venue-switch[data-pending="kino"] [data-page="kino"],
+.venue-switch[data-pending="kulturhus"] [data-page="kulturhus"] {
+  color: var(--accent-text);
+  background: var(--bg-hover);
 }
 @media (max-width: 430px) {
-  .appbar-row, .brand {
-    gap: 6px;
-  }
-  .brand-mark {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-  }
-  .vs-btn {
-    padding: 0 8px;
-    gap: 4px;
-    font-size: 13px;
-  }
-  .vs-ico {
-    width: 15px;
-    height: 15px;
-  }
+  .appbar-row, .brand { gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
 }
-@media (max-width: 370px) {
-  .brand-mark {
-    display: none;
-  }
+@media (max-width: 355px) {
+  .brand-mark { display: none; }
 }
 
-/* The page picker under #pages (js/page-access.js): Buen Kino and Buen
-   Kulturhus, the one you're on ticked, a locked one asks Fredde. */
-.page-menu {
-  position: fixed;
-  top: calc(var(--safe-top, 0px) + 60px);
-  left: 8px;
-  z-index: 65;
-  width: min(320px, calc(100vw - 16px));
-  padding: 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 18px;
+.venue-request {
+  padding: 0;
+  width: min(340px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   background: var(--bg-elev);
-  color: var(--ink);
   box-shadow: var(--shadow-lg);
-  transform-origin: var(--pm-origin, 24px) top;
-  opacity: 0;
-  transform: translateY(-6px) scale(0.97);
-  transition:
-    opacity 0.16s var(--ease),
-    transform 0.22s var(--ease-swift);
+  color: var(--ink);
 }
-.page-menu.is-open {
-  opacity: 1;
-  transform: none;
-}
-.page-menu.is-leaving {
-  transition-duration: 0.12s;
-  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
-}
-.pm-list {
-  display: grid;
-  gap: 2px;
-}
-.pm-item {
+.venue-request::backdrop { background: var(--scrim); }
+.venue-request > div { padding: 20px; }
+.venue-request h2 { font: 750 21px/1.2 var(--font-display); }
+.venue-request p { margin-top: 6px; color: var(--ink-2); }
+.venue-request [role="status"]:not(:empty) { margin-top: 16px; color: var(--ink); }
+.venue-request footer {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 56px;
-  padding: 8px 10px 8px 8px;
-  border: 0;
-  border-radius: 13px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  opacity: 0;
-  transform: translateY(-3px);
-  transition:
-    background-color 0.15s var(--ease),
-    opacity 0.2s var(--ease),
-    transform 0.26s var(--ease-swift);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
 }
-.page-menu.is-open .pm-item {
-  opacity: 1;
-  transform: none;
-}
-.page-menu.is-open .pm-item + .pm-item {
-  transition-delay: 0s, 0.04s, 0.04s;
-}
-.pm-item:focus-visible {
-  outline-offset: -2px;
-}
-.pm-item:active {
-  background: var(--bg-sunk);
-}
-@media (hover: hover) {
-  .pm-item:hover {
-    background: var(--bg-hover);
-  }
-}
-.pm-item[aria-current="page"] {
-  background: var(--accent-soft);
-}
-.pm-item[aria-disabled="true"] {
-  cursor: default;
-}
-.pm-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--bg-sunk);
-  color: var(--ink-2);
-}
-.pm-mark svg {
-  width: 20px;
-  height: 20px;
-}
-.pm-item[aria-current="page"] .pm-mark {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.pm-item[data-state="ask"] .pm-mark,
-.pm-item[data-state="asked"] .pm-mark {
-  color: var(--ink-3);
-}
-.pm-text {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  gap: 1px;
-}
-.pm-title {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pm-item[data-state="ask"] .pm-title,
-.pm-item[data-state="asked"] .pm-title {
-  color: var(--ink-2);
-}
-.pm-sub {
-  color: var(--ink-3);
-  font-size: 12.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pm-end {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-}
-.pm-end svg {
-  width: 18px;
-  height: 18px;
-}
-.pm-here {
-  color: var(--accent-text);
-}
-.pm-go {
-  color: var(--ink-3);
-  transition: transform 0.2s var(--ease);
-}
-@media (hover: hover) {
-  .pm-item:hover .pm-go {
-    transform: translateX(2px);
-  }
-}
-.pm-pill {
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: var(--bg-sunk);
-  color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-.pm-pill svg {
-  width: 14px;
-  height: 14px;
-}
-.pm-ask {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-.pm-item[aria-disabled="true"] .pm-ask {
-  opacity: 0.6;
-}
-.pm-msg {
-  margin: 4px 8px 4px;
-  color: var(--ink-2);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-/* Small phones: the lock alone asks; its words stay for screen readers. */
-@media (max-width: 360px) {
-  .pm-ask {
-    padding: 0 7px;
-  }
-  .pm-ask span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 760;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
+.venue-request .btn { min-height: 44px; }
 
 .status-btn {
   display: inline-flex;
@@ -1137,7 +881,7 @@ p {
   white-space: nowrap;
   align-items: center;
   gap: 7px;
-  height: 40px;
+  height: 44px;
   padding: 0 10px 0 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -1580,18 +1324,18 @@ html.sheet-open .edge-blur {
 
 /* Move the content once. The period controls stay docked. */
 .view.is-entering[data-dir="prev"] {
-  --view-shift: -12px;
+  --view-shift: -8px;
 }
-.view-day.is-entering > .pager,
+.view-day.is-entering > :is(.pager, .page),
 .view-movies.is-entering > .page,
 .view-settings.is-entering > .page,
 .view-stats.is-entering > .page > :not(.period-bar) {
-  animation: view-in 220ms var(--ease);
+  animation: view-in 160ms var(--ease);
 }
 @keyframes view-in {
   from {
-    opacity: 0.65;
-    transform: translateX(var(--view-shift, 12px));
+    opacity: 0.82;
+    transform: translateX(var(--view-shift, 8px));
   }
 }
 
@@ -2704,6 +2448,7 @@ button.tl-cap:active {
   display: none;
 }
 .search-clear {
+  position: relative;
   animation: pop-in 0.22s var(--ease) both;
   display: grid;
   place-items: center;
@@ -2713,6 +2458,11 @@ button.tl-cap:active {
   border-radius: 50%;
   background: var(--bg-sunk);
   color: var(--ink-2);
+}
+.search-clear::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
 }
 .search-clear .icon {
   width: 14px;
@@ -4303,9 +4053,7 @@ button.col:disabled {
 .tab-indicator.is-placed {
   opacity: 1;
 }
-/* Until the script places it, the selected tab wears the pill itself.
- * No fade between the two: arriving from the other venue, the bar must
- * not blink mid-transition. */
+/* Keep the selection visible until the tab bar has been measured. */
 .tabbar:not(:has(.tab-indicator.is-placed)) .tab[aria-selected="true"] {
   border-radius: 20px;
   background: var(--accent-soft);
@@ -4800,16 +4548,23 @@ button.col:disabled {
     --tabbar-h: 50px;
   }
   .appbar-row {
-    height: 46px;
+    height: 52px;
   }
   .brand-mark {
     width: 24px;
     height: 24px;
   }
   .vs-btn {
-    min-height: 34px;
-    padding: 0 9px;
-    font-size: 12.5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    min-height: 40px;
+  }
+  .vs-ico { width: 16px; height: 16px; }
+  .vs-badge { position: static; padding: 0; }
+  .vs-btn:has(.vs-badge) .vs-ico {
+    display: none;
   }
   .day-track {
     padding-top: 4px;
@@ -5395,7 +5150,7 @@ button.col:disabled {
   .day-indicator,
   .tab-indicator,
   .seg-ind,
-  .vs-pill {
+  .venue-switch::before {
     outline: 2px solid CanvasText;
   }
 }

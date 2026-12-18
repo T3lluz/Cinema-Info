@@ -7,7 +7,7 @@
  * tabs, pull to refresh, the back gesture, updates, keeping the screen on.
  */
 import {
-  S,
+  S, kino, culture, reducedMotion,
   els,
   hooks,
   seatState,
@@ -29,9 +29,7 @@ import {
   refreshLive,
   syncScanned,
   enrichVisibleDay,
-  refreshForTab,
   programDays,
-  setStatus,
   isDone,
 } from "./data.js?v=dev";
 import {
@@ -48,7 +46,9 @@ import {
   activateTab, setupUpdates, lastInput, setupTabs, renderStatus, setupStatus, applyTheme, applyLanguage,
   setupPullToRefresh, setupAppbarShadow, applyWakeLock, installState, promptInstall, setupInstall,
 } from "./shell.js?v=dev";
-import { initPageSwitch, pageAccessIsOpen, arrivedFromVenueSwitch } from "./page-access.js?v=dev";
+import { initPageSwitch, currentPage, pageHref, pageAccessText, PAGE_NAMES } from "./page-access.js?v=dev";
+import * as house from "./kulturhus.js?v=dev";
+import { clearLocalProgramme } from "./account.js?v=dev";
 import { captureBootNoticeState, initReleases } from "./releases.js?v=dev";
 import { setupSeatCharts, refreshOpenSeatCharts } from "./seats.js?v=dev";
 import { pullServerLive } from "./live.js?v=dev";
@@ -74,7 +74,11 @@ const RESUME_MS = 30 * 60 * 1000;
 
 /** What the page looked like just before it reloaded itself for an update. */
 const RESUME_KEY = "cinemaInfoResume";
-const resume = takeResume();
+const resume = currentPage() === "kino" ? takeResume() : null;
+const inKino = () => S.venue === "kino";
+const sheetOpen = () => isSheetOpen() || house.isCultureSheetOpen();
+const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+let paintSwitch;
 
 function takeResume() {
   try {
@@ -90,6 +94,7 @@ function takeResume() {
 
 /** The scroll position and search an update's reload left behind. */
 function restoreView() {
+  if (!inKino()) return;
   if (resume.q && els.searchInput) {
     els.searchInput.value = resume.q;
     els.searchInput.dispatchEvent(new Event("input"));
@@ -100,7 +105,7 @@ function restoreView() {
   // someone touches the page.
   const since = Date.now();
   const place = () => {
-    if (lastInput > since) return ro?.disconnect();
+    if (!inKino() || lastInput > since) return ro?.disconnect();
     window.scrollTo(0, resume.y);
   };
   const ro = "ResizeObserver" in window ? new ResizeObserver(place) : null;
@@ -110,6 +115,10 @@ function restoreView() {
 }
 
 function boot() {
+  // pushState changes the base for relative manifest and icon URLs.
+  for (const link of document.querySelectorAll('link[rel="manifest"], link[rel$="icon"]')) {
+    link.href = new URL(link.getAttribute("href"), location.href).href;
+  }
   captureBootNoticeState();
   collectElements();
   const prefs = loadPrefs();
@@ -118,8 +127,8 @@ function boot() {
   // that was on the old day still rolls to the new one.
   S.sessionDay = resume?.today || (fresh && prefs.sessionDay) || todayKey();
   const wanted = new URLSearchParams(location.search).get("tab");
-  S.selectedDay = fresh ? prefs.selectedDay || "" : "";
-  S.activeTab = TAB_ORDER.includes(wanted) ? wanted : fresh && TAB_ORDER.includes(prefs.activeTab) ? prefs.activeTab : "day";
+  kino.selectedDay = fresh ? prefs.selectedDay || "" : "";
+  kino.activeTab = TAB_ORDER.includes(wanted) ? wanted : fresh && TAB_ORDER.includes(prefs.activeTab) ? prefs.activeTab : "day";
   S.lang = prefs.lang === "en" ? "en" : "nb";
   S.theme = ["light", "dark", "system"].includes(prefs.theme) ? prefs.theme : "system";
   S.showSeatNumbers = prefs.showSeatNumbers !== false;
@@ -129,11 +138,11 @@ function boot() {
   S.rippleOn = prefs.ripple !== false;
   if (resume) {
     // Reloaded for an update: back exactly where it was.
-    if (TAB_ORDER.includes(resume.tab)) S.activeTab = resume.tab;
-    if (resume.day) S.selectedDay = resume.day;
+    if (TAB_ORDER.includes(resume.tab)) kino.activeTab = resume.tab;
+    if (resume.day) kino.selectedDay = resume.day;
     for (const id of resume.seats || []) seatState.open.add(id);
   }
-  if (wanted === "day") S.selectedDay = todayKey();
+  if (wanted === "day") kino.selectedDay = todayKey();
   if (wanted) {
     // A home-screen shortcut opened us; don't keep the tab in the URL.
     const url = new URL(location.href);
@@ -141,6 +150,8 @@ function boot() {
     history.replaceState(history.state, "", url);
   }
 
+  S.venue = currentPage();
+  history.scrollRestoration = "manual";
   wireHooks();
   applyTheme(S.theme, { silent: true });
   DARK_MQ.addEventListener?.("change", () => {
@@ -159,56 +170,140 @@ function boot() {
   setupMovies();
   setupStats();
   setupSettings();
-  initPageSwitch();
+  house.setup(prefs);
+  paintSwitch = initPageSwitch({
+    active: () => S.venue, switchTo, warm, denied: leaveApp,
+    loaded: page => Boolean((page === "kino" ? kino : culture).state),
+    unavailable: () => toast(pageAccessText("unavailable"), { kind: "warn", id: "access" }),
+  });
   setupSheet();
   setupTabs(reloadAll);
   setupStatus(refreshAll);
-  setupPullToRefresh(reloadAll, isSheetOpen);
+  setupPullToRefresh(reloadAll, sheetOpen);
   setupKeyboard();
-  setupAppbarShadow();
   setupConnectivity();
-  setupUpdates("./sw.js", isSheetOpen, saveView);
+  setupUpdates(new URL("../sw.js", import.meta.url).href, sheetOpen, saveView);
   setupInstall();
 
-  setTab(S.activeTab, { initial: true });
+  switchTo(S.venue, true);
+  setupAppbarShadow();
 
   setInterval(liveBeat, BEAT_MS);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible") return;
     // A phone in a pocket runs no beats; pick straight up again. The beat
     // also rolls the day over, once the old day's last film has ended.
-    liveBeat();
+    if (inKino()) liveBeat();
+    else house.refreshIfDue();
     applyWakeLock();
   });
   SEATS_OPEN_MQ.addEventListener?.("change", () => {
     if (S.activeTab === "day") renderDay();
   });
 
-  start();
-}
-
-/** Resolves the first time a real page (not the skeleton) is on screen. */
-let firstPaint = null;
-const firstPainted = new Promise((resolve) => (firstPaint = resolve));
-
-async function start() {
-  // The opening ripple, once the first real page is on screen. Not after
-  // an update's reload or a liquid venue switch.
-  armRipple(firstPainted, { intro: !resume && !arrivedFromVenueSwitch() });
+  armRipple(firstPainted, { intro: !resume && !location.hash });
   if (resume) firstPainted.then(() => requestAnimationFrame(restoreView));
-  // The Movies tab, built ahead while the app is idle, posters and all.
   firstPainted.then(() => {
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-    idle(() => !document.hidden && !navigator.connection?.saveData && S.activeTab !== "movies" && renderMovies({ background: true }), { timeout: 4000 });
-    // And the ripple's WebGL, so the first pull does not stutter making it.
     idle(warmRipple, { timeout: 6000 });
     initReleases();
   });
-  await load({ forceLive: true });
   applyWakeLock();
-  // Backfill check-in counts for every day in the background, so flipping
-  // back to yesterday already has numbers.
-  syncScanned({ quiet: true }).catch((err) => console.warn("Scan backfill failed", err));
+}
+
+let firstPaint;
+const firstPainted = new Promise(resolve => { firstPaint = resolve; });
+let kinoLoading;
+let kinoStarted = false;
+let stripDirty = true;
+
+function loadKino(options) {
+  kinoLoading ||= load(options).finally(() => { kinoLoading = null; });
+  return kinoLoading;
+}
+
+// One read of the other programme, after the visible one has painted.
+// No polling, movie enrichment or seat requests for a background venue.
+function warm(page) {
+  if (navigator.connection?.saveData) return;
+  firstPainted.then(() => idle(() => {
+    if (document.hidden || S.leaving || S.venue === page) return;
+    if (page === "kino" && !kino.state) loadKino({ silent: true });
+    if (page === "kulturhus" && !culture.state) house.refresh();
+  }, { timeout: 2000 }));
+}
+
+async function leaveApp(destination = pageHref("kino")) {
+  if (S.leaving) return;
+  S.leaving = true;
+  document.body.replaceChildren();
+  await clearLocalProgramme();
+  location.replace(destination);
+}
+
+function switchTo(page, initial = false) {
+  if (S.leaving) return;
+  if (!initial) {
+    if (inKino()) hooks.leaveDay();
+    else house.closeCultureSheet();
+    S.current.scroll[S.activeTab] = window.scrollY;
+    S.current.track = els.dayTabs.firstElementChild;
+    S.current.today = els.dayTabs.dataset.today;
+  }
+  S.venue = page;
+  document.title = PAGE_NAMES[page] + " | Buen Info";
+  document.body.dataset.venue = page;
+  const tabs = inKino() ? TAB_ORDER : house.tabs;
+  for (const button of els.tabbar.querySelectorAll(".tab")) {
+    button.hidden = !tabs.includes(button.dataset.tab);
+    if (button.hidden) button.setAttribute("aria-selected", "false");
+  }
+  els.views = Object.fromEntries(tabs.map(tab => [tab, document.getElementById("view-" + tab)]));
+  for (const view of document.querySelectorAll(".main > .view")) {
+    if (!tabs.includes(view.id.slice(5))) view.hidden = true;
+  }
+  els.pager.hidden = !inKino();
+  els.cultureDay.hidden = inKino();
+  document.getElementById("notice").hidden = true;
+  els.dayTabs.replaceChildren(...(S.current.track ? [S.current.track] : []));
+  els.dayTabs.dataset.today = S.current.today || "";
+  if (inKino()) {
+    if (kino.state && stripDirty) {
+      renderDayStrip();
+      stripDirty = false;
+    }
+  } else house.prepare();
+  renderStatus();
+  setTab(S.activeTab, { initial: true });
+  if (!initial) {
+    window.scrollTo(0, S.current.scroll[S.activeTab] || 0);
+    hooks.headerChanged();
+    if (!reducedMotion()) {
+      els.views[S.activeTab].animate?.(
+        [{ opacity: .86, translate: (inKino() ? "-6px" : "6px") + " 0" }, { opacity: 1, translate: "0 0" }],
+        { duration: 140, easing: "ease-out" }
+      );
+    }
+  }
+  if (!inKino()) {
+    house.syncSheet();
+    house.refreshIfDue();
+    return;
+  }
+  const reconnecting = kino.status.kind === "offline" && navigator.onLine !== false;
+  if (!kino.state || reconnecting) {
+    loadKino({ forceLive: true }).then(ok => {
+      if (!ok && inKino() && !kino.state && !S.leaving) showLoadError(t("loadError"));
+    });
+  }
+  if (!kinoStarted) {
+    kinoStarted = true;
+    firstPainted.then(() => idle(() => {
+      if (inKino() && !document.hidden && !navigator.connection?.saveData && S.activeTab !== "movies") {
+        renderMovies({ background: true });
+      }
+    }, { timeout: 4000 }));
+  }
+  if (!initial && !reconnecting && kino.state && Date.now() - kino.lastLiveAt >= BEAT_MS) liveBeat(false);
 }
 
 function collectElements() {
@@ -226,6 +321,7 @@ function collectElements() {
     tabIndicator: document.querySelector(".tab-indicator"),
     pager: $("pager"),
     dayPage: $("dayPage"),
+    cultureDay: $("cultureDay"),
     dayGhost: $("dayGhost"),
     moviesHead: $("moviesHead"),
     moviesBody: $("moviesBody"),
@@ -238,30 +334,36 @@ function collectElements() {
     sheetPanel: document.querySelector("#sheet .sheet-panel"),
     sheetBody: $("sheetBody"),
     toasts: $("toasts"),
-    views: {
-      day: $("view-day"),
-      movies: $("view-movies"),
-      stats: $("view-stats"),
-      settings: $("view-settings"),
-    },
   });
 }
 
 function wireHooks() {
   hooks.render = renderActive;
+  hooks.painted = () => {
+    firstPaint?.();
+    firstPaint = null;
+  };
   hooks.renderStatus = renderStatus;
-  hooks.programChanged = () => renderDayStrip();
+  hooks.accessDenied = leaveApp;
+  hooks.renderKino = () => { if (inKino()) renderActive(); };
+  hooks.seatNumbersChanged = () => house.syncSheet(true);
+  hooks.programChanged = () => {
+    stripDirty = !inKino();
+    if (!stripDirty) renderDayStrip();
+  };
   hooks.loadError = showLoadError;
-  hooks.goToShow = focusShow;
+  hooks.goToShow = id => { if (inKino()) focusShow(id); };
   hooks.goToDay = goToDay;
   hooks.openMovie = openMovie;
   hooks.setTab = setTab;
   hooks.applyTheme = applyTheme;
   hooks.languageChanged = () => {
     applyLanguage();
-    renderDayStrip();
+    paintSwitch();
+    house.languageChanged();
+    hooks.programChanged();
     refreshSearchLanguage();
-    renderActive();
+    if (inKino()) renderActive();
   };
   hooks.applyWakeLock = applyWakeLock;
   hooks.installState = installState;
@@ -272,8 +374,18 @@ function wireHooks() {
 /* —— Rendering ———————————————————————————————————————————————————— */
 
 function renderActive() {
+  if (S.leaving) return;
+  if (!inKino()) {
+    house.draw();
+    return;
+  }
   if (!S.state?.shows) {
     if (S.activeTab === "settings") renderSettings();
+    else if (kino.status.kind === "error" || kino.status.kind === "offline") showLoadError(t("loadError"));
+    else if (S.activeTab !== "day") {
+      const host = S.activeTab === "movies" ? els.moviesBody : els.statsContent;
+      patchList(host, [{ key: "loading", html: '<div class="card skeleton-card is-short" aria-hidden="true"><i></i><i></i></div>' }]);
+    }
     return;
   }
   if (S.activeTab === "day") renderDay();
@@ -281,13 +393,14 @@ function renderActive() {
   else if (S.activeTab === "stats") renderStats();
   else renderSettings();
   refreshSheet();
-  syncHScroll();
-  firstPaint?.();
-  firstPaint = null;
+  syncHScroll(els.views[S.activeTab]);
+  hooks.painted();
 }
 
 function showLoadError(message) {
-  patchList(els.dayPage, [
+  if (!inKino() || S.activeTab === "settings") return;
+  const host = { day: els.dayPage, movies: els.moviesBody, stats: els.statsContent }[S.activeTab];
+  patchList(host, [
     {
       key: "error",
       html: `<div class="empty is-error">
@@ -316,11 +429,11 @@ function beatJob(name, run) {
     .finally(() => beatJobs.delete(name));
 }
 
-function liveBeat() {
-  if (document.visibilityState !== "visible") return;
+function liveBeat(redraw = true) {
+  if (S.leaving || !inKino() || document.visibilityState !== "visible") return;
   if (!S.state?.shows) return;
   rollToTodayIfStale();
-  renderActive();
+  if (redraw) renderActive();
   markDoneDays();
   renderStatus();
   beatJob("program", async () => {
@@ -359,6 +472,7 @@ function rollToTodayIfStale() {
 /* —— Tabs ——————————————————————————————————————————————————————————— */
 
 function setTab(tab, options) {
+  if (!inKino()) return house.setTab(tab, options);
   if (!activateTab(tab, options, () => {
     const today = todayKey();
     if (S.selectedDay === today || !programDays().includes(today)) return false;
@@ -366,19 +480,16 @@ function setTab(tab, options) {
     return true;
   })) return;
   if (!S.state?.shows) return;
-  if (tab === "day") {
+  if (tab === "day" && !options?.initial) {
     const stale =
-      Date.now() - S.lastLiveAt > 60_000 ||
+      Date.now() - kino.lastLiveAt > 60_000 ||
       S.state.shows.some((s) => s.dayKey === S.selectedDay && s.eventId && s.sold == null);
     if (stale) enrichVisibleDay().catch((err) => console.warn("Day enrich failed", err));
   }
 }
 
-/** One manual reload at a time; a second ask joins the one running. */
-let manualReload = null;
 function reloadAll() {
-  manualReload ||= load({ forceLive: true }).finally(() => (manualReload = null));
-  return manualReload;
+  return inKino() ? loadKino({ forceLive: true, manual: true }) : house.refresh();
 }
 
 /** Read everything again and let the ripple say so. Always answers the
@@ -388,6 +499,7 @@ async function refreshAll() {
   const done = reloadAll();
   playRipple();
   await done;
+  if (house.isCultureSheetOpen()) house.refreshCultureSheetSeats();
 }
 
 /* —— Keyboard ——————————————————————————————————————————————————————— */
@@ -396,20 +508,29 @@ function setupKeyboard() {
   document.addEventListener("keydown", (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
-    if (isSheetOpen() || pageAccessIsOpen() || document.querySelector("dialog[open]")) return;
+    if (sheetOpen() || document.querySelector("dialog[open]")) return;
     const key = e.key;
     if (S.activeTab === "day" && (key === "ArrowLeft" || key === "ArrowRight")) {
       if (e.target.closest?.(".tabbar, .seg")) return;
       e.preventDefault();
-      stepDay(key === "ArrowRight" ? 1 : -1);
+      (inKino() ? stepDay : house.stepDay)(key === "ArrowRight" ? 1 : -1);
     } else if (key === "t" || key === "T") {
-      goToDay(todayKey());
+      if (inKino()) goToDay(todayKey());
+      else {
+        if (S.activeTab !== "day") setTab("day");
+        house.selectDay();
+      }
     } else if (key === "/") {
       e.preventDefault();
-      setTab("movies");
-      requestAnimationFrame(focusSearch);
+      if (inKino()) {
+        setTab("movies");
+        requestAnimationFrame(focusSearch);
+      } else {
+        if (S.activeTab !== "files" && S.activeTab !== "program") setTab("program");
+        document.getElementById(S.activeTab === "files" ? "fileQuery" : "query").focus();
+      }
     } else if (/^[1-4]$/.test(key)) {
-      setTab(TAB_ORDER[Number(key) - 1]);
+      setTab((inKino() ? TAB_ORDER : house.tabs)[Number(key) - 1]);
     } else if (key === "r" || key === "R") {
       refreshAll();
     }
@@ -418,17 +539,19 @@ function setupKeyboard() {
 
 function setupConnectivity() {
   window.addEventListener("offline", () => {
-    setStatus("offline");
+    for (const venue of [kino, culture]) venue.status = { kind: "offline", at: Date.now() };
+    renderStatus();
     toast(t("offlineToast"), { id: "net", kind: "warn", timeout: 4000 });
   });
   window.addEventListener("online", () => {
     toast(t("backOnline"), { id: "net", timeout: 1800 });
-    load({ forceLive: true, silent: true });
+    reloadAll();
   });
 }
 
 /** Reload for the new build, keeping what is on screen for the next page. */
 function saveView() {
+  if (!inKino()) return house.saveView();
   try {
     sessionStorage.setItem(
       RESUME_KEY,
