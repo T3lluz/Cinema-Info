@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:51:12.196Z",
+  "updatedAt": "2026-12-19T18:16:35.020Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -13192,7 +13192,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -14149,7 +14149,8 @@
       "showType": "Norgespremiere",
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14161,9 +14162,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -14318,7 +14319,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14330,9 +14332,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -14526,7 +14528,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14538,9 +14541,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -15027,7 +15030,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15039,9 +15043,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -15246,7 +15250,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15258,9 +15263,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -15504,7 +15509,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15516,9 +15522,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -15856,7 +15862,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15868,9 +15875,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -16111,7 +16118,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16123,9 +16131,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -16587,7 +16595,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16599,9 +16608,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -16952,7 +16961,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16964,9 +16974,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -17230,7 +17240,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -17263,7 +17273,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -17275,9 +17286,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -17408,7 +17419,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -17686,7 +17697,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -17803,7 +17814,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -17815,9 +17827,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -17988,7 +18000,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -18175,7 +18187,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -18471,7 +18483,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18483,9 +18496,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -18638,7 +18651,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18650,9 +18664,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -18854,7 +18868,8 @@
       "showType": "Seniorkino",
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18866,9 +18881,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -18891,7 +18906,8 @@
       "showType": "Seniorkino",
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18903,9 +18919,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -19012,7 +19028,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19024,9 +19041,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -19245,7 +19262,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -19684,7 +19701,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19692,18 +19710,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93954/purchase?kanal=dxf",
       "eventId": "93954",
       "promoterId": "202",
-      "sold": 27,
+      "sold": 42,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 219
+      "available": 204
     },
     {
       "id": "BVI20200545-2026-12-19T20:00:00-Kinosal",
@@ -19731,7 +19749,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 82,
+      "sold": 84,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19748,20 +19766,20 @@
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 4,
+      "reserved": 5,
       "capacity": 110,
-      "available": 24
+      "available": 21
     },
     {
-      "id": "EDI20261399-2026-12-19T20:30:00-Storsal",
-      "title": "The Fix",
+      "id": "BVI20200545-2026-12-19T20:30:00-Storsal",
+      "title": "Avengers: Doomsday",
       "screen": "Storsal",
       "start": "2026-12-19T20:30:00",
-      "end": "2026-12-19T23:02:00",
+      "end": "2026-12-19T23:09:36",
       "dayKey": "2026-12-19",
-      "runningMinutes": 142,
-      "runningLabel": "2 t. 22 min.",
-      "age": "15 år",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
       "tags": [
         "Norsk tekst"
       ],
@@ -19769,29 +19787,30 @@
       "kinoklubb": false,
       "genres": [
         "Action",
-        "Thriller"
+        "Adventure",
+        "Sci-Fi"
       ],
-      "director": "Guy Moshe",
-      "premiere": "2026-12-11",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b76ee55ce323632dd46d176f94032addedea6e46-1500x2250.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93926/purchase?kanal=dxf",
-      "eventId": "93926",
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94035/purchase?kanal=dxf",
+      "eventId": "94035",
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 4.8,
-          "id": "tt9601292",
-          "url": "https://www.imdb.com/title/tt9601292/"
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.47,
-          "url": "https://letterboxd.com/film/the-fix-2026/"
+          "value": 2.99,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
-          "value": 73,
-          "url": "https://www.rottentomatoes.com/m/the_fix_2026"
+          "value": 84,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
       "reserved": 0,
@@ -19829,7 +19848,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -19946,7 +19965,8 @@
       "showType": "Regissørbesøk",
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19958,9 +19978,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -19993,7 +20013,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 21,
+      "sold": 27,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20011,8 +20031,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 225
+      "capacity": 244,
+      "available": 217
     },
     {
       "id": "UIP20241718-2026-12-20T20:30:00-Kinosal",
@@ -20309,7 +20329,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.7,
+          "value": 6.5,
           "id": "tt2321555",
           "url": "https://www.imdb.com/title/tt2321555/"
         },
@@ -20476,7 +20496,8 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy"
+        "Comedy",
+        "Drama"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -20488,9 +20509,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.6,
-          "id": "tt44272926",
-          "url": "https://www.imdb.com/title/tt44272926/"
+          "value": 7.1,
+          "id": "tt39383793",
+          "url": "https://www.imdb.com/title/tt39383793/"
         }
       },
       "reserved": 0,
@@ -20655,8 +20676,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20240230-2026-12-25T17:45:00-Kinosal",
@@ -20883,8 +20904,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 284,
-      "available": 282
+      "capacity": 244,
+      "available": 242
     },
     {
       "id": "EDI20240689-2026-12-26T17:00:00-Kinosal",
@@ -20979,7 +21000,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93587/purchase?kanal=dxf",
       "eventId": "93587",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20998,7 +21019,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 108
     },
     {
       "id": "EDI20251026-2026-12-26T20:20:00-Storsal",
@@ -21044,8 +21065,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "NOR20240710-2026-12-27T14:50:00-Kinosal",
@@ -21079,6 +21100,46 @@
       "reserved": 0,
       "capacity": 110,
       "available": 110
+    },
+    {
+      "id": "NOR20240691-2026-12-27T15:30:00-Storsal",
+      "title": "Julenissens verksted",
+      "screen": "Storsal",
+      "start": "2026-12-27T15:30:00",
+      "end": "2026-12-27T16:52:32",
+      "dayKey": "2026-12-27",
+      "runningMinutes": 73,
+      "runningLabel": "1 t. 13 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "director": "Rasmus A. Sivertsen, Mette Tange",
+      "premiere": "2026-11-06",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/6709e48a4ac96bb7821de663e44feff52c689458-1190x1684.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94018/purchase?kanal=dxf",
+      "eventId": "94018",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.6,
+          "id": "tt41475646",
+          "url": "https://www.imdb.com/title/tt41475646/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "NOR20240710-2026-12-27T17:00:00-Kinosal",
@@ -21144,8 +21205,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "BVI20200545-2026-12-27T19:30:00-Kinosal",
@@ -21224,8 +21285,169 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
+    },
+    {
+      "id": "NOR20240710-2026-12-28T14:50:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2026-12-28T14:50:00",
+      "end": "2026-12-28T16:18:00",
+      "dayKey": "2026-12-28",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b00629b172f3db6742ae4b967392141e40020cf0-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93502/purchase?kanal=dxf",
+      "eventId": "93502",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20250282-2026-12-28T16:15:00-Storsal",
+      "title": "Angry Birds 3",
+      "screen": "Storsal",
+      "start": "2026-12-28T16:15:00",
+      "end": "2026-12-28T18:02:00",
+      "dayKey": "2026-12-28",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Original tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "director": "John Rice",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93595/purchase?kanal=dxf",
+      "eventId": "93595",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 246,
+      "available": 246
+    },
+    {
+      "id": "EDI20261256-2026-12-28T17:00:00-Kinosal",
+      "title": "I Play Rocky",
+      "screen": "Kinosal",
+      "start": "2026-12-28T17:00:00",
+      "end": "2026-12-28T19:18:00",
+      "dayKey": "2026-12-28",
+      "runningMinutes": 128,
+      "runningLabel": "2 t. 8 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Biography",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Peter Farrelly",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f869e2eea56dd0e9842f75047aa53db4473eed45-1080x1543.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93593/purchase?kanal=dxf",
+      "eventId": "93593",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.2,
+          "id": "tt11995650",
+          "url": "https://www.imdb.com/title/tt11995650/"
+        },
+        "letterboxd": {
+          "value": 3.85,
+          "url": "https://letterboxd.com/film/i-play-rocky/"
+        },
+        "tomatoes": {
+          "value": 98,
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "BVI20200545-2026-12-28T19:00:00-Storsal",
+      "title": "Avengers: Doomsday",
+      "screen": "Storsal",
+      "start": "2026-12-28T19:00:00",
+      "end": "2026-12-28T21:40:00",
+      "dayKey": "2026-12-28",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93597/purchase?kanal=dxf",
+      "eventId": "93597",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
+        },
+        "letterboxd": {
+          "value": 2.99,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        },
+        "tomatoes": {
+          "value": 84,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
+        }
+      },
+      "reserved": 0,
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20251026-2026-12-28T19:50:00-Kinosal",
@@ -21270,6 +21492,233 @@
           "url": "https://www.rottentomatoes.com/m/dune_part_three"
         }
       },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "NOR20240710-2026-12-29T14:45:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2026-12-29T14:45:00",
+      "end": "2026-12-29T16:13:00",
+      "dayKey": "2026-12-29",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b00629b172f3db6742ae4b967392141e40020cf0-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93503/purchase?kanal=dxf",
+      "eventId": "93503",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240230-2026-12-29T17:00:00-Kinosal",
+      "title": "ViQueens",
+      "screen": "Kinosal",
+      "start": "2026-12-29T17:00:00",
+      "end": "2026-12-29T18:46:00",
+      "dayKey": "2026-12-29",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93600/purchase?kanal=dxf",
+      "eventId": "93600",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240689-2026-12-29T17:35:00-Storsal",
+      "title": "Jumanji: Open World",
+      "screen": "Storsal",
+      "start": "2026-12-29T17:35:00",
+      "end": "2026-12-29T19:45:00",
+      "dayKey": "2026-12-29",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/1b955467db590d7fe7ad7b3292e899ecd2810c14-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93971/purchase?kanal=dxf",
+      "eventId": "93971",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 246,
+      "available": 246
+    },
+    {
+      "id": "BVI20200545-2026-12-29T19:30:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2026-12-29T19:30:00",
+      "end": "2026-12-29T22:10:00",
+      "dayKey": "2026-12-29",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93846/purchase?kanal=dxf",
+      "eventId": "93846",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
+        },
+        "letterboxd": {
+          "value": 2.99,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        },
+        "tomatoes": {
+          "value": 84,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20261256-2026-12-29T20:15:00-Storsal",
+      "title": "I Play Rocky",
+      "screen": "Storsal",
+      "start": "2026-12-29T20:15:00",
+      "end": "2026-12-29T22:33:00",
+      "dayKey": "2026-12-29",
+      "runningMinutes": 128,
+      "runningLabel": "2 t. 8 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Biography",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Peter Farrelly",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f869e2eea56dd0e9842f75047aa53db4473eed45-1080x1543.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93599/purchase?kanal=dxf",
+      "eventId": "93599",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.2,
+          "id": "tt11995650",
+          "url": "https://www.imdb.com/title/tt11995650/"
+        },
+        "letterboxd": {
+          "value": 3.85,
+          "url": "https://letterboxd.com/film/i-play-rocky/"
+        },
+        "tomatoes": {
+          "value": 98,
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky"
+        }
+      },
+      "reserved": 0,
+      "capacity": 246,
+      "available": 246
+    },
+    {
+      "id": "NOR20240710-2026-12-30T14:50:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2026-12-30T14:50:00",
+      "end": "2026-12-30T16:18:00",
+      "dayKey": "2026-12-30",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b00629b172f3db6742ae4b967392141e40020cf0-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93504/purchase?kanal=dxf",
+      "eventId": "93504",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
       "reserved": 0,
       "capacity": 110,
       "available": 110
@@ -21350,6 +21799,73 @@
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "NOR20240710-2027-01-01T15:30:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2027-01-01T15:30:00",
+      "end": "2027-01-01T16:58:00",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b00629b172f3db6742ae4b967392141e40020cf0-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93972/purchase?kanal=dxf",
+      "eventId": "93972",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240230-2027-01-01T17:45:00-Kinosal",
+      "title": "ViQueens",
+      "screen": "Kinosal",
+      "start": "2027-01-01T17:45:00",
+      "end": "2027-01-01T19:31:00",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93973/purchase?kanal=dxf",
+      "eventId": "93973",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
       "reserved": 0,
       "capacity": 110,
       "available": 110
