@@ -767,13 +767,6 @@ p {
   gap: 8px;
   min-width: 0;
 }
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  flex: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
-}
 /* The venue bar uses the same icon, label and selection treatment as the
    four tabs below. The two hit areas stay put as permissions change. */
 .venue-switch {
@@ -845,10 +838,6 @@ p {
 }
 @media (max-width: 430px) {
   .appbar-row, .brand { gap: 6px; }
-  .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
-}
-@media (max-width: 355px) {
-  .brand-mark { display: none; }
 }
 
 .venue-request {
@@ -4549,10 +4538,6 @@ button.col:disabled {
   }
   .appbar-row {
     height: 52px;
-  }
-  .brand-mark {
-    width: 24px;
-    height: 24px;
   }
   .vs-btn {
     display: flex;
