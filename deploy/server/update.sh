@@ -8,6 +8,7 @@
 # The whole script is one function, called on the last line, so bash has
 # read all of it before `git reset` can rewrite this very file.
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 main() {
   local home="${CINEMA_HOME:-$HOME/docker/cinema-info}"
@@ -36,7 +37,10 @@ main() {
     exit 0
   fi
 
-  git -C "$repo" reset --quiet --hard "$new"
+  # Park anything the checkout holds that main lacks (see lib.sh), then
+  # put the checkout on the main branch at origin/main, never detached.
+  keep_local_work "$repo" "$new"
+  git -C "$repo" checkout --quiet --force -B "$branch" "$new"
 
   local stage="$build/.site-$sha.tmp"
   rm -rf "$stage"
