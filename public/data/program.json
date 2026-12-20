@@ -1,239 +1,7 @@
 {
-  "updatedAt": "2026-12-19T18:16:35.020Z",
+  "updatedAt": "2026-12-20T01:53:12.007Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251106-2026-08-21T17:00:00-Kinosal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Kinosal",
-      "start": "2026-08-21T17:00:00",
-      "end": "2026-08-21T18:34:00",
-      "dayKey": "2026-08-21",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92870/purchase?kanal=dxf",
-      "eventId": "92870",
-      "promoterId": "202",
-      "sold": 8,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 102
-    },
-    {
-      "id": "EDI20260206-2026-08-21T17:30:00-Storsal",
-      "title": "Skolen med de magiske dyrene - Filmen",
-      "screen": "Storsal",
-      "start": "2026-08-21T17:30:00",
-      "end": "2026-08-21T19:22:00",
-      "dayKey": "2026-08-21",
-      "runningMinutes": 102,
-      "runningLabel": "1 t. 42 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Adventure",
-        "Family",
-        "Fantasy"
-      ],
-      "director": "Maggie Peren, Bernhard Jasper",
-      "premiere": "2026-08-21",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f00ce714aee93b0b1d9b9a319f0cee3be0765044-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92839/purchase?kanal=dxf",
-      "eventId": "92839",
-      "promoterId": "202",
-      "sold": 2,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt35286242",
-          "url": "https://www.imdb.com/title/tt35286242/"
-        },
-        "letterboxd": {
-          "value": 3.07,
-          "url": "https://letterboxd.com/film/school-of-magical-animals-4/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 244
-    },
-    {
-      "id": "WAB20240233-2026-08-21T19:10:00-Kinosal",
-      "title": "The End of Oak Street",
-      "screen": "Kinosal",
-      "start": "2026-08-21T19:10:00",
-      "end": "2026-08-21T21:00:00",
-      "dayKey": "2026-08-21",
-      "runningMinutes": 100,
-      "runningLabel": "1 t. 40 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Mystery"
-      ],
-      "director": "David Robert Mitchell",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/06a5c5a12f39cac43d7d9abd76ae107e162c3e3b-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92859/purchase?kanal=dxf",
-      "eventId": "92859",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.6,
-          "id": "tt27165187",
-          "url": "https://www.imdb.com/title/tt27165187/"
-        },
-        "letterboxd": {
-          "value": 3.09,
-          "url": "https://letterboxd.com/film/the-end-of-oak-street/"
-        },
-        "tomatoes": {
-          "value": 77,
-          "url": "https://www.rottentomatoes.com/m/the_end_of_oak_street"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 104
-    },
-    {
-      "id": "EDI20240688-2026-08-21T20:30:00-Storsal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Storsal",
-      "start": "2026-08-21T20:30:00",
-      "end": "2026-08-21T23:04:49",
-      "dayKey": "2026-08-21",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92871/purchase?kanal=dxf",
-      "eventId": "92871",
-      "promoterId": "202",
-      "sold": 15,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 231
-    },
-    {
-      "id": "SFN20241757-2026-08-21T21:35:00-Kinosal",
-      "title": "Insidious: Out of the Further",
-      "screen": "Kinosal",
-      "start": "2026-08-21T21:35:00",
-      "end": "2026-08-21T23:31:00",
-      "dayKey": "2026-08-21",
-      "runningMinutes": 106,
-      "runningLabel": "1 t. 46 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Horror",
-        "Mystery",
-        "Thriller"
-      ],
-      "director": "Jacob Chase",
-      "premiere": "2026-08-21",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/a4f7d1a1d66bb11b4481cc8b70c91af769057693-1500x2104.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92868/purchase?kanal=dxf",
-      "eventId": "92868",
-      "promoterId": "202",
-      "sold": 24,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.3,
-          "id": "tt32393988",
-          "url": "https://www.imdb.com/title/tt32393988/"
-        },
-        "letterboxd": {
-          "value": 2.73,
-          "url": "https://letterboxd.com/film/insidious-out-of-the-further/"
-        },
-        "tomatoes": {
-          "value": 69,
-          "url": "https://www.rottentomatoes.com/m/insidious_out_of_the_further"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 86
-    },
     {
       "id": "EDI20260206-2026-08-22T14:55:00-Kinosal",
       "title": "Skolen med de magiske dyrene - Filmen",
@@ -13113,7 +12881,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13330,7 +13098,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13552,7 +13320,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13715,7 +13483,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13882,7 +13650,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13965,7 +13733,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14124,7 +13892,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14149,8 +13917,7 @@
       "showType": "Norgespremiere",
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14162,9 +13929,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -14249,7 +14016,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14319,8 +14086,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14332,9 +14098,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -14419,7 +14185,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14528,8 +14294,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -14541,9 +14306,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -14749,7 +14514,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14918,7 +14683,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15005,7 +14770,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15030,8 +14795,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15043,9 +14807,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -15177,7 +14941,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15250,8 +15014,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15263,9 +15026,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -15397,7 +15160,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15509,8 +15272,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15522,9 +15284,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -15695,7 +15457,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15862,8 +15624,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -15875,9 +15636,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -15952,7 +15713,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16118,8 +15879,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16131,9 +15891,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -16171,7 +15931,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16248,7 +16008,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16522,7 +16282,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16595,8 +16355,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16608,9 +16367,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -16961,8 +16720,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -16974,9 +16732,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -17014,7 +16772,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17273,8 +17031,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -17286,9 +17043,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -17745,7 +17502,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17814,8 +17571,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -17827,9 +17583,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -17960,7 +17716,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18282,7 +18038,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18458,7 +18214,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18483,8 +18239,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18496,9 +18251,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -18582,7 +18337,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18651,8 +18406,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18664,9 +18418,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -18750,7 +18504,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18868,8 +18622,7 @@
       "showType": "Seniorkino",
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18881,9 +18634,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -18906,8 +18659,7 @@
       "showType": "Seniorkino",
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -18919,9 +18671,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -18959,7 +18711,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19028,8 +18780,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19041,9 +18792,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -19222,7 +18973,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19451,7 +19202,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19585,7 +19336,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19701,8 +19452,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19714,9 +19464,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -19749,7 +19499,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93952/purchase?kanal=dxf",
       "eventId": "93952",
       "promoterId": "202",
-      "sold": 84,
+      "sold": 89,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19766,7 +19516,7 @@
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 5,
+      "reserved": 0,
       "capacity": 110,
       "available": 21
     },
@@ -19844,7 +19594,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93929/purchase?kanal=dxf",
       "eventId": "93929",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19862,8 +19612,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 246
+      "capacity": 243,
+      "available": 240
     },
     {
       "id": "NOR20240691-2026-12-20T15:30:00-Kinosal",
@@ -19896,14 +19646,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 98
+      "capacity": 110,
+      "available": 100
     },
     {
       "id": "EDI20260849-2026-12-20T17:30:00-Storsal",
@@ -19965,8 +19715,7 @@
       "showType": "Regissørbesøk",
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -19974,18 +19723,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93873/purchase?kanal=dxf",
       "eventId": "93873",
       "promoterId": "202",
-      "sold": 63,
+      "sold": 72,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 47
+      "capacity": 106,
+      "available": 34
     },
     {
       "id": "BVI20200545-2026-12-20T19:45:00-Storsal",
@@ -20013,7 +19762,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93297/purchase?kanal=dxf",
       "eventId": "93297",
       "promoterId": "202",
-      "sold": 27,
+      "sold": 29,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20031,7 +19780,7 @@
         }
       },
       "reserved": 0,
-      "capacity": 244,
+      "capacity": 246,
       "available": 217
     },
     {
@@ -20111,7 +19860,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20208,8 +19957,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 61
+      "capacity": 110,
+      "available": 63
     },
     {
       "id": "EDI20251026-2026-12-21T19:45:00-Storsal",
@@ -20237,7 +19986,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93332/purchase?kanal=dxf",
       "eventId": "93332",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20256,7 +20005,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 244
+      "available": 242
     },
     {
       "id": "NOR20240691-2026-12-22T16:50:00-Kinosal",
@@ -20289,7 +20038,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20471,7 +20220,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -20496,8 +20245,7 @@
       "showType": null,
       "kinoklubb": false,
       "genres": [
-        "Comedy",
-        "Drama"
+        "Comedy"
       ],
       "director": "Even Hafnor",
       "premiere": "2026-11-13",
@@ -20509,9 +20257,9 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 7.1,
-          "id": "tt39383793",
-          "url": "https://www.imdb.com/title/tt39383793/"
+          "value": 7.6,
+          "id": "tt44272926",
+          "url": "https://www.imdb.com/title/tt44272926/"
         }
       },
       "reserved": 0,
@@ -20937,8 +20685,8 @@
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
-      "capacity": 106,
-      "available": 98
+      "capacity": 110,
+      "available": 102
     },
     {
       "id": "EDI20240230-2026-12-26T17:45:00-Storsal",
@@ -21132,7 +20880,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.6,
+          "value": 6.5,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -21749,12 +21497,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93845/purchase?kanal=dxf",
       "eventId": "93845",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 108
     },
     {
       "id": "BVI20200545-2026-12-30T19:45:00-Kinosal",
