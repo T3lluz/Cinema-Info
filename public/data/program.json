@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:13:21.573Z",
+  "updatedAt": "2026-12-24T17:40:47.814Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -18187,7 +18187,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18234,7 +18234,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18369,7 +18369,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18463,7 +18463,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18550,7 +18550,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18812,7 +18812,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18859,7 +18859,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19075,7 +19075,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19252,7 +19252,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19481,7 +19481,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19605,7 +19605,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19690,12 +19690,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 67,
+      "sold": 78,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 43
+      "available": 32
     },
     {
       "id": "EDI20250282-2026-12-25T16:00:00-Storsal",
@@ -19764,18 +19764,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93743/purchase?kanal=dxf",
       "eventId": "93743",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 105
+      "capacity": 108,
+      "available": 101
     },
     {
       "id": "EDI20261256-2026-12-25T18:25:00-Storsal",
@@ -19850,7 +19850,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93578/purchase?kanal=dxf",
       "eventId": "93578",
       "promoterId": "202",
-      "sold": 9,
+      "sold": 14,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19859,7 +19859,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19868,8 +19868,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 101
+      "capacity": 105,
+      "available": 91
     },
     {
       "id": "EDI20240689-2026-12-25T21:15:00-Storsal",
@@ -19900,14 +19900,14 @@
       "sold": 8,
       "eventStatus": "ok",
       "ratings": {
-        "letterboxd": {
-          "value": 2.81,
-          "url": "https://letterboxd.com/film/jumanji-open-world/"
-        },
         "imdb": {
           "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
@@ -20016,14 +20016,14 @@
       "sold": 14,
       "eventStatus": "ok",
       "ratings": {
-        "letterboxd": {
-          "value": 2.81,
-          "url": "https://letterboxd.com/film/jumanji-open-world/"
-        },
         "imdb": {
           "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
@@ -20061,7 +20061,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20105,7 +20105,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20301,7 +20301,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20345,7 +20345,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20386,14 +20386,14 @@
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
-        "letterboxd": {
-          "value": 2.81,
-          "url": "https://letterboxd.com/film/jumanji-open-world/"
-        },
         "imdb": {
           "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
@@ -20555,7 +20555,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20711,7 +20711,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20749,14 +20749,14 @@
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
-        "letterboxd": {
-          "value": 2.81,
-          "url": "https://letterboxd.com/film/jumanji-open-world/"
-        },
         "imdb": {
           "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
@@ -20798,7 +20798,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20919,14 +20919,14 @@
       "sold": 6,
       "eventStatus": "ok",
       "ratings": {
-        "letterboxd": {
-          "value": 2.81,
-          "url": "https://letterboxd.com/film/jumanji-open-world/"
-        },
         "imdb": {
           "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
@@ -20968,7 +20968,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.85,
+          "value": 2.84,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -21044,7 +21044,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
