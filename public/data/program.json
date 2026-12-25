@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T03:03:07.025Z",
+  "updatedAt": "2026-12-25T17:40:07.062Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -19505,12 +19505,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93582/purchase?kanal=dxf",
       "eventId": "93582",
       "promoterId": "202",
-      "sold": 80,
+      "sold": 101,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 30
+      "available": 9
     },
     {
       "id": "EDI20250282-2026-12-25T16:00:00-Storsal",
@@ -19543,7 +19543,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
@@ -19579,7 +19579,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93743/purchase?kanal=dxf",
       "eventId": "93743",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 27,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19590,7 +19590,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 103
+      "available": 83
     },
     {
       "id": "EDI20261256-2026-12-25T18:25:00-Storsal",
@@ -19618,7 +19618,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93744/purchase?kanal=dxf",
       "eventId": "93744",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19637,7 +19637,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 241
     },
     {
       "id": "BVI20200545-2026-12-25T20:30:00-Kinosal",
@@ -19665,7 +19665,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93578/purchase?kanal=dxf",
       "eventId": "93578",
       "promoterId": "202",
-      "sold": 21,
+      "sold": 39,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19684,7 +19684,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 89
+      "available": 71
     },
     {
       "id": "EDI20240689-2026-12-25T21:15:00-Storsal",
@@ -19712,7 +19712,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93580/purchase?kanal=dxf",
       "eventId": "93580",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 17,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19721,13 +19721,13 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.73,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 235
+      "available": 229
     },
     {
       "id": "NOR20240710-2026-12-26T14:50:00-Kinosal",
@@ -19755,12 +19755,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93500/purchase?kanal=dxf",
       "eventId": "93500",
       "promoterId": "202",
-      "sold": 16,
+      "sold": 26,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 94
+      "available": 84
     },
     {
       "id": "EDI20250282-2026-12-26T15:20:00-Storsal",
@@ -19789,18 +19789,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93583/purchase?kanal=dxf",
       "eventId": "93583",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 244
+      "available": 242
     },
     {
       "id": "EDI20240689-2026-12-26T17:00:00-Kinosal",
@@ -19828,7 +19828,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93586/purchase?kanal=dxf",
       "eventId": "93586",
       "promoterId": "202",
-      "sold": 18,
+      "sold": 22,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19837,13 +19837,13 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.73,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 92
+      "available": 88
     },
     {
       "id": "EDI20240230-2026-12-26T17:45:00-Storsal",
@@ -19872,7 +19872,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93765/purchase?kanal=dxf",
       "eventId": "93765",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19882,8 +19882,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 246
+      "capacity": 243,
+      "available": 240
     },
     {
       "id": "BVI20200545-2026-12-26T19:45:00-Kinosal",
@@ -19911,7 +19911,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93587/purchase?kanal=dxf",
       "eventId": "93587",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 13,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19930,7 +19930,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 104
+      "available": 97
     },
     {
       "id": "EDI20251026-2026-12-26T20:20:00-Storsal",
@@ -19958,7 +19958,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93584/purchase?kanal=dxf",
       "eventId": "93584",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19977,7 +19977,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 243
+      "available": 241
     },
     {
       "id": "NOR20240710-2026-12-27T14:50:00-Kinosal",
@@ -20005,12 +20005,12 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93501/purchase?kanal=dxf",
       "eventId": "93501",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": null,
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 105
     },
     {
       "id": "NOR20240691-2026-12-27T15:30:00-Storsal",
@@ -20207,7 +20207,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.73,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
@@ -20279,7 +20279,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
@@ -20408,7 +20408,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94021/purchase?kanal=dxf",
       "eventId": "94021",
       "promoterId": "202",
-      "sold": 14,
+      "sold": 16,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20427,7 +20427,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 96
+      "available": 94
     },
     {
       "id": "NOR20240710-2026-12-29T14:45:00-Kinosal",
@@ -20522,7 +20522,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93600/purchase?kanal=dxf",
       "eventId": "93600",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20532,8 +20532,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 108,
+      "available": 106
     },
     {
       "id": "EDI20240689-2026-12-29T17:35:00-Storsal",
@@ -20570,7 +20570,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.73,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
@@ -20604,7 +20604,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93846/purchase?kanal=dxf",
       "eventId": "93846",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20622,8 +20622,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 110
+      "capacity": 108,
+      "available": 106
     },
     {
       "id": "EDI20261256-2026-12-29T20:15:00-Storsal",
@@ -20740,7 +20740,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.75,
+          "value": 2.73,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         }
       },
@@ -20829,6 +20829,39 @@
       "available": 110
     },
     {
+      "id": "NOR20240710-2027-01-01T16:15:00-Storsal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Storsal",
+      "start": "2027-01-01T16:15:00",
+      "end": "2027-01-01T17:42:46",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94033/purchase?kanal=dxf",
+      "eventId": "94033",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
       "id": "EDI20240230-2027-01-01T17:45:00-Kinosal",
       "title": "ViQueens",
       "screen": "Kinosal",
@@ -20867,6 +20900,603 @@
       "reserved": 0,
       "capacity": 107,
       "available": 104
+    },
+    {
+      "id": "EDI20261256-2027-01-01T18:25:00-Storsal",
+      "title": "I Play Rocky",
+      "screen": "Storsal",
+      "start": "2027-01-01T18:25:00",
+      "end": "2027-01-01T20:43:00",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 128,
+      "runningLabel": "2 t. 8 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Biography",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Peter Farrelly",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f869e2eea56dd0e9842f75047aa53db4473eed45-1080x1543.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93974/purchase?kanal=dxf",
+      "eventId": "93974",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.1,
+          "id": "tt11995650",
+          "url": "https://www.imdb.com/title/tt11995650/"
+        },
+        "letterboxd": {
+          "value": 3.85,
+          "url": "https://letterboxd.com/film/i-play-rocky/"
+        },
+        "tomatoes": {
+          "value": 98,
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "BVI20200545-2027-01-01T20:30:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2027-01-01T20:30:00",
+      "end": "2027-01-01T23:09:36",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93977/purchase?kanal=dxf",
+      "eventId": "93977",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        },
+        "tomatoes": {
+          "value": 81,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240689-2027-01-01T21:15:00-Storsal",
+      "title": "Jumanji: Open World",
+      "screen": "Storsal",
+      "start": "2027-01-01T21:15:00",
+      "end": "2027-01-01T23:25:00",
+      "dayKey": "2027-01-01",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/243976379e338ba788023a01f0d27f4b85789743-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93976/purchase?kanal=dxf",
+      "eventId": "93976",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.3,
+          "id": "tt26735127",
+          "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.73,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "NOR20240710-2027-01-02T14:50:00-Storsal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Storsal",
+      "start": "2027-01-02T14:50:00",
+      "end": "2027-01-02T16:17:46",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94003/purchase?kanal=dxf",
+      "eventId": "94003",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20250282-2027-01-02T15:20:00-Kinosal",
+      "title": "Angry Birds 3",
+      "screen": "Kinosal",
+      "start": "2027-01-02T15:20:00",
+      "end": "2027-01-02T17:07:00",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Original tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "director": "John Rice",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94002/purchase?kanal=dxf",
+      "eventId": "94002",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 5.6,
+          "id": "tt32557122",
+          "url": "https://www.imdb.com/title/tt32557122/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20251026-2027-01-02T17:00:00-Storsal",
+      "title": "Dune: Part Three",
+      "screen": "Storsal",
+      "start": "2027-01-02T17:00:00",
+      "end": "2027-01-02T19:40:07",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "director": "Denis Villeneuve",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/14336131d1a3bbf9b12e9a8af1496516e55b04e4-1500x2223.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94031/purchase?kanal=dxf",
+      "eventId": "94031",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 7.9,
+          "id": "tt31378509",
+          "url": "https://www.imdb.com/title/tt31378509/"
+        },
+        "letterboxd": {
+          "value": 4.12,
+          "url": "https://letterboxd.com/film/dune-part-three/"
+        },
+        "tomatoes": {
+          "value": 88,
+          "url": "https://www.rottentomatoes.com/m/dune_part_three"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20240230-2027-01-02T17:45:00-Kinosal",
+      "title": "ViQueens",
+      "screen": "Kinosal",
+      "start": "2027-01-02T17:45:00",
+      "end": "2027-01-02T19:30:32",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94007/purchase?kanal=dxf",
+      "eventId": "94007",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 5.9,
+          "id": "tt38886307",
+          "url": "https://www.imdb.com/title/tt38886307/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "BVI20200545-2027-01-02T20:15:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2027-01-02T20:15:00",
+      "end": "2027-01-02T22:54:36",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94006/purchase?kanal=dxf",
+      "eventId": "94006",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        },
+        "tomatoes": {
+          "value": 81,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240689-2027-01-02T20:45:00-Storsal",
+      "title": "Jumanji: Open World",
+      "screen": "Storsal",
+      "start": "2027-01-02T20:45:00",
+      "end": "2027-01-02T22:55:00",
+      "dayKey": "2027-01-02",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/243976379e338ba788023a01f0d27f4b85789743-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94005/purchase?kanal=dxf",
+      "eventId": "94005",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.3,
+          "id": "tt26735127",
+          "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.73,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "NOR20240710-2027-01-03T14:50:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2027-01-03T14:50:00",
+      "end": "2027-01-03T16:17:46",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94012/purchase?kanal=dxf",
+      "eventId": "94012",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20250282-2027-01-03T15:20:00-Storsal",
+      "title": "Angry Birds 3",
+      "screen": "Storsal",
+      "start": "2027-01-03T15:20:00",
+      "end": "2027-01-03T17:07:00",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 97,
+      "runningLabel": "1 t. 37 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Original tale",
+        "Utekstet"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "director": "John Rice",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94025/purchase?kanal=dxf",
+      "eventId": "94025",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 5.6,
+          "id": "tt32557122",
+          "url": "https://www.imdb.com/title/tt32557122/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20240689-2027-01-03T17:00:00-Kinosal",
+      "title": "Jumanji: Open World",
+      "screen": "Kinosal",
+      "start": "2027-01-03T17:00:00",
+      "end": "2027-01-03T19:10:00",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 120,
+      "runningLabel": "2 t.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "director": "Jake Kasdan",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/243976379e338ba788023a01f0d27f4b85789743-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94009/purchase?kanal=dxf",
+      "eventId": "94009",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.3,
+          "id": "tt26735127",
+          "url": "https://www.imdb.com/title/tt26735127/"
+        },
+        "letterboxd": {
+          "value": 2.73,
+          "url": "https://letterboxd.com/film/jumanji-open-world/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "BVI20200545-2027-01-03T19:45:00-Kinosal",
+      "title": "Avengers: Doomsday",
+      "screen": "Kinosal",
+      "start": "2027-01-03T19:45:00",
+      "end": "2027-01-03T22:24:36",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 150,
+      "runningLabel": "2 t. 30 min.",
+      "age": "12 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "director": "Joe Russo, Anthony Russo",
+      "premiere": "2026-12-16",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4a46c55c2b4c495333d79dea37b359541536dd53-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94008/purchase?kanal=dxf",
+      "eventId": "94008",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.9,
+          "id": "tt21357150",
+          "url": "https://www.imdb.com/title/tt21357150/"
+        },
+        "letterboxd": {
+          "value": 2.83,
+          "url": "https://letterboxd.com/film/avengers-doomsday/"
+        },
+        "tomatoes": {
+          "value": 81,
+          "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20261256-2027-01-03T20:20:00-Storsal",
+      "title": "I Play Rocky",
+      "screen": "Storsal",
+      "start": "2027-01-03T20:20:00",
+      "end": "2027-01-03T22:38:00",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 128,
+      "runningLabel": "2 t. 8 min.",
+      "age": "9 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": true,
+      "genres": [
+        "Biography",
+        "Comedy",
+        "Drama"
+      ],
+      "director": "Peter Farrelly",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f869e2eea56dd0e9842f75047aa53db4473eed45-1080x1543.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94010/purchase?kanal=dxf",
+      "eventId": "94010",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 8.1,
+          "id": "tt11995650",
+          "url": "https://www.imdb.com/title/tt11995650/"
+        },
+        "letterboxd": {
+          "value": 3.85,
+          "url": "https://letterboxd.com/film/i-play-rocky/"
+        },
+        "tomatoes": {
+          "value": 98,
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "EDI20250806-2027-01-05T13:00:00-Kinosal",
@@ -20913,6 +21543,125 @@
       "reserved": 0,
       "capacity": 110,
       "available": 106
+    },
+    {
+      "id": "NOR20240710-2027-01-05T17:00:00-Kinosal",
+      "title": "Bukkene Bruse drar til Syden",
+      "screen": "Kinosal",
+      "start": "2027-01-05T17:00:00",
+      "end": "2027-01-05T18:27:46",
+      "dayKey": "2027-01-05",
+      "runningMinutes": 78,
+      "runningLabel": "1 t. 18 min.",
+      "age": "Tillatt for alle",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "director": "Rune Spaans",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94026/purchase?kanal=dxf",
+      "eventId": "94026",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": null,
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
+    },
+    {
+      "id": "EDI20240230-2027-01-05T17:30:00-Storsal",
+      "title": "ViQueens",
+      "screen": "Storsal",
+      "start": "2027-01-05T17:30:00",
+      "end": "2027-01-05T19:15:32",
+      "dayKey": "2027-01-05",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94027/purchase?kanal=dxf",
+      "eventId": "94027",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 5.9,
+          "id": "tt38886307",
+          "url": "https://www.imdb.com/title/tt38886307/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
+    },
+    {
+      "id": "EDI20250806-2027-01-05T19:30:00-Kinosal",
+      "title": "Focker In-Law",
+      "screen": "Kinosal",
+      "start": "2027-01-05T19:30:00",
+      "end": "2027-01-05T21:25:26",
+      "dayKey": "2027-01-05",
+      "runningMinutes": 105,
+      "runningLabel": "1 t. 45 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": "John Hamburg",
+      "premiere": "2026-11-27",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/c103dfec09c25b19ec70e6c5c3fe406a0ca4296d-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/93981/purchase?kanal=dxf",
+      "eventId": "93981",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 6.3,
+          "id": "tt34966140",
+          "url": "https://www.imdb.com/title/tt34966140/"
+        },
+        "letterboxd": {
+          "value": 3.02,
+          "url": "https://letterboxd.com/film/focker-in-law/"
+        },
+        "tomatoes": {
+          "value": 86,
+          "url": "https://www.rottentomatoes.com/m/focker_in_law"
+        }
+      },
+      "reserved": 0,
+      "capacity": 110,
+      "available": 110
     }
   ]
 }
