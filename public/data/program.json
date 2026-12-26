@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:57:04.244Z",
+  "updatedAt": "2026-12-26T16:49:30.458Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -14988,7 +14988,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -15129,7 +15129,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -15347,7 +15347,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -15581,7 +15581,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -16255,7 +16255,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -16744,7 +16744,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -17062,7 +17062,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -17484,7 +17484,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -19323,7 +19323,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19363,7 +19363,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
@@ -19403,7 +19403,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19536,13 +19536,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -19575,18 +19579,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93500/purchase?kanal=dxf",
       "eventId": "93500",
       "promoterId": "202",
-      "sold": 36,
+      "sold": 95,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 74
+      "available": 15
     },
     {
       "id": "EDI20250282-2026-12-26T15:20:00-Storsal",
@@ -19615,18 +19619,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93583/purchase?kanal=dxf",
       "eventId": "93583",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 235
     },
     {
       "id": "EDI20240689-2026-12-26T17:00:00-Kinosal",
@@ -19654,22 +19658,26 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93586/purchase?kanal=dxf",
       "eventId": "93586",
       "promoterId": "202",
-      "sold": 35,
+      "sold": 91,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 75
+      "available": 19
     },
     {
       "id": "EDI20240230-2026-12-26T17:45:00-Storsal",
@@ -19698,18 +19706,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93765/purchase?kanal=dxf",
       "eventId": "93765",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 243
+      "available": 238
     },
     {
       "id": "BVI20200545-2026-12-26T19:45:00-Kinosal",
@@ -19737,7 +19745,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93587/purchase?kanal=dxf",
       "eventId": "93587",
       "promoterId": "202",
-      "sold": 20,
+      "sold": 34,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19754,9 +19762,9 @@
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 0,
+      "reserved": 2,
       "capacity": 110,
-      "available": 90
+      "available": 74
     },
     {
       "id": "EDI20251026-2026-12-26T20:20:00-Storsal",
@@ -19784,7 +19792,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93584/purchase?kanal=dxf",
       "eventId": "93584",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19803,7 +19811,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 239
+      "available": 236
     },
     {
       "id": "NOR20240710-2026-12-27T14:50:00-Kinosal",
@@ -19831,18 +19839,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93501/purchase?kanal=dxf",
       "eventId": "93501",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 12,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 105
+      "available": 98
     },
     {
       "id": "NOR20240691-2026-12-27T15:30:00-Storsal",
@@ -19914,7 +19922,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19954,7 +19962,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19989,7 +19997,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93590/purchase?kanal=dxf",
       "eventId": "93590",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20008,7 +20016,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 107
     },
     {
       "id": "EDI20240689-2026-12-27T20:15:00-Storsal",
@@ -20040,13 +20048,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -20079,21 +20091,21 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93502/purchase?kanal=dxf",
       "eventId": "93502",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 104
     },
     {
-      "id": "EDI20250282-2026-12-28T16:15:00-Storsal",
+      "id": "EDI20261621-2026-12-28T16:15:00-Storsal",
       "title": "Angry Birds 3",
       "screen": "Storsal",
       "start": "2026-12-28T16:15:00",
@@ -20103,8 +20115,8 @@
       "runningLabel": "1 t. 37 min.",
       "age": "Tillatt for alle",
       "tags": [
-        "Original tale",
-        "Utekstet"
+        "Norsk tale",
+        "Norsk tekst"
       ],
       "showType": null,
       "kinoklubb": false,
@@ -20116,21 +20128,21 @@
       "director": "John Rice",
       "premiere": "2026-12-25",
       "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93595/purchase?kanal=dxf",
-      "eventId": "93595",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94044/purchase?kanal=dxf",
+      "eventId": "94044",
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 246
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "EDI20261256-2026-12-28T17:00:00-Kinosal",
@@ -20303,7 +20315,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20342,7 +20354,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20378,18 +20390,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93600/purchase?kanal=dxf",
       "eventId": "93600",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
-      "reserved": 0,
+      "reserved": 4,
       "capacity": 110,
-      "available": 108
+      "available": 100
     },
     {
       "id": "EDI20240689-2026-12-29T17:35:00-Storsal",
@@ -20421,13 +20433,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -20460,7 +20476,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93846/purchase?kanal=dxf",
       "eventId": "93846",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20478,8 +20494,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 108
+      "capacity": 108,
+      "available": 104
     },
     {
       "id": "EDI20261256-2026-12-29T20:15:00-Storsal",
@@ -20558,7 +20574,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20597,13 +20613,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -20687,7 +20707,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20726,7 +20746,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20766,7 +20786,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20899,13 +20919,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -20942,7 +20966,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20952,7 +20976,7 @@
       "available": 286
     },
     {
-      "id": "EDI20250282-2027-01-02T15:20:00-Kinosal",
+      "id": "EDI20261621-2027-01-02T15:20:00-Kinosal",
       "title": "Angry Birds 3",
       "screen": "Kinosal",
       "start": "2027-01-02T15:20:00",
@@ -20962,8 +20986,8 @@
       "runningLabel": "1 t. 37 min.",
       "age": "Tillatt for alle",
       "tags": [
-        "Original tale",
-        "Utekstet"
+        "Norsk tale",
+        "Norsk tekst"
       ],
       "showType": null,
       "kinoklubb": false,
@@ -20975,14 +20999,14 @@
       "director": "John Rice",
       "premiere": "2026-12-25",
       "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/94002/purchase?kanal=dxf",
-      "eventId": "94002",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94045/purchase?kanal=dxf",
+      "eventId": "94045",
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
@@ -21069,7 +21093,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -21155,13 +21179,17 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
@@ -21198,7 +21226,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21208,7 +21236,7 @@
       "available": 110
     },
     {
-      "id": "EDI20250282-2027-01-03T15:20:00-Storsal",
+      "id": "EDI20261621-2027-01-03T15:20:00-Storsal",
       "title": "Angry Birds 3",
       "screen": "Storsal",
       "start": "2027-01-03T15:20:00",
@@ -21218,8 +21246,8 @@
       "runningLabel": "1 t. 37 min.",
       "age": "Tillatt for alle",
       "tags": [
-        "Original tale",
-        "Utekstet"
+        "Norsk tale",
+        "Norsk tekst"
       ],
       "showType": null,
       "kinoklubb": false,
@@ -21231,14 +21259,14 @@
       "director": "John Rice",
       "premiere": "2026-12-25",
       "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13a51af98dd2cb889adf17daa9228dfcd59e6919-954x1350.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/94025/purchase?kanal=dxf",
-      "eventId": "94025",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94046/purchase?kanal=dxf",
+      "eventId": "94046",
       "promoterId": "202",
       "sold": 0,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.7,
+          "value": 5.6,
           "id": "tt32557122",
           "url": "https://www.imdb.com/title/tt32557122/"
         }
@@ -21277,18 +21305,62 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.2,
           "id": "tt26735127",
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.67,
+          "value": 2.66,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
+        },
+        "tomatoes": {
+          "value": 78,
+          "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
       "capacity": 110,
       "available": 110
+    },
+    {
+      "id": "EDI20240230-2027-01-03T17:45:00-Storsal",
+      "title": "ViQueens",
+      "screen": "Storsal",
+      "start": "2027-01-03T17:45:00",
+      "end": "2027-01-03T19:30:32",
+      "dayKey": "2027-01-03",
+      "runningMinutes": 90,
+      "runningLabel": "1 t. 30 min.",
+      "age": "6 år",
+      "tags": [
+        "Norsk tale",
+        "Norsk tekst"
+      ],
+      "showType": null,
+      "kinoklubb": false,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "director": "Harald Zwart",
+      "premiere": "2026-12-25",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/65622ce194232cf8a9c56925a49376d556318e2c-1500x2121.webp?w=240&h=340&fit=crop&auto=format",
+      "ticketUrl": "https://checkout.ebillett.no/202/events/94011/purchase?kanal=dxf",
+      "eventId": "94011",
+      "promoterId": "202",
+      "sold": 0,
+      "eventStatus": "ok",
+      "ratings": {
+        "imdb": {
+          "value": 5.4,
+          "id": "tt38886307",
+          "url": "https://www.imdb.com/title/tt38886307/"
+        }
+      },
+      "reserved": 0,
+      "capacity": 286,
+      "available": 286
     },
     {
       "id": "BVI20200545-2027-01-03T19:45:00-Kinosal",
@@ -21422,7 +21494,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
@@ -21460,7 +21532,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.8,
+          "value": 6.9,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21500,7 +21572,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.5,
+          "value": 5.4,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -21547,7 +21619,7 @@
           "url": "https://letterboxd.com/film/focker-in-law/"
         },
         "tomatoes": {
-          "value": 86,
+          "value": 85,
           "url": "https://www.rottentomatoes.com/m/focker_in_law"
         }
       },
