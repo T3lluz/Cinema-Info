@@ -1,239 +1,7 @@
 {
-  "updatedAt": "2026-12-26T16:49:30.458Z",
+  "updatedAt": "2026-12-27T02:32:17.661Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251707-2026-08-28T17:00:00-Storsal",
-      "title": "Miss Moxy",
-      "screen": "Storsal",
-      "start": "2026-08-28T17:00:00",
-      "end": "2026-08-28T18:38:00",
-      "dayKey": "2026-08-28",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": null,
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4d5263dbeed399138e364fcb76d3acce437ff9e8-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92964/purchase?kanal=dxf",
-      "eventId": "92964",
-      "promoterId": "202",
-      "sold": 4,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.9,
-          "id": "tt33996352",
-          "url": "https://www.imdb.com/title/tt33996352/"
-        },
-        "letterboxd": {
-          "value": 3.32,
-          "url": "https://letterboxd.com/film/miss-moxy/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 242
-    },
-    {
-      "id": "EDI20251020-2026-08-28T18:15:00-Kinosal",
-      "title": "One Night Only",
-      "screen": "Kinosal",
-      "start": "2026-08-28T18:15:00",
-      "end": "2026-08-28T20:07:00",
-      "dayKey": "2026-08-28",
-      "runningMinutes": 102,
-      "runningLabel": "1 t. 42 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "director": "Will Gluck",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/491deec41490fbd372c4f69a3b7f7f467a476c85-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92843/purchase?kanal=dxf",
-      "eventId": "92843",
-      "promoterId": "202",
-      "sold": 8,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.3,
-          "id": "tt37853455",
-          "url": "https://www.imdb.com/title/tt37853455/"
-        },
-        "letterboxd": {
-          "value": 2.82,
-          "url": "https://letterboxd.com/film/one-night-only-2026/"
-        },
-        "tomatoes": {
-          "value": 76,
-          "url": "https://www.rottentomatoes.com/m/one_night_only_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 102
-    },
-    {
-      "id": "EDI20251444-2026-08-28T19:15:00-Storsal",
-      "title": "Mutiny",
-      "screen": "Storsal",
-      "start": "2026-08-28T19:15:00",
-      "end": "2026-08-28T21:00:00",
-      "dayKey": "2026-08-28",
-      "runningMinutes": null,
-      "runningLabel": null,
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "director": "Jean-François Richet",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/9b567bb823774e2e8c86dcd638d7267767871dc2-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92844/purchase?kanal=dxf",
-      "eventId": "92844",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt32338669",
-          "url": "https://www.imdb.com/title/tt32338669/"
-        },
-        "letterboxd": {
-          "value": 2.56,
-          "url": "https://letterboxd.com/film/mutiny-2026/"
-        },
-        "tomatoes": {
-          "value": 86,
-          "url": "https://www.rottentomatoes.com/m/mutiny_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 246
-    },
-    {
-      "id": "EDI20250644-2026-08-28T20:45:00-Kinosal",
-      "title": "The Dog Stars",
-      "screen": "Kinosal",
-      "start": "2026-08-28T20:45:00",
-      "end": "2026-08-28T22:53:00",
-      "dayKey": "2026-08-28",
-      "runningMinutes": 118,
-      "runningLabel": "1 t. 58 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Norgespremiere",
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Drama"
-      ],
-      "director": "Ridley Scott",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/c14c7820cdb60bfa7fcebf3b5ff2a11019fb6743-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92842/purchase?kanal=dxf",
-      "eventId": "92842",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.5,
-          "id": "tt21285562",
-          "url": "https://www.imdb.com/title/tt21285562/"
-        },
-        "letterboxd": {
-          "value": 2.85,
-          "url": "https://letterboxd.com/film/the-dog-stars/"
-        },
-        "tomatoes": {
-          "value": 70,
-          "url": "https://www.rottentomatoes.com/m/the_dog_stars"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 110
-    },
-    {
-      "id": "SFN20241757-2026-08-28T21:35:00-Storsal",
-      "title": "Insidious: Out of the Further",
-      "screen": "Storsal",
-      "start": "2026-08-28T21:35:00",
-      "end": "2026-08-28T23:31:00",
-      "dayKey": "2026-08-28",
-      "runningMinutes": 106,
-      "runningLabel": "1 t. 46 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Horror",
-        "Mystery",
-        "Thriller"
-      ],
-      "director": "Jacob Chase",
-      "premiere": "2026-08-21",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/a4f7d1a1d66bb11b4481cc8b70c91af769057693-1500x2104.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92907/purchase?kanal=dxf",
-      "eventId": "92907",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.3,
-          "id": "tt32393988",
-          "url": "https://www.imdb.com/title/tt32393988/"
-        },
-        "letterboxd": {
-          "value": 2.73,
-          "url": "https://letterboxd.com/film/insidious-out-of-the-further/"
-        },
-        "tomatoes": {
-          "value": 69,
-          "url": "https://www.rottentomatoes.com/m/insidious_out_of_the_further"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 240
-    },
     {
       "id": "EDI20251707-2026-08-29T15:00:00-Storsal",
       "title": "Miss Moxy",
@@ -11814,7 +11582,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12031,7 +11799,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12253,7 +12021,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12416,7 +12184,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12583,7 +12351,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12666,7 +12434,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12825,7 +12593,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -12949,7 +12717,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13118,7 +12886,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13447,7 +13215,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13616,7 +13384,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13703,7 +13471,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -13874,7 +13642,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14093,7 +13861,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14390,7 +14158,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14646,7 +14414,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14864,7 +14632,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -14941,7 +14709,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15215,7 +14983,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -15705,7 +15473,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16435,7 +16203,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16649,7 +16417,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -16971,7 +16739,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17147,7 +16915,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17270,7 +17038,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17437,7 +17205,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17644,7 +17412,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17816,7 +17584,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17863,7 +17631,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17906,7 +17674,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -17998,7 +17766,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18092,7 +17860,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18135,7 +17903,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18179,7 +17947,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18269,7 +18037,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18441,7 +18209,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18488,7 +18256,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18579,7 +18347,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18704,7 +18472,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18793,7 +18561,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -18881,7 +18649,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18971,7 +18739,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19110,7 +18878,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19153,7 +18921,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19234,7 +19002,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19323,7 +19091,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19403,7 +19171,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19494,7 +19262,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19541,11 +19309,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -19583,7 +19351,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19667,11 +19435,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -19706,18 +19474,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93765/purchase?kanal=dxf",
       "eventId": "93765",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 238
+      "available": 235
     },
     {
       "id": "BVI20200545-2026-12-26T19:45:00-Kinosal",
@@ -19745,7 +19513,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93587/purchase?kanal=dxf",
       "eventId": "93587",
       "promoterId": "202",
-      "sold": 34,
+      "sold": 43,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19754,7 +19522,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19762,9 +19530,9 @@
           "url": "https://www.rottentomatoes.com/m/avengers_doomsday"
         }
       },
-      "reserved": 2,
+      "reserved": 0,
       "capacity": 110,
-      "available": 74
+      "available": 67
     },
     {
       "id": "EDI20251026-2026-12-26T20:20:00-Storsal",
@@ -19792,7 +19560,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93584/purchase?kanal=dxf",
       "eventId": "93584",
       "promoterId": "202",
-      "sold": 10,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19811,7 +19579,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 236
+      "available": 228
     },
     {
       "id": "NOR20240710-2026-12-27T14:50:00-Kinosal",
@@ -19839,18 +19607,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93501/purchase?kanal=dxf",
       "eventId": "93501",
       "promoterId": "202",
-      "sold": 12,
+      "sold": 24,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 98
+      "available": 86
     },
     {
       "id": "NOR20240691-2026-12-27T15:30:00-Storsal",
@@ -19883,7 +19651,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.4,
           "id": "tt41475646",
           "url": "https://www.imdb.com/title/tt41475646/"
         }
@@ -19918,18 +19686,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94019/purchase?kanal=dxf",
       "eventId": "94019",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 8,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 102
     },
     {
       "id": "EDI20240230-2026-12-27T17:45:00-Storsal",
@@ -19958,18 +19726,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93931/purchase?kanal=dxf",
       "eventId": "93931",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 3,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 243
     },
     {
       "id": "BVI20200545-2026-12-27T19:30:00-Kinosal",
@@ -19997,7 +19765,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93590/purchase?kanal=dxf",
       "eventId": "93590",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20006,7 +19774,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20016,7 +19784,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 99
     },
     {
       "id": "EDI20240689-2026-12-27T20:15:00-Storsal",
@@ -20053,11 +19821,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20095,7 +19863,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20141,8 +19909,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20261256-2026-12-28T17:00:00-Kinosal",
@@ -20226,7 +19994,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20235,8 +20003,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 244,
-      "available": 242
+      "capacity": 246,
+      "available": 244
     },
     {
       "id": "EDI20251026-2026-12-28T19:50:00-Kinosal",
@@ -20264,7 +20032,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94021/purchase?kanal=dxf",
       "eventId": "94021",
       "promoterId": "202",
-      "sold": 16,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20282,8 +20050,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 94
+      "capacity": 108,
+      "available": 90
     },
     {
       "id": "NOR20240710-2026-12-29T14:45:00-Kinosal",
@@ -20311,18 +20079,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93503/purchase?kanal=dxf",
       "eventId": "93503",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 6,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 108
+      "capacity": 106,
+      "available": 100
     },
     {
       "id": "NOR20240710-2026-12-29T15:20:00-Storsal",
@@ -20354,7 +20122,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20390,16 +20158,16 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93600/purchase?kanal=dxf",
       "eventId": "93600",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 10,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
-      "reserved": 4,
+      "reserved": 0,
       "capacity": 110,
       "available": 100
     },
@@ -20438,11 +20206,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20485,7 +20253,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20574,7 +20342,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20618,11 +20386,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20665,7 +20433,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20707,7 +20475,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20746,14 +20514,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20240230-2027-01-01T17:45:00-Kinosal",
@@ -20786,7 +20554,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20877,7 +20645,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20924,11 +20692,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20966,14 +20734,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20261621-2027-01-02T15:20:00-Kinosal",
@@ -21059,8 +20827,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20240230-2027-01-02T17:45:00-Kinosal",
@@ -21093,7 +20861,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -21137,7 +20905,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -21184,11 +20952,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -21226,7 +20994,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21310,11 +21078,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.66,
+          "value": 2.64,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 78,
+          "value": 77,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -21353,7 +21121,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -21397,7 +21165,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.82,
+          "value": 2.81,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -21532,7 +21300,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.9,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21572,14 +21340,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 5.4,
+          "value": 5.9,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 286
+      "capacity": 246,
+      "available": 246
     },
     {
       "id": "EDI20250806-2027-01-05T19:30:00-Kinosal",
