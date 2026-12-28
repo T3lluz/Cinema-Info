@@ -1,282 +1,7 @@
 {
-  "updatedAt": "2026-12-27T17:20:29.570Z",
+  "updatedAt": "2026-12-28T02:50:24.192Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251707-2026-08-29T15:00:00-Storsal",
-      "title": "Miss Moxy",
-      "screen": "Storsal",
-      "start": "2026-08-29T15:00:00",
-      "end": "2026-08-29T16:38:00",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": null,
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4d5263dbeed399138e364fcb76d3acce437ff9e8-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92965/purchase?kanal=dxf",
-      "eventId": "92965",
-      "promoterId": "202",
-      "sold": 8,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.9,
-          "id": "tt33996352",
-          "url": "https://www.imdb.com/title/tt33996352/"
-        },
-        "letterboxd": {
-          "value": 3.32,
-          "url": "https://letterboxd.com/film/miss-moxy/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 238
-    },
-    {
-      "id": "EDI20260206-2026-08-29T15:45:00-Kinosal",
-      "title": "Skolen med de magiske dyrene - Filmen",
-      "screen": "Kinosal",
-      "start": "2026-08-29T15:45:00",
-      "end": "2026-08-29T17:37:00",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 102,
-      "runningLabel": "1 t. 42 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Adventure",
-        "Family",
-        "Fantasy"
-      ],
-      "director": "Maggie Peren, Bernhard Jasper",
-      "premiere": "2026-08-21",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f00ce714aee93b0b1d9b9a319f0cee3be0765044-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92876/purchase?kanal=dxf",
-      "eventId": "92876",
-      "promoterId": "202",
-      "sold": 11,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt35286242",
-          "url": "https://www.imdb.com/title/tt35286242/"
-        },
-        "letterboxd": {
-          "value": 3.07,
-          "url": "https://letterboxd.com/film/school-of-magical-animals-4/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 99
-    },
-    {
-      "id": "EDI20240688-2026-08-29T17:15:00-Storsal",
-      "title": "Spider-Man: Brand New Day",
-      "screen": "Storsal",
-      "start": "2026-08-29T17:15:00",
-      "end": "2026-08-29T19:49:49",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 145,
-      "runningLabel": "2 t. 25 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "premiere": "2026-07-29",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/13bdf9c085531b0bb6c3b7506e847f46643782b6-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93014/purchase?kanal=dxf",
-      "eventId": "93014",
-      "promoterId": "202",
-      "sold": 15,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 8,
-          "id": "tt22084616",
-          "url": "https://www.imdb.com/title/tt22084616/"
-        },
-        "letterboxd": {
-          "value": 4.02,
-          "url": "https://letterboxd.com/film/spider-man-brand-new-day/"
-        },
-        "tomatoes": {
-          "value": 97,
-          "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 231
-    },
-    {
-      "id": "EDI20250644-2026-08-29T18:30:00-Kinosal",
-      "title": "The Dog Stars",
-      "screen": "Kinosal",
-      "start": "2026-08-29T18:30:00",
-      "end": "2026-08-29T20:38:00",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 118,
-      "runningLabel": "1 t. 58 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Drama"
-      ],
-      "director": "Ridley Scott",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/c14c7820cdb60bfa7fcebf3b5ff2a11019fb6743-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92872/purchase?kanal=dxf",
-      "eventId": "92872",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.5,
-          "id": "tt21285562",
-          "url": "https://www.imdb.com/title/tt21285562/"
-        },
-        "letterboxd": {
-          "value": 2.85,
-          "url": "https://letterboxd.com/film/the-dog-stars/"
-        },
-        "tomatoes": {
-          "value": 70,
-          "url": "https://www.rottentomatoes.com/m/the_dog_stars"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 104
-    },
-    {
-      "id": "EDI20251020-2026-08-29T20:30:00-Storsal",
-      "title": "One Night Only",
-      "screen": "Storsal",
-      "start": "2026-08-29T20:30:00",
-      "end": "2026-08-29T22:22:00",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 102,
-      "runningLabel": "1 t. 42 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "director": "Will Gluck",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/491deec41490fbd372c4f69a3b7f7f467a476c85-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92966/purchase?kanal=dxf",
-      "eventId": "92966",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.3,
-          "id": "tt37853455",
-          "url": "https://www.imdb.com/title/tt37853455/"
-        },
-        "letterboxd": {
-          "value": 2.82,
-          "url": "https://letterboxd.com/film/one-night-only-2026/"
-        },
-        "tomatoes": {
-          "value": 76,
-          "url": "https://www.rottentomatoes.com/m/one_night_only_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 240
-    },
-    {
-      "id": "EDI20251444-2026-08-29T21:15:00-Kinosal",
-      "title": "Mutiny",
-      "screen": "Kinosal",
-      "start": "2026-08-29T21:15:00",
-      "end": "2026-08-29T23:00:00",
-      "dayKey": "2026-08-29",
-      "runningMinutes": 95,
-      "runningLabel": "1 t. 35 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "director": "Jean-François Richet",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/9b567bb823774e2e8c86dcd638d7267767871dc2-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92875/purchase?kanal=dxf",
-      "eventId": "92875",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt32338669",
-          "url": "https://www.imdb.com/title/tt32338669/"
-        },
-        "letterboxd": {
-          "value": 2.56,
-          "url": "https://letterboxd.com/film/mutiny-2026/"
-        },
-        "tomatoes": {
-          "value": 86,
-          "url": "https://www.rottentomatoes.com/m/mutiny_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 104
-    },
     {
       "id": "EDI20251707-2026-08-30T15:00:00-Kinosal",
       "title": "Miss Moxy",
@@ -17584,7 +17309,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17631,7 +17356,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17766,7 +17491,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17860,7 +17585,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17947,7 +17672,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18209,7 +17934,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18256,7 +17981,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18472,7 +18197,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18649,7 +18374,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18878,7 +18603,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19002,7 +18727,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19091,7 +18816,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19171,7 +18896,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19262,7 +18987,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19309,11 +19034,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -19351,7 +19076,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19435,11 +19160,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -19478,7 +19203,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19522,7 +19247,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19611,7 +19336,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19690,7 +19415,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19730,7 +19455,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19765,7 +19490,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93590/purchase?kanal=dxf",
       "eventId": "93590",
       "promoterId": "202",
-      "sold": 30,
+      "sold": 43,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19774,7 +19499,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19784,7 +19509,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 80
+      "available": 67
     },
     {
       "id": "EDI20240689-2026-12-27T20:15:00-Storsal",
@@ -19812,7 +19537,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93589/purchase?kanal=dxf",
       "eventId": "93589",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 34,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19821,17 +19546,17 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 235
+      "available": 212
     },
     {
       "id": "NOR20240710-2026-12-28T14:50:00-Kinosal",
@@ -19855,22 +19580,22 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/93502/purchase?kanal=dxf",
       "eventId": "93502",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 27,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 88
+      "available": 83
     },
     {
       "id": "EDI20261621-2026-12-28T16:15:00-Storsal",
@@ -19899,7 +19624,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94044/purchase?kanal=dxf",
       "eventId": "94044",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19910,7 +19635,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "EDI20261256-2026-12-28T17:00:00-Kinosal",
@@ -19985,7 +19710,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93597/purchase?kanal=dxf",
       "eventId": "93597",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 5,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19994,7 +19719,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20004,7 +19729,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 244
+      "available": 241
     },
     {
       "id": "EDI20251026-2026-12-28T19:50:00-Kinosal",
@@ -20032,7 +19757,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94021/purchase?kanal=dxf",
       "eventId": "94021",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 27,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20051,7 +19776,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 88
+      "available": 83
     },
     {
       "id": "NOR20240710-2026-12-29T14:45:00-Kinosal",
@@ -20075,7 +19800,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/93503/purchase?kanal=dxf",
       "eventId": "93503",
       "promoterId": "202",
@@ -20083,7 +19808,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20114,7 +19839,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/94030/purchase?kanal=dxf",
       "eventId": "94030",
       "promoterId": "202",
@@ -20122,7 +19847,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20162,7 +19887,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20206,17 +19931,17 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
-      "capacity": 244,
-      "available": 242
+      "capacity": 246,
+      "available": 244
     },
     {
       "id": "BVI20200545-2026-12-29T19:30:00-Kinosal",
@@ -20244,7 +19969,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93846/purchase?kanal=dxf",
       "eventId": "93846",
       "promoterId": "202",
-      "sold": 6,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20253,7 +19978,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20262,8 +19987,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 104
+      "capacity": 109,
+      "available": 102
     },
     {
       "id": "EDI20261256-2026-12-29T20:15:00-Storsal",
@@ -20334,22 +20059,22 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/93504/purchase?kanal=dxf",
       "eventId": "93504",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 0,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 110
     },
     {
       "id": "EDI20240689-2026-12-30T17:00:00-Kinosal",
@@ -20377,7 +20102,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93845/purchase?kanal=dxf",
       "eventId": "93845",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 16,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20386,17 +20111,17 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
       "reserved": 0,
-      "capacity": 110,
-      "available": 99
+      "capacity": 108,
+      "available": 92
     },
     {
       "id": "BVI20200545-2026-12-30T19:45:00-Kinosal",
@@ -20424,7 +20149,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93498/purchase?kanal=dxf",
       "eventId": "93498",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20433,7 +20158,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20443,7 +20168,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 108
     },
     {
       "id": "NOR20240710-2027-01-01T15:30:00-Kinosal",
@@ -20467,7 +20192,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/93972/purchase?kanal=dxf",
       "eventId": "93972",
       "promoterId": "202",
@@ -20475,7 +20200,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20506,7 +20231,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/94033/purchase?kanal=dxf",
       "eventId": "94033",
       "promoterId": "202",
@@ -20514,7 +20239,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20554,7 +20279,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20645,7 +20370,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20692,11 +20417,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20726,7 +20451,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/94003/purchase?kanal=dxf",
       "eventId": "94003",
       "promoterId": "202",
@@ -20734,7 +20459,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20861,7 +20586,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20905,7 +20630,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20952,11 +20677,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -20986,7 +20711,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/94012/purchase?kanal=dxf",
       "eventId": "94012",
       "promoterId": "202",
@@ -20994,7 +20719,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21078,11 +20803,11 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.65,
+          "value": 2.63,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
-          "value": 77,
+          "value": 78,
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
@@ -21121,7 +20846,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -21165,7 +20890,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.8,
+          "value": 2.79,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -21292,7 +21017,7 @@
       ],
       "director": "Rune Spaans",
       "premiere": "2026-12-25",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/aa735b3ac34b8689f52e43a64f45c8eef8f6742b-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
+      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/520d57ed9130d59b310f0df72c8889ed43293466-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
       "ticketUrl": "https://checkout.ebillett.no/202/events/94026/purchase?kanal=dxf",
       "eventId": "94026",
       "promoterId": "202",
@@ -21300,7 +21025,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.5,
+          "value": 6.6,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21340,7 +21065,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.2,
+          "value": 6.1,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
