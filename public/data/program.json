@@ -1,231 +1,7 @@
 {
-  "updatedAt": "2026-12-30T18:23:45.379Z",
+  "updatedAt": "2026-12-31T03:41:12.406Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20260087-2026-09-01T13:00:00-Kinosal",
-      "title": "Fjord",
-      "screen": "Kinosal",
-      "start": "2026-09-01T13:00:00",
-      "end": "2026-09-01T15:29:00",
-      "dayKey": "2026-09-01",
-      "runningMinutes": 139,
-      "runningLabel": "2 t. 19 min.",
-      "age": "9 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Seniorkino",
-      "kinoklubb": true,
-      "genres": [
-        "Drama"
-      ],
-      "director": "Cristian Mungiu",
-      "premiere": "2026-09-04",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/8d4c23bc43fb6f95f060820f1fa564c899a7bd9b-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92498/purchase?kanal=dxf",
-      "eventId": "92498",
-      "promoterId": "202",
-      "sold": 31,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 7.8,
-          "id": "tt35410859",
-          "url": "https://www.imdb.com/title/tt35410859/"
-        },
-        "letterboxd": {
-          "value": 3.83,
-          "url": "https://letterboxd.com/film/fjord-2026/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 79
-    },
-    {
-      "id": "EDI20251106-2026-09-01T17:00:00-Kinosal",
-      "title": "Paw Patrol: Dinofilmen",
-      "screen": "Kinosal",
-      "start": "2026-09-01T17:00:00",
-      "end": "2026-09-01T18:33:41",
-      "dayKey": "2026-09-01",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "Tillatt for alle",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Cal Brunker",
-      "premiere": "2026-08-07",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/b0c96c74829fac249da479447cb08a07a4ebf7ef-1500x2123.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93029/purchase?kanal=dxf",
-      "eventId": "93029",
-      "promoterId": "202",
-      "sold": 5,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.2,
-          "id": "tt29356163",
-          "url": "https://www.imdb.com/title/tt29356163/"
-        },
-        "letterboxd": {
-          "value": 2.86,
-          "url": "https://letterboxd.com/film/paw-patrol-the-dino-movie/"
-        },
-        "tomatoes": {
-          "value": 95,
-          "url": "https://www.rottentomatoes.com/m/paw_patrol_the_dino_movie"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 105
-    },
-    {
-      "id": "EDI20260623-2026-09-01T18:00:00-Storsal",
-      "title": "The Invite",
-      "screen": "Storsal",
-      "start": "2026-09-01T18:00:00",
-      "end": "2026-09-01T19:57:04",
-      "dayKey": "2026-09-01",
-      "runningMinutes": 106,
-      "runningLabel": "1 t. 46 min.",
-      "age": "12 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": true,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "director": "Olivia Wilde",
-      "premiere": "2026-08-14",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/59ddb42978a630c065866367e38b465118602c08-1240x1754.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93050/purchase?kanal=dxf",
-      "eventId": "93050",
-      "promoterId": "202",
-      "sold": 3,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 7.8,
-          "id": "tt14173636",
-          "url": "https://www.imdb.com/title/tt14173636/"
-        },
-        "letterboxd": {
-          "value": 3.99,
-          "url": "https://letterboxd.com/film/the-invite-2026/"
-        },
-        "tomatoes": {
-          "value": 89,
-          "url": "https://www.rottentomatoes.com/m/the_invite"
-        }
-      },
-      "reserved": 0,
-      "capacity": 286,
-      "available": 283
-    },
-    {
-      "id": "EDI20260087-2026-09-01T19:30:00-Kinosal",
-      "title": "Fjord",
-      "screen": "Kinosal",
-      "start": "2026-09-01T19:30:00",
-      "end": "2026-09-01T21:59:00",
-      "dayKey": "2026-09-01",
-      "runningMinutes": 139,
-      "runningLabel": "2 t. 19 min.",
-      "age": "9 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": "Førpremiere",
-      "kinoklubb": true,
-      "genres": [
-        "Drama"
-      ],
-      "director": "Cristian Mungiu",
-      "premiere": "2026-09-04",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/8d4c23bc43fb6f95f060820f1fa564c899a7bd9b-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92499/purchase?kanal=dxf",
-      "eventId": "92499",
-      "promoterId": "202",
-      "sold": 38,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 7.8,
-          "id": "tt35410859",
-          "url": "https://www.imdb.com/title/tt35410859/"
-        },
-        "letterboxd": {
-          "value": 3.83,
-          "url": "https://letterboxd.com/film/fjord-2026/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 72
-    },
-    {
-      "id": "EDI20251444-2026-09-01T20:30:00-Storsal",
-      "title": "Mutiny",
-      "screen": "Storsal",
-      "start": "2026-09-01T20:30:00",
-      "end": "2026-09-01T22:15:12",
-      "dayKey": "2026-09-01",
-      "runningMinutes": 95,
-      "runningLabel": "1 t. 35 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "director": "Jean-François Richet",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/9b567bb823774e2e8c86dcd638d7267767871dc2-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93037/purchase?kanal=dxf",
-      "eventId": "93037",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt32338669",
-          "url": "https://www.imdb.com/title/tt32338669/"
-        },
-        "letterboxd": {
-          "value": 2.56,
-          "url": "https://letterboxd.com/film/mutiny-2026/"
-        },
-        "tomatoes": {
-          "value": 86,
-          "url": "https://www.rottentomatoes.com/m/mutiny_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 246,
-      "available": 240
-    },
     {
       "id": "EDI20251707-2026-09-02T17:00:00-Kinosal",
       "title": "Miss Moxy",
@@ -18584,7 +18360,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -18844,7 +18620,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19104,7 +18880,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19183,7 +18959,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19356,7 +19132,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19576,7 +19352,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19615,7 +19391,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19835,7 +19611,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19935,8 +19711,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 109,
-      "available": 96
+      "capacity": 110,
+      "available": 97
     },
     {
       "id": "NOR20240710-2027-01-01T15:30:00-Kinosal",
@@ -19968,7 +19744,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20007,7 +19783,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20082,7 +19858,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93974/purchase?kanal=dxf",
       "eventId": "93974",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20101,7 +19877,7 @@
       },
       "reserved": 0,
       "capacity": 286,
-      "available": 284
+      "available": 282
     },
     {
       "id": "BVI20200545-2027-01-01T20:30:00-Kinosal",
@@ -20227,7 +20003,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20487,7 +20263,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20793,7 +20569,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20965,7 +20741,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -21138,7 +20914,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.3,
+          "value": 6.4,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
