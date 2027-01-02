@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T03:25:30.314Z",
+  "updatedAt": "2027-01-02T17:22:06.504Z",
   "cinema": "Buen kino",
   "shows": [
     {
@@ -18210,7 +18210,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -18336,7 +18336,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -18722,7 +18722,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19107,7 +19107,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19287,7 +19287,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19593,7 +19593,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19631,7 +19631,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94003/purchase?kanal=dxf",
       "eventId": "94003",
       "promoterId": "202",
-      "sold": 4,
+      "sold": 45,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19642,7 +19642,7 @@
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 242
+      "available": 201
     },
     {
       "id": "EDI20261621-2027-01-02T15:20:00-Kinosal",
@@ -19671,7 +19671,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94045/purchase?kanal=dxf",
       "eventId": "94045",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 18,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19682,7 +19682,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 92
     },
     {
       "id": "EDI20251026-2027-01-02T17:00:00-Storsal",
@@ -19710,7 +19710,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94031/purchase?kanal=dxf",
       "eventId": "94031",
       "promoterId": "202",
-      "sold": 11,
+      "sold": 24,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19728,8 +19728,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 243,
-      "available": 232
+      "capacity": 246,
+      "available": 222
     },
     {
       "id": "EDI20240230-2027-01-02T17:45:00-Kinosal",
@@ -19758,7 +19758,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94007/purchase?kanal=dxf",
       "eventId": "94007",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19769,7 +19769,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 110
+      "available": 99
     },
     {
       "id": "BVI20200545-2027-01-02T20:15:00-Kinosal",
@@ -19797,7 +19797,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94006/purchase?kanal=dxf",
       "eventId": "94006",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 9,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19816,7 +19816,7 @@
       },
       "reserved": 0,
       "capacity": 107,
-      "available": 105
+      "available": 98
     },
     {
       "id": "EDI20240689-2027-01-02T20:45:00-Storsal",
@@ -19844,7 +19844,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94005/purchase?kanal=dxf",
       "eventId": "94005",
       "promoterId": "202",
-      "sold": 7,
+      "sold": 37,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19853,7 +19853,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19862,8 +19862,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 286,
-      "available": 279
+      "capacity": 282,
+      "available": 245
     },
     {
       "id": "NOR20240710-2027-01-03T14:50:00-Kinosal",
@@ -19891,7 +19891,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94012/purchase?kanal=dxf",
       "eventId": "94012",
       "promoterId": "202",
-      "sold": 3,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19902,7 +19902,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 107
+      "available": 103
     },
     {
       "id": "EDI20261621-2027-01-03T15:20:00-Storsal",
@@ -19970,7 +19970,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94009/purchase?kanal=dxf",
       "eventId": "94009",
       "promoterId": "202",
-      "sold": 8,
+      "sold": 15,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19979,7 +19979,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19989,7 +19989,7 @@
       },
       "reserved": 0,
       "capacity": 110,
-      "available": 102
+      "available": 95
     },
     {
       "id": "EDI20240230-2027-01-03T17:45:00-Storsal",
@@ -20504,7 +20504,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -20630,7 +20630,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.58,
+          "value": 2.59,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
