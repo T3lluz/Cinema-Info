@@ -1,189 +1,7 @@
 {
-  "updatedAt": "2027-01-01T18:49:44.733Z",
+  "updatedAt": "2027-01-02T03:25:30.314Z",
   "cinema": "Buen kino",
   "shows": [
-    {
-      "id": "EDI20251707-2026-09-03T17:00:00-Storsal",
-      "title": "Miss Moxy",
-      "screen": "Storsal",
-      "start": "2026-09-03T17:00:00",
-      "end": "2026-09-03T18:38:00",
-      "dayKey": "2026-09-03",
-      "runningMinutes": 88,
-      "runningLabel": "1 t. 28 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Comedy"
-      ],
-      "director": null,
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/4d5263dbeed399138e364fcb76d3acce437ff9e8-1500x2122.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93051/purchase?kanal=dxf",
-      "eventId": "93051",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.9,
-          "id": "tt33996352",
-          "url": "https://www.imdb.com/title/tt33996352/"
-        },
-        "letterboxd": {
-          "value": 3.32,
-          "url": "https://letterboxd.com/film/miss-moxy/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 286,
-      "available": 286
-    },
-    {
-      "id": "EDI20260206-2026-09-03T17:30:00-Kinosal",
-      "title": "Skolen med de magiske dyrene - Filmen",
-      "screen": "Kinosal",
-      "start": "2026-09-03T17:30:00",
-      "end": "2026-09-03T19:22:31",
-      "dayKey": "2026-09-03",
-      "runningMinutes": 102,
-      "runningLabel": "1 t. 42 min.",
-      "age": "6 år",
-      "tags": [
-        "Norsk tale",
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Adventure",
-        "Family",
-        "Fantasy"
-      ],
-      "director": "Maggie Peren, Bernhard Jasper",
-      "premiere": "2026-08-21",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/f00ce714aee93b0b1d9b9a319f0cee3be0765044-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/93052/purchase?kanal=dxf",
-      "eventId": "93052",
-      "promoterId": "202",
-      "sold": 6,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt35286242",
-          "url": "https://www.imdb.com/title/tt35286242/"
-        },
-        "letterboxd": {
-          "value": 3.07,
-          "url": "https://letterboxd.com/film/school-of-magical-animals-4/"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 104
-    },
-    {
-      "id": "EDI20251444-2026-09-03T19:30:00-Storsal",
-      "title": "Mutiny",
-      "screen": "Storsal",
-      "start": "2026-09-03T19:30:00",
-      "end": "2026-09-03T21:15:00",
-      "dayKey": "2026-09-03",
-      "runningMinutes": 95,
-      "runningLabel": "1 t. 35 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "director": "Jean-François Richet",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/9b567bb823774e2e8c86dcd638d7267767871dc2-1500x2143.webp?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92978/purchase?kanal=dxf",
-      "eventId": "92978",
-      "promoterId": "202",
-      "sold": 2,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 5.7,
-          "id": "tt32338669",
-          "url": "https://www.imdb.com/title/tt32338669/"
-        },
-        "letterboxd": {
-          "value": 2.56,
-          "url": "https://letterboxd.com/film/mutiny-2026/"
-        },
-        "tomatoes": {
-          "value": 86,
-          "url": "https://www.rottentomatoes.com/m/mutiny_2026"
-        }
-      },
-      "reserved": 0,
-      "capacity": 286,
-      "available": 284
-    },
-    {
-      "id": "EDI20250644-2026-09-03T20:15:00-Kinosal",
-      "title": "The Dog Stars",
-      "screen": "Kinosal",
-      "start": "2026-09-03T20:15:00",
-      "end": "2026-09-03T22:23:00",
-      "dayKey": "2026-09-03",
-      "runningMinutes": 118,
-      "runningLabel": "1 t. 58 min.",
-      "age": "15 år",
-      "tags": [
-        "Norsk tekst"
-      ],
-      "showType": null,
-      "kinoklubb": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Drama"
-      ],
-      "director": "Ridley Scott",
-      "premiere": "2026-08-28",
-      "posterUrl": "https://cdn.sanity.io/images/j0wdmpyb/production/c14c7820cdb60bfa7fcebf3b5ff2a11019fb6743-1440x2057.jpg?w=240&h=340&fit=crop&auto=format",
-      "ticketUrl": "https://checkout.ebillett.no/202/events/92977/purchase?kanal=dxf",
-      "eventId": "92977",
-      "promoterId": "202",
-      "sold": 0,
-      "eventStatus": "ok",
-      "ratings": {
-        "imdb": {
-          "value": 6.5,
-          "id": "tt21285562",
-          "url": "https://www.imdb.com/title/tt21285562/"
-        },
-        "letterboxd": {
-          "value": 2.85,
-          "url": "https://letterboxd.com/film/the-dog-stars/"
-        },
-        "tomatoes": {
-          "value": 70,
-          "url": "https://www.rottentomatoes.com/m/the_dog_stars"
-        }
-      },
-      "reserved": 0,
-      "capacity": 110,
-      "available": 110
-    },
     {
       "id": "EDI20251707-2026-09-04T16:50:00-Storsal",
       "title": "Miss Moxy",
@@ -16620,7 +16438,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -16667,7 +16485,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -16714,7 +16532,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -16849,7 +16667,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -16896,7 +16714,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -16943,7 +16761,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17030,7 +16848,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17077,7 +16895,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -17208,7 +17026,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -17292,7 +17110,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17339,7 +17157,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17555,7 +17373,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17732,7 +17550,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -17779,7 +17597,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -17914,7 +17732,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -17961,7 +17779,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18085,7 +17903,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18132,7 +17950,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -18174,7 +17992,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -18254,7 +18072,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -18345,7 +18163,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18392,7 +18210,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -18434,7 +18252,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -18518,7 +18336,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -18561,7 +18379,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -18605,7 +18423,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18652,7 +18470,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -18694,7 +18512,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -18773,7 +18591,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -18813,7 +18631,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -18857,7 +18675,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -18904,7 +18722,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -18946,7 +18764,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19077,7 +18895,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19124,7 +18942,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -19166,7 +18984,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19205,7 +19023,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19245,7 +19063,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19289,7 +19107,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19336,7 +19154,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19425,7 +19243,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19469,7 +19287,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19516,7 +19334,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19558,7 +19376,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19597,7 +19415,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -19637,7 +19455,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19719,7 +19537,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93977/purchase?kanal=dxf",
       "eventId": "93977",
       "promoterId": "202",
-      "sold": 23,
+      "sold": 30,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19728,7 +19546,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19737,8 +19555,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 108,
-      "available": 85
+      "capacity": 110,
+      "available": 80
     },
     {
       "id": "EDI20240689-2027-01-01T21:15:00-Storsal",
@@ -19766,7 +19584,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/93976/purchase?kanal=dxf",
       "eventId": "93976",
       "promoterId": "202",
-      "sold": 22,
+      "sold": 31,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19775,7 +19593,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -19783,9 +19601,9 @@
           "url": "https://www.rottentomatoes.com/m/jumanji_open_world"
         }
       },
-      "reserved": 2,
+      "reserved": 0,
       "capacity": 246,
-      "available": 222
+      "available": 215
     },
     {
       "id": "NOR20240710-2027-01-02T14:50:00-Storsal",
@@ -19813,18 +19631,18 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94003/purchase?kanal=dxf",
       "eventId": "94003",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 4,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
       "capacity": 246,
-      "available": 246
+      "available": 242
     },
     {
       "id": "EDI20261621-2027-01-02T15:20:00-Kinosal",
@@ -19892,7 +19710,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94031/purchase?kanal=dxf",
       "eventId": "94031",
       "promoterId": "202",
-      "sold": 2,
+      "sold": 11,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19901,7 +19719,7 @@
           "url": "https://www.imdb.com/title/tt31378509/"
         },
         "letterboxd": {
-          "value": 4.08,
+          "value": 4.07,
           "url": "https://letterboxd.com/film/dune-part-three/"
         },
         "tomatoes": {
@@ -19910,8 +19728,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 246,
-      "available": 244
+      "capacity": 243,
+      "available": 232
     },
     {
       "id": "EDI20240230-2027-01-02T17:45:00-Kinosal",
@@ -19944,7 +19762,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -19979,7 +19797,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94006/purchase?kanal=dxf",
       "eventId": "94006",
       "promoterId": "202",
-      "sold": 0,
+      "sold": 2,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -19988,7 +19806,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -19998,7 +19816,7 @@
       },
       "reserved": 0,
       "capacity": 107,
-      "available": 107
+      "available": 105
     },
     {
       "id": "EDI20240689-2027-01-02T20:45:00-Storsal",
@@ -20026,7 +19844,7 @@
       "ticketUrl": "https://checkout.ebillett.no/202/events/94005/purchase?kanal=dxf",
       "eventId": "94005",
       "promoterId": "202",
-      "sold": 5,
+      "sold": 7,
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
@@ -20035,7 +19853,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -20045,7 +19863,7 @@
       },
       "reserved": 0,
       "capacity": 286,
-      "available": 281
+      "available": 279
     },
     {
       "id": "NOR20240710-2027-01-03T14:50:00-Kinosal",
@@ -20077,14 +19895,14 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 104
+      "capacity": 110,
+      "available": 107
     },
     {
       "id": "EDI20261621-2027-01-03T15:20:00-Storsal",
@@ -20161,7 +19979,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -20170,8 +19988,8 @@
         }
       },
       "reserved": 0,
-      "capacity": 107,
-      "available": 99
+      "capacity": 110,
+      "available": 102
     },
     {
       "id": "EDI20240230-2027-01-03T17:45:00-Storsal",
@@ -20204,7 +20022,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20248,7 +20066,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20383,7 +20201,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20423,7 +20241,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20555,7 +20373,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20639,7 +20457,7 @@
           "url": "https://www.imdb.com/title/tt21357150/"
         },
         "letterboxd": {
-          "value": 2.76,
+          "value": 2.75,
           "url": "https://letterboxd.com/film/avengers-doomsday/"
         },
         "tomatoes": {
@@ -20686,7 +20504,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
@@ -20728,7 +20546,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.4,
+          "value": 6.3,
           "id": "tt37187878",
           "url": "https://www.imdb.com/title/tt37187878/"
         }
@@ -20768,7 +20586,7 @@
       "eventStatus": "ok",
       "ratings": {
         "imdb": {
-          "value": 6.1,
+          "value": 6,
           "id": "tt38886307",
           "url": "https://www.imdb.com/title/tt38886307/"
         }
@@ -20812,7 +20630,7 @@
           "url": "https://www.imdb.com/title/tt26735127/"
         },
         "letterboxd": {
-          "value": 2.59,
+          "value": 2.58,
           "url": "https://letterboxd.com/film/jumanji-open-world/"
         },
         "tomatoes": {
